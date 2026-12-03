@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, Bookmark, CheckCircle2, Loader2, Mail } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Loader2, Mail } from "lucide-react";
 
 import { sendMagicLink } from "@/app/actions/auth";
 import { useAuthDialogStore } from "@/store/useAuthDialogStore";
@@ -68,8 +68,7 @@ export default function SavePalettesDialog() {
       <DialogTrigger
         render={
           <Button variant="outline">
-            <Bookmark />
-            Save my palettes
+            Login
           </Button>
         }
       />
@@ -78,10 +77,10 @@ export default function SavePalettesDialog() {
         {!emailSent ? (
           <>
             <DialogHeader>
-              <DialogTitle>Save your palettes</DialogTitle>
+              <DialogTitle>Login to Palettiq</DialogTitle>
               <DialogDescription>
-                Enter your email address. We&apos;ll send you a secure sign-in
-                link. No password required.
+                Enter your email and we&apos;ll send you a secure magic link to
+                sign in. No password required.
               </DialogDescription>
             </DialogHeader>
 
@@ -122,7 +121,7 @@ export default function SavePalettesDialog() {
                 ) : (
                   <>
                     <Mail />
-                    Continue with email
+                    Send login link
                   </>
                 )}
               </Button>
@@ -135,9 +134,9 @@ export default function SavePalettesDialog() {
             <DialogHeader className="items-center">
               <DialogTitle>Check your email</DialogTitle>
               <DialogDescription>
-                We&apos;ve sent a sign-in link to{" "}
+                We&apos;ve sent a secure login link to{" "}
                 <span className="font-medium text-foreground">{email}</span>.
-                Open your inbox and click the link to access Palettiq.
+                Open your inbox and click it to sign in to Palettiq.
               </DialogDescription>
             </DialogHeader>
 
