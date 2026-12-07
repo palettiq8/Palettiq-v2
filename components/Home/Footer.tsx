@@ -6,11 +6,18 @@ import { SiInstagram, SiPinterest } from "@icons-pack/react-simple-icons";
 import Image from "next/image";
 import { FooterBrand } from "./FooterBrand";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 
-const resourceLinks = [
+interface ResourceLink {
+  label: string;
+  href: string;
+  requiresAuth?: boolean;
+}
+
+const resourceLinks: ResourceLink[] = [
   { label: "Blog", href: "/blog" },
   { label: "About us", href: "/about" },
-  { label: "Settings", href: "/settings" },
+  { label: "Settings", href: "/settings", requiresAuth: true },
   { label: "Help center", href: "/help" },
   { label: "Feedback", href: "/feedback" },
 ];
@@ -23,10 +30,19 @@ const legalLinks = [
 
 export function Footer() {
   const [year, setYear] = useState<number | null>(null);
+  const { user, isAuthenticated } = useAuth();
 
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
+
+  const resolveHref = (link: (typeof resourceLinks)[number]) => {
+    if (link.requiresAuth) {
+      return isAuthenticated && user ? `/a/${user.id}/settings` : "/";
+    }
+
+    return link.href;
+  };
 
   return (
     <footer className="border-t border-border bg-background mt-8">
@@ -64,7 +80,7 @@ export function Footer() {
               {resourceLinks.map((link) => (
                 <li key={link.label}>
                   <Link
-                    href={link.href}
+                    href={resolveHref(link)}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.label}

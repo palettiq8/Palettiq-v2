@@ -89,7 +89,11 @@ export default function Header() {
                     <StarIcon />
                     Favorites
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem
+                    render={
+                      <Link href={user ? `/a/${user.id}/settings` : "#"} />
+                    }
+                  >
                     <Settings />
                     Settings
                   </DropdownMenuItem>
