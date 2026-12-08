@@ -13,11 +13,16 @@ import {
 import PaletteFiltersDrawer from "@/components/Palettes/PaletteFiltersDrawer";
 import { usePalettesExploreStore } from "@/store/usePalettesExploreStore";
 
+export function arePaletteControlsHidden(pathname: string) {
+  return (
+    /^\/palettes\/\d+-[^/]+\/?$/.test(pathname) || pathname.startsWith("/a/")
+  );
+}
+
 function HeaderSearchContent() {
   const pathname = usePathname();
 
-  const isHiddenPage =
-    /^\/palettes\/\d+-[^/]+\/?$/.test(pathname) || pathname.startsWith("/a/");
+  const isHiddenPage = arePaletteControlsHidden(pathname);
 
   const searchQuery = usePalettesExploreStore((state) => state.searchQuery);
   const setSearchQuery = usePalettesExploreStore(
@@ -27,7 +32,7 @@ function HeaderSearchContent() {
   if (isHiddenPage) return null;
 
   return (
-    <InputGroup className="w-xs">
+    <InputGroup className="w-full">
       <InputGroupInput
         placeholder="Search palettes by name..."
         value={searchQuery}
@@ -43,10 +48,7 @@ function HeaderSearchContent() {
 function HeaderFiltersContent() {
   const pathname = usePathname();
 
-  const isHiddenPage =
-    /^\/palettes\/\d+-[^/]+\/?$/.test(pathname) || pathname.startsWith("/a/");
-
-  if (isHiddenPage) return null;
+  if (arePaletteControlsHidden(pathname)) return null;
 
   return <PaletteFiltersDrawer />;
 }

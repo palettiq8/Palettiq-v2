@@ -112,7 +112,7 @@ export default function CreateProjectDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="overflow-hidden sm:max-w-md">
+      <DialogContent className="grid-rows-[auto_minmax(0,1fr)_auto] max-h-[calc(100dvh-2rem)] overflow-hidden sm:max-w-md">
         <DialogHeader className="flex flex-row items-start justify-between">
           <div className="space-y-1.5">
             <DialogTitle>
@@ -134,41 +134,46 @@ export default function CreateProjectDialog({
           />
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="project-name">Project name</Label>
+        <form
+          onSubmit={handleSubmit}
+          className="flex min-h-0 flex-col gap-4 overflow-hidden"
+        >
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto">
+            <div className="space-y-2">
+              <Label htmlFor="project-name">Project name</Label>
 
-            <Input
-              id="project-name"
-              placeholder="e.g. Brand Identity"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={80}
-              required
-              autoFocus
-            />
+              <Input
+                id="project-name"
+                placeholder="e.g. Brand Identity"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={80}
+                required
+                autoFocus
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="project-description">
+                Description{" "}
+                <span className="font-normal text-muted-foreground">
+                  (Optional)
+                </span>
+              </Label>
+
+              <Textarea
+                id="project-description"
+                placeholder="What is this project about?"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                maxLength={300}
+                rows={3}
+                className="resize-none wrap-anywhere"
+              />
+            </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="project-description">
-              Description{" "}
-              <span className="font-normal text-muted-foreground">
-                (Optional)
-              </span>
-            </Label>
-
-            <Textarea
-              id="project-description"
-              placeholder="What is this project about?"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              maxLength={300}
-              rows={3}
-              className="resize-none wrap-anywhere"
-            />
-          </div>
-
-          <DialogFooter>
+          <DialogFooter className="shrink-0">
             <Button
               type="button"
               variant="outline"

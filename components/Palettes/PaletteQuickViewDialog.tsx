@@ -10,12 +10,14 @@ import {
   FileCode,
   FileImage,
   Star,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { capitalizeFirst, getContrastTextColor } from "@/lib/utils";
 
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -88,38 +90,62 @@ export function PaletteQuickViewDialog({
       .map((item) => capitalizeFirst(item.trim()))
       .filter(Boolean) ?? [];
 
+  const closeButtonColor = colors[0]?.hex ?? "#FFFFFF";
+  const closeButtonTextColor = getContrastTextColor(closeButtonColor);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-[90vh] max-h-225 flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl">
         {/* Palette Preview */}
-        <div className="flex h-34 w-full shrink-0 overflow-hidden sm:h-40">
-          {colors.map((color) => (
-            <button
-              key={color.id}
-              type="button"
-              disabled={!color.hex}
-              onClick={() => color.hex && handleCopyColor(color.hex)}
-              className="group relative min-w-0 flex-1 disabled:cursor-default focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-              style={{ backgroundColor: color.hex ?? "transparent" }}
-              title={
-                color.hex ? `Copy ${color.hex.toUpperCase()}` : "Unknown color"
-              }
-              aria-label={
-                color.hex
-                  ? `Copy color ${color.hex.toUpperCase()}`
-                  : "Unknown color"
-              }
-            >
-              {color.hex && (
-                <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <Copy
-                    className="size-4 drop-shadow-sm"
-                    style={{ color: getContrastTextColor(color.hex) }}
-                  />
-                </span>
-              )}
-            </button>
-          ))}
+        <div className="relative h-34 w-full shrink-0 overflow-hidden sm:h-40">
+          <div className="flex h-full w-full">
+            {colors.map((color) => (
+              <button
+                key={color.id}
+                type="button"
+                disabled={!color.hex}
+                onClick={() => color.hex && handleCopyColor(color.hex)}
+                className="group relative min-w-0 flex-1 disabled:cursor-default focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                style={{ backgroundColor: color.hex ?? "transparent" }}
+                title={
+                  color.hex
+                    ? `Copy ${color.hex.toUpperCase()}`
+                    : "Unknown color"
+                }
+                aria-label={
+                  color.hex
+                    ? `Copy color ${color.hex.toUpperCase()}`
+                    : "Unknown color"
+                }
+              >
+                {color.hex && (
+                  <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <Copy
+                      className="size-4 drop-shadow-sm"
+                      style={{ color: getContrastTextColor(color.hex) }}
+                    />
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <DialogClose
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Close"
+                className="absolute top-3 right-3 z-10 rounded-full shadow-md hover:opacity-90"
+                style={{
+                  backgroundColor: closeButtonColor,
+                  color: closeButtonTextColor,
+                }}
+              >
+                <X />
+              </Button>
+            }
+          />
         </div>
 
         {/* Scrollable Content */}

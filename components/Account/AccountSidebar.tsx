@@ -237,7 +237,7 @@ export function AccountSidebar({ userId }: AccountSidebarProps) {
       </aside>
 
       {/* Mobile Navigation */}
-      <div className="shrink-0 border-b bg-background p-3 md:hidden">
+      <div className="flex h-14 w-full shrink-0 items-center border-b bg-background px-3 sm:px-4 md:hidden">
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger
             render={

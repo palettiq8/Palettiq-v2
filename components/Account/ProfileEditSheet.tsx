@@ -108,7 +108,7 @@ export function ProfileEditSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right">
+      <SheetContent side="right" className="data-[side=right]:w-full sm:data-[side=right]:w-3/4">
         <SheetHeader className="px-5">
           <SheetTitle>Edit profile</SheetTitle>
         </SheetHeader>
@@ -130,7 +130,9 @@ export function ProfileEditSheet({
               value={username}
               onChange={(event) => setUsername(event.target.value)}
               placeholder="Enter your username"
-              autoComplete="username"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
             />
           </div>
 

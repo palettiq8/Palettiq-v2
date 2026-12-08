@@ -129,7 +129,7 @@ export function PaletteColorBreakdown({ colors }: PaletteColorBreakdownProps) {
                 style={{ backgroundColor: color.hex }}
               />
 
-              <span className="max-w-32 truncate">
+              <span className="max-w-32 truncate max-lg:hidden">
                 {color.name || `Color ${index + 1}`}
               </span>
             </TabsTrigger>

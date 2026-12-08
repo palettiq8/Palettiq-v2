@@ -6,7 +6,7 @@ import { AccountSettings } from "@/components/Account/AccountSettings";
 
 export default function SettingsPage() {
   return (
-    <div className="w-full space-y-4">
+    <div className="mx-auto w-full max-w-2xl space-y-6 sm:space-y-8">
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Settings</h1>
 
@@ -41,7 +41,7 @@ async function SettingsContent() {
 
 function SettingsSkeleton() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {Array.from({ length: 3 }).map((_, index) => (
         <div key={index} className="space-y-4">
           <div className="space-y-2">

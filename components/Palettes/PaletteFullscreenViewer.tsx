@@ -121,25 +121,27 @@ export function PaletteFullscreenViewer({
         />
       )}
       {fullscreenMode === "standard" ? (
-        <div className="flex h-full w-full animate-in fade-in duration-500">
+        <div className="flex h-full w-full animate-in fade-in duration-500 flex-col sm:flex-row">
           {palette.colors.map((color) => (
             <div
               key={color.id}
-              className="h-full min-w-0 flex-1"
+              className="min-h-0 min-w-0 flex-1"
               style={{ backgroundColor: color.hex ?? "transparent" }}
             />
           ))}
         </div>
       ) : (
-        <div className="relative z-10 flex h-[clamp(220px,58vh,420px)] w-[min(86vw,900px)] items-stretch justify-center">
+        <div className="relative z-10 flex h-[min(64vh,520px)] w-[min(82vw,420px)] flex-col items-stretch justify-center sm:h-[clamp(220px,58vh,420px)] sm:w-[min(86vw,900px)] sm:flex-row">
           {palette.colors.map((color, index) => {
             const offset = SHOWCASE_OFFSETS[index % SHOWCASE_OFFSETS.length];
 
             return (
               <div
                 key={color.id}
-                className={`relative min-w-0 flex-1 rounded-full shadow-sm ${
-                  index === 0 ? "" : "-ml-[clamp(16px,3vw,40px)]"
+                className={`relative min-h-0 min-w-0 flex-1 rounded-full shadow-sm ${
+                  index === 0
+                    ? ""
+                    : "-mt-[clamp(16px,3vw,40px)] sm:mt-0 sm:-ml-[clamp(16px,3vw,40px)]"
                 }`}
                 style={
                   {

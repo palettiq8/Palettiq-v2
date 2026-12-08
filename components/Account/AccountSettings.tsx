@@ -16,12 +16,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
-
 import { cn } from "cn";
-
 import { useAuth } from "@/hooks/useAuth";
 import { deleteAccount } from "@/app/actions/account";
-
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -126,7 +123,7 @@ export function AccountSettings({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Account */}
       <section className="space-y-4">
         <SectionHeader
@@ -275,7 +272,7 @@ export function AccountSettings({
 
           <Button
             variant="outline"
-            className="shrink-0"
+            className="w-full shrink-0 sm:w-auto"
             type="button"
             disabled={isSigningOut}
             onClick={() => void handleSignOut()}
@@ -310,7 +307,7 @@ export function AccountSettings({
 
           <Button
             variant="destructive"
-            className="shrink-0"
+            className="w-full shrink-0 sm:w-auto"
             type="button"
             onClick={() => setDeleteOpen(true)}
           >

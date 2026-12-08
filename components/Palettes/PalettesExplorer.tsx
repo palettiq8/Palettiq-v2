@@ -83,14 +83,14 @@ export default function PalettesExplorer() {
   if (similarPalette !== null) {
     return (
       <div className="w-full p-4 pt-0">
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <div className="min-w-0 flex items-center gap-3">
-            <h2 className="text-base font-medium tracking-tight">
+        <div className="mb-4 flex items-center justify-between gap-3 sm:items-start sm:gap-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <h2 className="truncate text-base font-medium tracking-tight">
               Similar palettes
             </h2>
 
             {similarPalette && (
-              <div className="mt-1 flex h-6 w-32 overflow-hidden rounded-full border border-border/60">
+              <div className="flex h-6 w-20 shrink-0 overflow-hidden rounded-full border border-border/60 sm:w-32">
                 {[...similarPalette.colors]
                   .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
                   .map((color) => (
@@ -107,10 +107,11 @@ export default function PalettesExplorer() {
           <Button
             variant="outline"
             className="shrink-0"
+            aria-label="Back to explore"
             onClick={() => setSimilarPalette(null)}
           >
             <ArrowLeft />
-            Back to explore
+            <span className="hidden sm:inline">Back to explore</span>
           </Button>
         </div>
 
@@ -158,7 +159,7 @@ export default function PalettesExplorer() {
 
   if (isPending) {
     return (
-      <div className="grid min-h-[calc(100dvh_-_3.5rem)] w-full content-start grid-cols-1 gap-2 p-4 pt-0 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid min-h-[calc(100dvh-3.5rem)] w-full content-start grid-cols-1 gap-2 p-4 pt-0 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 12 }).map((_, index) => (
           <PaletteSkeleton key={index} />
         ))}

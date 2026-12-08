@@ -31,9 +31,17 @@ import {
   usePalettesExploreStore,
   PALETTE_FILTER_GROUPS,
 } from "@/store/usePalettesExploreStore";
+import { useFiltersDrawerStore } from "@/store/useFiltersDrawerStore";
 
-export default function PaletteFiltersDrawer() {
+export default function PaletteFiltersDrawer({
+  showTrigger = true,
+}: {
+  showTrigger?: boolean;
+}) {
   const [search, setSearch] = useState("");
+
+  const isOpen = useFiltersDrawerStore((state) => state.isOpen);
+  const setIsOpen = useFiltersDrawerStore((state) => state.setIsOpen);
 
   const filters = usePalettesExploreStore((state) => state.filters);
   const toggleFilter = usePalettesExploreStore((state) => state.toggleFilter);
@@ -83,18 +91,20 @@ export default function PaletteFiltersDrawer() {
   }, [search]);
 
   return (
-    <Drawer>
-      <DrawerTrigger
-        render={
-          <Button>
-            <SlidersHorizontal />
-            Filters
-            {activeCount > 0 && (
-              <Badge variant="secondary">{activeCount}</Badge>
-            )}
-          </Button>
-        }
-      />
+    <Drawer open={isOpen} onOpenChange={setIsOpen}>
+      {showTrigger && (
+        <DrawerTrigger
+          render={
+            <Button>
+              <SlidersHorizontal />
+              Filters
+              {activeCount > 0 && (
+                <Badge variant="secondary">{activeCount}</Badge>
+              )}
+            </Button>
+          }
+        />
+      )}
 
       <DrawerContent className="mx-auto flex h-[85dvh] max-h-225 w-[calc(100%-1rem)] max-w-2xl flex-col">
         <DrawerHeader className="p-6 pb-4">
