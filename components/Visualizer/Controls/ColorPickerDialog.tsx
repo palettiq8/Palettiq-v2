@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { getContrastTextColor } from "@/lib/utils";
 import { normalizeHex } from "@/lib/visualizer/color-utils";
 import type { VisualizerColorInput } from "@/lib/visualizer/types";
@@ -116,9 +117,7 @@ export function ColorPickerDialog({
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="viz-custom-color" className="text-sm font-medium">
-              Custom color
-            </label>
+            <Label htmlFor="viz-custom-color">Custom color</Label>
 
             <div className="flex items-center gap-2">
               <input

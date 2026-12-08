@@ -3,17 +3,20 @@
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
 export function PaletteBackButton() {
   const router = useRouter();
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size="sm"
+      className="text-muted-foreground hover:text-foreground"
       onClick={() => router.back()}
-      className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
     >
-      <ArrowLeft className="size-4" />
+      <ArrowLeft />
       Back
-    </button>
+    </Button>
   );
 }

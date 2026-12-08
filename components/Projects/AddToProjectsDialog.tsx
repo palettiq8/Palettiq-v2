@@ -10,6 +10,7 @@ import { useSavePaletteToProjects } from "@/hooks/queries/usePaletteSaves";
 import CreateProjectDialog from "./CreateProjectDialog";
 
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/EmptyState";
@@ -203,9 +204,12 @@ export default function AddToProjectsDialog({
                             )}
                           </div>
 
-                          <span className="shrink-0 rounded-full bg-card px-2 py-0.5 text-xs font-medium tabular-nums">
+                          <Badge
+                            variant="secondary"
+                            className="shrink-0 tabular-nums"
+                          >
                             {project.paletteCount}
-                          </span>
+                          </Badge>
                         </label>
                       );
                     })}

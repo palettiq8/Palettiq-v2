@@ -3,6 +3,7 @@ import { connection } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
 import { AccountSettings } from "@/components/Account/AccountSettings";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function SettingsPage() {
   return (
@@ -45,11 +46,11 @@ function SettingsSkeleton() {
       {Array.from({ length: 3 }).map((_, index) => (
         <div key={index} className="space-y-4">
           <div className="space-y-2">
-            <div className="h-4 w-28 animate-pulse rounded-full bg-muted" />
-            <div className="h-3 w-56 animate-pulse rounded-full bg-muted" />
+            <Skeleton className="h-4 w-28 rounded-full" />
+            <Skeleton className="h-3 w-56 rounded-full" />
           </div>
 
-          <div className="h-28 w-full animate-pulse rounded-xl border bg-muted/50" />
+          <Skeleton className="h-28 w-full rounded-xl border bg-muted/50" />
         </div>
       ))}
     </div>

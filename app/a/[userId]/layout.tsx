@@ -21,8 +21,8 @@ export default function AccountLayout({
   return (
     <Suspense
       fallback={
-        <div className="fixed inset-x-0 bottom-0 top-14 flex min-h-0 flex-col overflow-hidden md:flex-row">
-          <aside className="hidden h-full w-64 shrink-0 border-r bg-background md:block" />
+        <div className="fixed inset-x-0 bottom-0 top-14 flex min-h-0 flex-col overflow-hidden lg:flex-row">
+          <aside className="hidden h-full w-64 shrink-0 border-r bg-background lg:block" />
           <main className="h-full min-w-0 flex-1 bg-background" />
         </div>
       }
@@ -52,10 +52,10 @@ async function AccountLayoutContent({ children, params }: AccountLayoutProps) {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 top-14 flex min-h-0 flex-col overflow-hidden md:flex-row">
+    <div className="fixed inset-x-0 bottom-0 top-14 flex min-h-0 flex-col overflow-hidden lg:flex-row">
       <Suspense
         fallback={
-          <aside className="hidden h-full w-64 shrink-0 border-r bg-background md:block" />
+          <aside className="hidden h-full w-64 shrink-0 border-r bg-background lg:block" />
         }
       >
         <AccountSidebar userId={userId} />

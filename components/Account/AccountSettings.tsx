@@ -20,6 +20,7 @@ import { cn } from "cn";
 import { useAuth } from "@/hooks/useAuth";
 import { deleteAccount } from "@/app/actions/account";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -163,7 +164,7 @@ export function AccountSettings({
             </span>
           </div>
 
-          <div className="border-t" />
+          <Separator />
 
           <div className="flex items-start gap-3 p-5 sm:p-6">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">

@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { ProfileInfoCard } from "@/components/Account/ProfileInfoCard";
 import { AccountRecentPalettes } from "@/components/Account/AccountRecentPalettes";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface AccountOverviewPageProps {
   params: Promise<{
@@ -19,7 +20,7 @@ export default function AccountOverviewPage({
     <div className="w-full space-y-1">
       <Suspense
         fallback={
-          <div className="h-32 w-full animate-pulse rounded-xl border bg-muted/50" />
+          <Skeleton className="h-32 w-full rounded-xl border bg-muted/50" />
         }
       >
         <AccountOverviewContent params={params} />

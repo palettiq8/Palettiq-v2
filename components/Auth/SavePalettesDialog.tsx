@@ -8,6 +8,7 @@ import { sendMagicLink } from "@/app/actions/auth";
 import { useAuthDialogStore } from "@/store/useAuthDialogStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -86,9 +87,7 @@ export default function SavePalettesDialog() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="flex flex-col gap-2">
-                <label htmlFor="auth-email" className="text-sm font-medium">
-                  Email address
-                </label>
+                <Label htmlFor="auth-email">Email address</Label>
 
                 <Input
                   id="auth-email"

@@ -26,6 +26,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "../ui/separator";
+import { Badge } from "@/components/ui/badge";
 import CreateProjectDialog from "@/components/Projects/CreateProjectDialog";
 
 interface AccountSidebarProps {
@@ -179,9 +180,12 @@ export function AccountSidebar({ userId }: AccountSidebarProps) {
                           {project.name}
                         </span>
 
-                        <span className="shrink-0 rounded-full bg-card px-2 py-0.5 text-xs font-medium tabular-nums">
+                        <Badge
+                          variant="secondary"
+                          className="shrink-0 tabular-nums"
+                        >
                           {project.paletteCount}
-                        </span>
+                        </Badge>
                       </Link>
                     );
                   })
@@ -230,14 +234,14 @@ export function AccountSidebar({ userId }: AccountSidebarProps) {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden h-full w-64 shrink-0 border-r bg-background md:block">
+      <aside className="hidden h-full w-64 shrink-0 border-r bg-background lg:block">
         <ScrollArea className="h-full w-full">
           <Navigation onCreateProject={() => setCreateProjectOpen(true)} />
         </ScrollArea>
       </aside>
 
       {/* Mobile Navigation */}
-      <div className="flex h-14 w-full shrink-0 items-center border-b bg-background px-3 sm:px-4 md:hidden">
+      <div className="flex h-14 w-full shrink-0 items-center border-b bg-background px-3 sm:px-4 lg:hidden">
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger
             render={
