@@ -20,6 +20,7 @@ import { cn } from "cn";
 import { useAuth } from "@/hooks/useAuth";
 import { deleteAccount } from "@/app/actions/account";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   AlertDialog,
@@ -135,7 +136,7 @@ export function AccountSettings({
         <div className="overflow-hidden rounded-xl border bg-card">
           <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex min-w-0 items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
                 <Mail className="size-4 text-muted-foreground" />
               </div>
 
@@ -147,27 +148,23 @@ export function AccountSettings({
               </div>
             </div>
 
-            <span
+            <Badge
               className={cn(
-                "flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
+                "shrink-0",
                 emailVerified
                   ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                   : "bg-amber-500/10 text-amber-600 dark:text-amber-400",
               )}
             >
-              {emailVerified ? (
-                <ShieldCheck className="size-3.5" />
-              ) : (
-                <ShieldAlert className="size-3.5" />
-              )}
+              {emailVerified ? <ShieldCheck /> : <ShieldAlert />}
               {emailVerified ? "Verified" : "Not verified"}
-            </span>
+            </Badge>
           </div>
 
           <Separator />
 
           <div className="flex items-start gap-3 p-5 sm:p-6">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
               <KeyRound className="size-4 text-muted-foreground" />
             </div>
 
@@ -259,7 +256,7 @@ export function AccountSettings({
 
         <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
               <LogOut className="size-4 text-muted-foreground" />
             </div>
 
@@ -293,7 +290,7 @@ export function AccountSettings({
 
         <div className="flex flex-col gap-4 rounded-xl border border-destructive/30 bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-destructive/10">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/10">
               <Trash2 className="size-4 text-destructive" />
             </div>
 

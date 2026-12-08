@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      feedbacks: {
+        Row: {
+          created_at: string
+          id: number
+          message: string | null
+          type: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          message?: string | null
+          type?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          message?: string | null
+          type?: string | null
+        }
+        Relationships: []
+      }
       palette_activities: {
         Row: {
           activity_type: Database["public"]["Enums"]["paletteactivitytype"]

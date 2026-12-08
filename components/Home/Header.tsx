@@ -1,13 +1,13 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import {
   BookmarkIcon,
-  EllipsisVertical,
   LogOutIcon,
+  Menu,
   MessageSquareWarning,
   Monitor,
   Moon,
@@ -31,6 +31,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { useAuthDialogStore } from "@/store/useAuthDialogStore";
 import { useFiltersDrawerStore } from "@/store/useFiltersDrawerStore";
@@ -41,6 +49,9 @@ import {
   HeaderFilters,
   arePaletteControlsHidden,
 } from "./HeaderNavigation";
+
+const menuRowClassName =
+  "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-foreground transition-colors hover:bg-muted";
 
 export default function Header() {
   const { user, isAuthenticated, isLoading, signOut } = useAuth();
@@ -153,7 +164,9 @@ export default function Header() {
             size={"icon"}
             variant={"outline"}
             aria-label="Feedback"
+            nativeButton={false}
             className="hidden md:inline-flex"
+            render={<Link href="/feedback" />}
           >
             <MessageSquareWarning />
           </Button>
@@ -169,7 +182,11 @@ export default function Header() {
           </div>
 
           <div className="xl:hidden">
-            <MoreMenu isLoading={isLoading} isAuthenticated={isAuthenticated} />
+            <MobileMenu
+              user={user}
+              isLoading={isLoading}
+              isAuthenticated={isAuthenticated}
+            />
           </div>
         </div>
       </header>
@@ -177,15 +194,19 @@ export default function Header() {
   );
 }
 
-function MoreMenu({
+function MobileMenu({
+  user,
   isLoading,
   isAuthenticated,
 }: {
+  user: ReturnType<typeof useAuth>["user"];
   isLoading: boolean;
   isAuthenticated: boolean;
 }) {
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
+
+  const [open, setOpen] = useState(false);
 
   const openAuthDialog = useAuthDialogStore((state) => state.openAuthDialog);
   const openFiltersDrawer = useFiltersDrawerStore(
@@ -196,57 +217,103 @@ function MoreMenu({
 
   const ThemeIcon = theme === "dark" ? Moon : theme === "light" ? Sun : Monitor;
 
+  const themeLabel =
+    theme === "dark" ? "Dark" : theme === "light" ? "Light" : "System";
+
   const toggleTheme = () => {
     setTheme(
       theme === "light" ? "dark" : theme === "dark" ? "system" : "light",
     );
   };
 
+  const closeMenu = () => setOpen(false);
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
         render={
-          <Button variant="outline" size="icon" aria-label="More options">
-            <EllipsisVertical />
+          <Button variant="outline" size="icon" aria-label="Open menu">
+            <Menu />
           </Button>
         }
       />
 
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuGroup>
-          <DropdownMenuItem className="xl:hidden" render={<Link href={"/"} />}>
-            <Palette />
-            Palettes
-          </DropdownMenuItem>
+      <SheetContent
+        side="right"
+        className="data-[side=right]:w-full sm:data-[side=right]:w-80"
+      >
+        <SheetHeader className="border-b px-5 py-4">
+          <SheetTitle>Menu</SheetTitle>
+        </SheetHeader>
 
-          <DropdownMenuItem className="lg:hidden" onClick={toggleTheme}>
-            <ThemeIcon />
-            Appearance
-          </DropdownMenuItem>
+        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-3">
+          <Link href="/" onClick={closeMenu} className={menuRowClassName}>
+            <Palette className="size-4 shrink-0" />
+            <span className="flex-1">Palettes</span>
+          </Link>
 
-          <DropdownMenuItem className="md:hidden">
-            <MessageSquareWarning />
-            Feedback
-          </DropdownMenuItem>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className={menuRowClassName}
+          >
+            <ThemeIcon className="size-4 shrink-0" />
+            <span className="flex-1">Appearance</span>
+            <span className="text-xs font-normal text-muted-foreground">
+              {themeLabel}
+            </span>
+          </button>
 
-          {!isLoading && !isAuthenticated && (
-            <DropdownMenuItem className="sm:hidden" onClick={openAuthDialog}>
-              <User2Icon />
-              Login
-            </DropdownMenuItem>
-          )}
+          <Link
+            href="/feedback"
+            onClick={closeMenu}
+            className={menuRowClassName}
+          >
+            <MessageSquareWarning className="size-4 shrink-0" />
+            <span className="flex-1">Feedback</span>
+          </Link>
 
           {showFilters && (
-            <DropdownMenuItem
-              className="min-[480px]:hidden"
-              onClick={openFiltersDrawer}
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                openFiltersDrawer();
+              }}
+              className={menuRowClassName}
             >
-              <SlidersHorizontal />
-              Filters
-            </DropdownMenuItem>
+              <SlidersHorizontal className="size-4 shrink-0" />
+              <span className="flex-1">Filters</span>
+            </button>
           )}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </nav>
+
+        {!isLoading && (
+          <SheetFooter className="border-t p-4">
+            {isAuthenticated && user ? (
+              <Button
+                nativeButton={false}
+                render={
+                  <Link href={`/a/${user.id}`} onClick={closeMenu} />
+                }
+              >
+                <User2Icon />
+                Account
+              </Button>
+            ) : (
+              <Button
+                onClick={() => {
+                  closeMenu();
+                  openAuthDialog();
+                }}
+              >
+                <User2Icon />
+                Login
+              </Button>
+            )}
+          </SheetFooter>
+        )}
+      </SheetContent>
+    </Sheet>
   );
 }

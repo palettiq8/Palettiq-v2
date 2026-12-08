@@ -14,9 +14,7 @@ import PaletteFiltersDrawer from "@/components/Palettes/PaletteFiltersDrawer";
 import { usePalettesExploreStore } from "@/store/usePalettesExploreStore";
 
 export function arePaletteControlsHidden(pathname: string) {
-  return (
-    /^\/palettes\/\d+-[^/]+\/?$/.test(pathname) || pathname.startsWith("/a/")
-  );
+  return pathname !== "/";
 }
 
 function HeaderSearchContent() {
