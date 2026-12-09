@@ -53,13 +53,16 @@ export async function GET(request: NextRequest) {
 
   // Fallback flow: PKCE code exchange (same-browser only).
   if (code) {
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
-    if (!error) {
+    if (!error && data.session) {
       return NextResponse.redirect(new URL("/", origin));
     }
 
-    console.error("Auth confirmation (code) error:", error.message);
+    console.error(
+      "Auth confirmation (code) error:",
+      error?.message ?? "no session returned",
+    );
   }
 
   return NextResponse.redirect(

@@ -7,6 +7,7 @@ import QueryProvider from "@/components/providers/QueryProvider";
 import { Toaster } from "@/components/ui/sonner";
 import Header from "@/components/Home/Header";
 import { HideOnVisualizer } from "@/components/HideOnVisualizer";
+import { AuthSessionHandler } from "@/components/Auth/AuthSessionHandler";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </HideOnVisualizer>
             </Suspense>
             {children}
+            <AuthSessionHandler />
             <Toaster position="bottom-right" closeButton />
           </ThemeProvider>
         </QueryProvider>
