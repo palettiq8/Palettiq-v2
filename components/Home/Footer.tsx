@@ -18,7 +18,7 @@ const resourceLinks: ResourceLink[] = [
   { label: "Blog", href: "/blog" },
   { label: "About us", href: "/about" },
   { label: "Settings", href: "/settings", requiresAuth: true },
-  { label: "Help center", href: "/help" },
+  { label: "Help center", href: "/help-center" },
   { label: "Feedback", href: "/feedback" },
 ];
 
