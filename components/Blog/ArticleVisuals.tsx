@@ -163,3 +163,179 @@ export function WarmCoolCompare() {
     </div>
   );
 }
+
+interface ProportionColor {
+  name: string;
+  hex: string;
+  weight: number;
+}
+
+interface ProportionBarProps {
+  label: string;
+  colors: readonly ProportionColor[];
+  note?: ReactNode;
+}
+
+export function ProportionBar({ label, colors, note }: ProportionBarProps) {
+  const total = colors.reduce((sum, color) => sum + color.weight, 0);
+
+  return (
+    <figure className="my-6 overflow-hidden rounded-xl border bg-card p-4">
+      <figcaption className="mb-3 text-xs font-semibold tracking-tight text-foreground">
+        {label}
+      </figcaption>
+
+      <div className="flex h-14 overflow-hidden rounded-lg ring-1 ring-border">
+        {colors.map((color) => (
+          <div
+            key={color.hex}
+            className="basis-0"
+            style={{
+              backgroundColor: color.hex,
+              flexGrow: color.weight,
+            }}
+            title={`${color.name} ${color.hex}`}
+          />
+        ))}
+      </div>
+
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+        {colors.map((color) => (
+          <span key={`${color.hex}-legend`}>
+            {color.name}{" "}
+            <span className="font-mono text-foreground">
+              {Math.round((color.weight / total) * 100)}%
+            </span>
+          </span>
+        ))}
+      </div>
+
+      {note ? (
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          {note}
+        </p>
+      ) : null}
+    </figure>
+  );
+}
+
+export function TemperatureScale() {
+  return (
+    <figure className="my-8 overflow-hidden rounded-xl border bg-card p-4">
+      <figcaption className="mb-3 text-xs font-semibold tracking-tight text-foreground">
+        Color temperature
+      </figcaption>
+
+      <div
+        className="h-16 rounded-lg ring-1 ring-border"
+        style={{
+          background:
+            "linear-gradient(90deg, #0EA5E9 0%, #2563EB 18%, #14B8A6 36%, #A3A3A3 50%, #F59E0B 64%, #F97316 82%, #DC2626 100%)",
+        }}
+      />
+
+      <div className="mt-2 flex justify-between text-[11px] font-medium text-muted-foreground">
+        <span>Cool</span>
+        <span>Neutral</span>
+        <span>Warm</span>
+      </div>
+
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        Most colors sit somewhere on a scale rather than in a strict category.
+      </p>
+    </figure>
+  );
+}
+
+export function RelativeTemperature() {
+  const swatch = "#7C3AED";
+
+  return (
+    <figure className="my-8 grid gap-4 sm:grid-cols-2">
+      <div className="rounded-xl border bg-[#EFF6FF] p-4">
+        <div
+          className="h-16 rounded-lg ring-1 ring-black/5"
+          style={{ backgroundColor: swatch }}
+        />
+
+        <p className="mt-3 text-xs font-semibold text-[#1E3A8A]">
+          Same violet on a cool surface
+        </p>
+
+        <p className="mt-1 text-xs leading-relaxed text-[#1E3A8A]/80">
+          The violet reads warmer by comparison.
+        </p>
+      </div>
+
+      <div className="rounded-xl border bg-[#FFF7ED] p-4">
+        <div
+          className="h-16 rounded-lg ring-1 ring-black/5"
+          style={{ backgroundColor: swatch }}
+        />
+
+        <p className="mt-3 text-xs font-semibold text-[#7C2D12]">
+          Same violet on a warm surface
+        </p>
+
+        <p className="mt-1 text-xs leading-relaxed text-[#7C2D12]/80">
+          The violet reads cooler by comparison.
+        </p>
+      </div>
+
+      <figcaption className="text-center text-xs leading-relaxed text-muted-foreground sm:col-span-2">
+        Temperature is relative: the surrounding colors change how the same
+        swatch appears.
+      </figcaption>
+    </figure>
+  );
+}
+
+interface ColorScaleStep {
+  step: string;
+  hex: string;
+}
+
+interface ColorScaleProps {
+  label: string;
+  steps: readonly ColorScaleStep[];
+}
+
+export function ColorScale({ label, steps }: ColorScaleProps) {
+  const description = steps
+    .map((step) => `${step.step} ${step.hex}`)
+    .join(", ");
+
+  return (
+    <figure className="my-6 overflow-hidden rounded-xl border bg-card p-4">
+      <figcaption className="mb-3 text-xs font-semibold tracking-tight text-foreground">
+        {label}
+      </figcaption>
+
+      <div
+        role="img"
+        aria-label={`${label}: ${description}`}
+        className="flex overflow-hidden rounded-lg ring-1 ring-border"
+      >
+        {steps.map((step) => (
+          <div
+            key={step.step}
+            className="h-12 flex-1 basis-0"
+            style={{ backgroundColor: step.hex }}
+            title={`${step.step} ${step.hex}`}
+          />
+        ))}
+      </div>
+
+      <div className="mt-2 flex gap-1 text-[10px] text-muted-foreground">
+        {steps.map((step) => (
+          <span
+            key={`${step.step}-label`}
+            className="flex-1 text-center font-mono"
+          >
+            {step.step}
+          </span>
+        ))}
+      </div>
+    </figure>
+  );
+}

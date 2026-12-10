@@ -1,0 +1,157 @@
+import { ColorWheel, SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+The color wheel is one of the first tools a designer learns and one of the easiest to misuse. Most introductions show the wheel, label a few relationships, and stop there. That explains the vocabulary but not the decision: given a brand color and a page to design, which colors should you actually put next to it?
+
+This guide treats the wheel as a working tool. You will learn what it represents, why different versions exist, how to read hue relationships, and a repeatable workflow for turning one starting color into a usable palette. If you want a refresher on hue, saturation, and value first, read [Color Theory in Design](/blog/color-theory-in-design).
+
+## What the Color Wheel Is Actually For
+
+The wheel arranges hues by relationship. It does not measure contrast, brightness, accessibility, or meaning. It answers one question well: which hues are close to, opposite, or evenly spaced from a given hue?
+
+That narrow purpose is still valuable. A wheel gives you constraints. Instead of scrolling through thousands of colors, you choose a starting hue and a relationship, then adjust value and saturation. Constraints make color decisions faster and easier to repeat across a project.
+
+Treat the wheel as a map of hue, not a formula for a good palette. Two colors can be perfectly complementary and still fail as a button and background because they have nearly the same brightness.
+
+<ColorWheel />
+
+## Why There Are Different Color Wheels
+
+The wheel you see online may not match the one you learned in art class. A wheel is built from a color model, and different mediums use different models.
+
+### The Traditional RYB Wheel
+
+Art education usually teaches red, yellow, and blue as primaries. Mixing them produces orange, green, and violet; mixing primaries with secondaries produces tertiaries such as red-orange. This subtractive, pigment-based model is useful for painting and for learning the vocabulary of primary, secondary, and tertiary colors.
+
+### The Digital RGB Wheel
+
+Screens mix light, not pigment. Red, green, and blue light combine additively, and all three at full strength produce white. On an RGB wheel, red's opposite is cyan, green's opposite is magenta, and blue's opposite is yellow. Those pairs differ from the traditional RYB wheel.
+
+### The Print CMYK Wheel
+
+Print uses cyan, magenta, yellow, and black inks. The model is still subtractive, but the primaries are CMY rather than RYB. When you choose colors for print, check the CMYK build or a physical proof; a vivid screen color may not reproduce the same way on paper.
+
+| Wheel | Primaries | Opposite of blue | Use it when |
+| --- | --- | --- | --- |
+| RYB | Red, yellow, blue | Orange | Mixing paint or teaching pigment theory |
+| RGB | Red, green, blue | Yellow | Designing screens and interfaces |
+| CMYK | Cyan, magenta, yellow | Yellow | Preparing files for print |
+
+For interface work, read the wheel as an RGB or perceptual hue map. Do not assume an RYB complementary pair will produce the same result on screen.
+
+## How to Read the Wheel
+
+Most design wheels show twelve hues: three primaries, three secondaries, and six tertiaries. The exact names vary, but the structure is consistent: each step moves around the circle.
+
+### Hue Steps and Angles
+
+Color relationships are often described by angle:
+
+| Relationship | Angle from base | What it gives you | Common use |
+| --- | --- | --- | --- |
+| Monochromatic | 0° (same hue) | Cohesion | Backgrounds and design systems |
+| Analogous | About 30° | Calm, related hues | Sections and illustrations |
+| Complementary | About 180° | Maximum hue contrast | Primary actions and emphasis |
+| Split-complementary | About 150–210° | Contrast with less tension | Balanced accents |
+| Triadic | About 120° | Vibrant variety | Categories and playful brands |
+
+Angles are conventions, not measurements. Hues are not evenly spaced perceptually, and a screen wheel is not a colorimeter. Use the angle as a starting point, then judge the result by eye and by measured contrast.
+
+## Choosing a Base Color When There Is No Brand Color
+
+Not every project starts with a brand palette. If you are defining one, work from evidence rather than a favorite hue.
+
+- **Look at the content.** Product photography, illustration, and existing assets often suggest a hue.
+- **Study the category.** Conventions tell you what users expect; then decide whether to follow them or deliberately break them.
+- **Check competitors.** If every product in the category uses the same blue, a different hue can differentiate you, provided it still fits the audience.
+- **Test two or three candidates.** Apply each to the same layout and compare hierarchy, not just the swatch.
+
+Pick the hue that survives the layout test, then use the wheel to build the supporting colors.
+
+## A Practical Workflow for Choosing Colors
+
+### 1. Choose a Base Color
+
+Start with one hue that has a reason: a brand color, a product category, a mood, or a photograph. Do not start with five colors. A base color gives the wheel a center.
+
+### 2. Pick One Relationship
+
+Choose the relationship before you choose the remaining colors. For a calm page, start analogous. For a clear call to action, start complementary. For multiple categories, try triadic or split-complementary. Write the choice down so the palette has a rule.
+
+### 3. Adjust Value and Saturation
+
+The wheel only gives you hue. Most of the work happens in value and saturation. A complementary pair at full saturation can vibrate; darken one color or reduce its saturation. A triadic palette often needs one dominant hue and two accents rather than three equal colors.
+
+### 4. Give Every Color a Job
+
+Assign roles: background, surface, text, primary action, secondary action, accent, and state colors. If a color has no job, remove it. This prevents the common problem of a palette that looks good in a swatch row but has no hierarchy in the interface.
+
+### 5. Test in Context
+
+Place the colors in the actual layout. Check small text, buttons, borders, charts, hover states, and dark mode. A palette that works on a large poster can fail on a 12px label.
+
+## Worked Example: From One Blue to a Small Palette
+
+Suppose the brand color is a medium blue. A useful starting palette might be:
+
+- Keep the blue for primary actions.
+- Use a very light tint of the same hue for backgrounds rather than adding another accent.
+- Use a slightly deeper tint for cards or selected surfaces.
+- Choose one orange accent for a highlighted action or metric.
+- Use a dark neutral for body text instead of a dark blue.
+
+<SwatchRow
+  label="A wheel-derived interface palette"
+  colors={[
+    { name: "Base blue", hex: "#2563EB" },
+    { name: "Selected surface", hex: "#DBEAFE" },
+    { name: "Page background", hex: "#EFF6FF" },
+    { name: "Accent orange", hex: "#F97316" },
+    { name: "Text neutral", hex: "#111827" },
+  ]}
+  note="One hue carries the structure, one complementary accent draws attention, and a neutral keeps text readable."
+/>
+
+Then check the result. If the orange feels too loud, reduce its saturation or use it only for small elements. If the blue and orange feel disconnected, adjust the blue toward the orange slightly. The wheel suggested the relationship; the interface decides whether it works.
+
+## Choosing Combinations for Common UI Situations
+
+### Backgrounds and Surfaces
+
+Use low-saturation, high-value colors for large areas. A lightly tinted neutral derived from the brand hue is often enough. It keeps the page cohesive without competing with content.
+
+### Buttons and Actions
+
+Reserve the strongest hue contrast for the primary action. A complementary accent can make a button stand out, but it should not be used for every secondary action. If everything is accented, nothing is.
+
+### Brand Accents and Categories
+
+Use triadic or split-complementary relationships when you need distinct accents that still feel related. Assign one hue per category and keep the same mapping across the product so users can learn it.
+
+### Charts and Data
+
+Do not rely on hue alone. Use value, labels, patterns, and direct annotation. A color wheel can suggest a set of hues, but it cannot guarantee that chart series remain distinguishable for color-blind readers.
+
+## When the Color Wheel Stops Helping
+
+- **It does not measure contrast.** Two colors can be opposite on the wheel and still have nearly the same lightness. Check text and UI contrast separately; the practical requirements are covered in the [accessibility section of the color theory guide](/blog/color-theory-in-design#color-theory-and-accessibility).
+- **It does not know context.** Culture, industry, and surrounding colors change what a hue means.
+- **It does not set proportions.** A palette needs a dominant color, supporting colors, and an accent. Equal amounts of every color rarely work.
+- **It does not guarantee screen reproduction.** Displays vary, and dark mode changes how the same hue reads.
+- **It can encourage over-matching.** Forcing exact angles can produce harsh combinations. Adjust until the relationship feels balanced.
+
+## A Simple Checklist
+
+1. Start with one base hue that has a reason.
+2. Choose one wheel relationship, not several.
+3. Adjust value and saturation before adding hues.
+4. Assign every color a role.
+5. Test text and UI contrast separately.
+6. Check light and dark mode.
+7. Pair important states with a second cue beyond color.
+8. Compare palettes in a realistic interface, not in a swatch row.
+
+## Conclusion
+
+The color wheel is a constraint tool. It helps you move from a single base color to a small, related set of hues, but the final palette still depends on value, saturation, proportion, context, and accessibility. Use the wheel to make the first decision, then test the result where it will actually appear.
+
+If you want to see how a wheel-derived palette behaves in a real layout, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. You can compare hierarchy and contrast across realistic website sections before committing to a palette. For the broader fundamentals behind these choices, read [Color Theory in Design](/blog/color-theory-in-design).

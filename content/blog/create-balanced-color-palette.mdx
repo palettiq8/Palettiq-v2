@@ -1,0 +1,208 @@
+import { ColorScale } from "@/components/Blog/ArticleVisuals";
+
+A balanced palette is not a set of colors that look good together in a swatch row. It is a small system in which every color has a job, enough contrast exists to use it, and the proportions hold up across real screens, content, and states.
+
+This guide is the practical build step. It assumes you understand hue relationships and temperature; the linked guides cover those topics. Here we go from a project brief to a documented token set.
+
+## What “Balanced” Actually Means
+
+Balance is not equal amounts of color. It is the combination of four things:
+
+- **Hue balance:** a small number of color families, each with a clear purpose.
+- **Value balance:** enough light and dark separation for text, borders, and controls.
+- **Saturation balance:** a quiet base with a small number of louder accents.
+- **Role balance:** every color has a defined job, and no color competes with the primary action.
+
+A palette can be harmonious in hue and still fail because every color has the same brightness. It can also be accessible and still feel unbalanced because too many colors are shouting. For the relationship side, see [Understanding Color Harmony](/blog/color-harmony-guide); for temperature, see [Warm vs. Cool Colors](/blog/warm-vs-cool-colors).
+
+## The Four Layers of a Working Palette
+
+Build the palette in layers rather than picking colors one by one.
+
+| Layer | Purpose | Typical roles | How many hue families |
+| --- | --- | --- | --- |
+| Brand | Recognition and primary action | Primary, hover, focus | One, occasionally two |
+| Neutral | Structure and readability | Background, surface, border, text | One neutral family |
+| Accent | Attention and differentiation | Highlight, badge, secondary action | One |
+| Semantic | Meaning and feedback | Success, warning, error, info | Four |
+
+Most projects need one brand hue, one neutral family, one accent, and four semantic colors. That is already a substantial palette once each role has several values.
+
+## Adapting the Process to the Project
+
+The layers stay the same, but the emphasis changes with the medium.
+
+- **Website or app:** prioritize neutrals, interactive states, and dark mode. A palette that only covers default buttons will break on hover, focus, disabled, and selected states.
+- **Brand identity:** prioritize a primary and secondary brand color plus a neutral set. Check print builds early, because screen and ink reproduce color differently.
+- **Data-heavy product:** add a categorical chart palette, but verify it in grayscale and with color-vision simulation. Labels and values still matter more than hue.
+- **Editorial or campaign work:** you can afford more accent variation, but keep a stable brand core so the work still feels related.
+
+## A Step-by-Step Palette Process
+
+### 1. Define the Constraints
+
+Start with the project, not a favorite color. Write down the audience, the medium, the brand equity that must be preserved, the content that will appear, and whether dark mode or print is required. A banking dashboard and a children’s brand should not begin from the same place.
+
+If the palette will be printed, check CMYK builds early. Screen hex values do not map directly to ink, and some vivid colors will shift on paper.
+
+### 2. Choose the Brand Hue
+
+Choose one primary hue that fits the brief and can carry the main action. Test it against the content and the category before committing. If a secondary brand hue is required, give it a specific role; do not add it just to make the palette feel richer.
+
+### Working With an Existing Brand Color
+
+Often the brand color is fixed. Do not redesign it; build around it.
+
+- Use the exact brand value where recognition matters, then create a nearby scale for states and backgrounds.
+- Check whether the brand color works as text, a button fill, or only as a large accent. A color can be recognizable and still fail as a background for white text.
+- If it fails contrast, keep it for large graphics and use a darker or lighter variant for text and buttons.
+- Do not introduce a second brand color just because the first is hard to use. Fix the role first.
+
+### 3. Build a Neutral Scale
+
+Neutrals cover most of an interface, so they deserve a full scale rather than a single gray. Pick an undertone that supports the brand temperature, then create steps from near-white to near-black.
+
+<ColorScale
+  label="Neutral scale"
+  steps={[
+    { step: "50", hex: "#F8FAFC" },
+    { step: "100", hex: "#F1F5F9" },
+    { step: "200", hex: "#E2E8F0" },
+    { step: "300", hex: "#CBD5E1" },
+    { step: "400", hex: "#94A3B8" },
+    { step: "500", hex: "#64748B" },
+    { step: "600", hex: "#475569" },
+    { step: "700", hex: "#334155" },
+    { step: "800", hex: "#1E293B" },
+    { step: "900", hex: "#0F172A" },
+  ]}
+/>
+
+Use the light end for backgrounds and surfaces, the middle for borders and secondary text, and the dark end for primary text. Keep enough steps to avoid inventing a new gray for every component.
+
+### 4. Build a Brand Scale
+
+A single brand color is not enough for buttons, links, backgrounds, hover states, and disabled states. Build a scale from light tints to deep shades.
+
+<ColorScale
+  label="Brand scale"
+  steps={[
+    { step: "50", hex: "#EFF6FF" },
+    { step: "100", hex: "#DBEAFE" },
+    { step: "200", hex: "#BFDBFE" },
+    { step: "300", hex: "#93C5FD" },
+    { step: "400", hex: "#60A5FA" },
+    { step: "500", hex: "#3B82F6" },
+    { step: "600", hex: "#2563EB" },
+    { step: "700", hex: "#1D4ED8" },
+    { step: "800", hex: "#1E40AF" },
+    { step: "900", hex: "#1E3A8A" },
+  ]}
+/>
+
+A practical starting point is to use the 50–100 range for tinted backgrounds, 400–600 for interactive elements, and 700–900 for text or strong emphasis. Many modern systems generate these steps in a perceptual color space such as OKLCH so the jumps feel more even; the principle is the same: consistent steps, not arbitrary values.
+
+### 5. Add One Accent
+
+Add one accent hue for attention. It might be complementary to the brand or a warmer neighbor, but its job is to be scarce. Use it for a highlighted metric, a badge, or a secondary action, not for every interactive element.
+
+### 6. Add Semantic Colors
+
+Define success, warning, error, and information colors separately from the brand and accent. They should be recognizable and consistent across the product. Do not reuse the brand accent as an error color just because it is red.
+
+### 7. Assign Roles and Tokens
+
+Name colors by role, not by hue. `--color-primary` is easier to maintain than `--blue-600`, because the underlying hue can change without renaming every component. Create tokens for backgrounds, surfaces, borders, text, actions, and states.
+
+### 8. Test Contrast and Context
+
+Check text, icons, borders, focus rings, and disabled states against WCAG thresholds. Normal text needs at least 4.5:1, large text at least 3:1, and meaningful UI components at least 3:1. The [accessibility section of the color theory guide](/blog/color-theory-in-design#color-theory-and-accessibility) explains the requirements.
+
+Then test in context: real content, long labels, small text, charts, empty states, and dark mode. A palette that passes in a swatch row can still fail in a real layout.
+
+### 9. Document the Palette
+
+Document the tokens, their roles, and the combinations that are approved. Include a short do/don’t section for common cases such as text on primary, accent on neutral, and status colors. Without documentation, the palette will drift as new screens are added.
+
+## Worked Example: A Complete Token Set
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `background` | `#F8FAFC` | Page background |
+| `surface` | `#FFFFFF` | Cards and panels |
+| `surface-muted` | `#F1F5F9` | Secondary surfaces |
+| `border` | `#E2E8F0` | Dividers and outlines |
+| `text` | `#0F172A` | Primary text |
+| `text-muted` | `#475569` | Secondary text |
+| `primary` | `#2563EB` | Primary action |
+| `primary-hover` | `#1D4ED8` | Primary hover |
+| `primary-foreground` | `#FFFFFF` | Text on primary |
+| `accent` | `#F97316` | Highlight and badge |
+| `success` | `#16A34A` | Success state |
+| `warning` | `#D97706` | Warning state |
+| `error` | `#DC2626` | Error state |
+| `info` | `#0EA5E9` | Informational state |
+
+This is a starting point, not a finished brand system. Verify every foreground/background pair, adapt the hues to the brand, and add dark-mode values rather than reusing the light ones.
+
+## Pairs to Check Before Shipping
+
+| Pair | Minimum target |
+| --- | --- |
+| Body text on background or surface | 4.5:1 |
+| Large text (18pt, or 14pt bold) | 3:1 |
+| Text on a primary button | 4.5:1 (or 3:1 if large) |
+| Icons and control boundaries | 3:1 |
+| Focus indicator against adjacent colors | 3:1 |
+| Disabled controls | Exempt under WCAG, but still aim for legibility |
+
+These are minimums, not goals. Body text often benefits from more contrast, and a button that barely passes can still feel weak. Check the actual token pairs, not just the raw swatches.
+
+## Building the Dark-Mode Version
+
+Do not invert the light palette. Dark mode is a separate set of values with the same roles.
+
+- Replace white surfaces with a dark neutral that still separates background, card, and border.
+- Slightly desaturate bright accents; the saturation that feels lively on white can glare on a dark surface.
+- Darken semantic fills and use lighter text or icon variants.
+- Keep the primary action recognizable, but check the primary-foreground pair again.
+- Test elevation. Shadows are less visible in dark mode, so borders and surface steps carry more of the hierarchy.
+
+Start from the token list, not individual components, so every screen inherits the same dark values.
+
+## How to Keep the Palette Balanced Over Time
+
+- **Use tokens everywhere.** One-off hex values are how palettes drift.
+- **Add a color only when it has a job.** If you cannot name the role, it probably does not belong.
+- **Review new colors against the existing scale.** Prefer an existing step over a new value.
+- **Check states, not just defaults.** Hover, focus, active, disabled, and selected states need colors too.
+- **Audit dark mode separately.** A dark palette is not a simple inversion of the light one.
+- **Keep the documentation current.** A palette is a system, and systems need maintenance.
+
+## Common Mistakes
+
+- **Starting with five brand colors.** Begin with one primary and one accent; expand only when a role requires it.
+- **Skipping the neutral scale.** A single gray forces ad-hoc values for borders, surfaces, and text.
+- **Using too many accents.** An accent loses meaning when it appears on every component.
+- **Reusing semantic colors as brand colors.** Error red and brand red should not be the same token.
+- **Naming tokens by hue.** Renaming a hue later becomes a migration problem.
+- **Testing only in swatches.** Real layouts expose contrast and hierarchy problems that swatches hide.
+- **Ignoring dark mode until the end.** Dark-mode values affect the palette structure, not just the final colors.
+
+## A Final Checklist
+
+1. Write down the project constraints and medium.
+2. Choose one brand hue and one accent.
+3. Build a neutral scale with a deliberate undertone.
+4. Build a brand scale with enough steps for states.
+5. Add semantic colors for success, warning, error, and info.
+6. Name tokens by role.
+7. Check WCAG contrast for text and UI.
+8. Test light mode, dark mode, and interactive states.
+9. Document the palette and its approved combinations.
+
+## Conclusion
+
+A balanced palette is a small system: a few hue families, a full neutral scale, one accent, clear semantic colors, and tokens that name the job rather than the color. Build it in layers, test it with real content, and document it so it survives the next feature.
+
+If you want to compare palettes in realistic interfaces, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. You can check hierarchy, proportion, and contrast across real website sections before committing to a palette. For the fundamentals, start with [Color Theory in Design](/blog/color-theory-in-design); for hue selection, read [The Color Wheel Explained](/blog/color-wheel-explained).

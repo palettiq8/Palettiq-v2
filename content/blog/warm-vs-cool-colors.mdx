@@ -1,0 +1,150 @@
+import {
+  RelativeTemperature,
+  SwatchRow,
+  TemperatureScale,
+} from "@/components/Blog/ArticleVisuals";
+
+Color temperature is one of the simplest ideas in design and one of the most context-dependent. We call reds and oranges warm, blues and greens cool, and then discover that the same red can feel warm next to blue and cool next to orange.
+
+This guide explains what temperature actually describes, why it shifts, and how to use it deliberately in interfaces and brand systems. For the broader fundamentals, see [Color Theory in Design](/blog/color-theory-in-design). For hue relationships, see [The Color Wheel Explained](/blog/color-wheel-explained) and [Understanding Color Harmony](/blog/color-harmony-guide).
+
+## What Makes a Color Warm or Cool?
+
+Warm colors sit around red, orange, and yellow. Cool colors sit around green, blue, and violet. Neutral colors — white, black, gray, and brown — can lean warm or cool depending on their undertone.
+
+The categories are useful but not absolute. Temperature is a tendency, not a fixed property. A heavily desaturated red can read almost neutral; a bright blue can feel energetic. Value and saturation affect temperature as much as hue does.
+
+<TemperatureScale />
+
+## Temperature Is Relative
+
+Temperature depends on comparison. The same violet looks warmer on a blue surface and cooler on an orange one. A warm gray beside a cool gray can feel distinctly peach; on its own, it may look neutral.
+
+<RelativeTemperature />
+
+This is why “warm” and “cool” are relational labels, not values you can assign from a hex code alone. When you evaluate a palette, judge each color against its neighbors rather than in isolation.
+
+## How Temperature Affects Perception
+
+Warm colors are often described as advancing, active, and close. Cool colors are often described as receding, calm, and distant. These are perceptual tendencies, not universal laws. Value contrast still matters more for readability, and culture and personal experience influence what a color means.
+
+Warm–cool contrast can create depth. A warm element on a cool surface tends to move forward; a cool element on a warm surface can recede. Use that effect to support hierarchy, not as a substitute for contrast.
+
+## How to Shift a Color's Temperature
+
+Temperature is not a switch. You can move a color warmer or cooler in small steps:
+
+- **To warm a hue,** shift it toward red, orange, or yellow. A blue can become violet-blue; a gray can gain a red or yellow undertone.
+- **To cool a hue,** shift it toward green, blue, or violet. An orange can become red-orange; a gray can gain a blue or green undertone.
+- **Use saturation carefully.** A more saturated warm color reads warmer; a desaturated warm color can read neutral.
+- **Changing value alone does not change temperature.** A lighter red is still warm; it simply has less visual weight.
+
+Test the shift next to the colors it will sit with, not in isolation.
+
+## Warm and Cool Neutrals
+
+Neutrals are not automatically neutral in temperature. White can be warm (cream) or cool (blue-white). Gray can lean brown or red, or blue and green. Black can also carry a warm or cool cast in practice.
+
+This matters because neutrals cover most of an interface's surface area. A cool gray background can make a warm accent feel warmer; a warm gray can soften a cool blue. Choose neutrals that support the dominant temperature, and keep text neutrals readable.
+
+<SwatchRow
+  label="Warm vs cool neutrals"
+  colors={[
+    { name: "Warm white", hex: "#FAF5EF" },
+    { name: "Warm gray", hex: "#D6D3D1" },
+    { name: "Cool gray", hex: "#CBD5E1" },
+    { name: "Cool white", hex: "#F1F5F9" },
+  ]}
+  note="All four are light neutrals, but the undertone changes how they relate to the palette."
+/>
+
+## Using Temperature in UI
+
+### Backgrounds and Surfaces
+
+Cool, low-saturation backgrounds tend to recede and let content lead. Warm backgrounds can feel inviting, but they can also dominate large areas. A neutral with a slight temperature bias is usually easier to work with than a strongly warm surface.
+
+### Buttons and Calls to Action
+
+Use a warm accent when you want attention, especially on a cool or neutral interface. Reserve it for the primary action. A warm accent on every button stops being an accent.
+
+<SwatchRow
+  label="Warm accents"
+  colors={[
+    { name: "Red", hex: "#DC2626" },
+    { name: "Orange", hex: "#F97316" },
+    { name: "Amber", hex: "#F59E0B" },
+  ]}
+  note="Pick one for the primary action; the others can support it."
+/>
+
+### Status and Feedback
+
+Warm hues often carry warning or error conventions, while cool hues often carry informational ones. Conventions vary by product and culture, so define the roles and keep them consistent. Pair color with an icon or text; never rely on temperature alone.
+
+### Data Visualization
+
+Warm-to-cool scales work well for sequential data, but check the value order and color-blind safety. A temperature gradient is not a substitute for labels, values, or a legend.
+
+### Branding
+
+Temperature sets tone. Warm palettes often feel energetic or approachable; cool palettes often feel calm or technical. These are starting points, not guarantees. Test the palette with the audience it is meant to serve.
+
+## Balancing Warm and Cool Colors
+
+Choose a dominant temperature. A 50/50 split often feels unresolved; one side should lead and the other should support. A cool-dominant interface with one warm accent is a common and effective pattern.
+
+Neutrals can bridge temperature differences. A warm gray can connect a warm brand color to a cool blue; a cool gray can do the opposite. If a palette feels disconnected, add a neutral bridge before adding another hue.
+
+<SwatchRow
+  label="A cool-dominant interface with one warm accent"
+  colors={[
+    { name: "Page background", hex: "#F1F5F9" },
+    { name: "Text", hex: "#0F172A" },
+    { name: "Primary blue", hex: "#2563EB" },
+    { name: "Warm accent", hex: "#F97316" },
+  ]}
+  note="Most of the interface stays cool and neutral, so the warm accent has room to work."
+/>
+
+Temperature contrast is most useful when it marks hierarchy: warm for the action, cool for the structure.
+
+## A Worked Example: Rebalancing a Warm-Heavy Page
+
+Suppose a landing page uses a warm cream background, orange buttons, amber highlights, and warm brown text. It feels energetic, but the content is hard to scan and every section competes.
+
+1. **Keep the warm brand color, but reduce its area.** Use it for the primary action and one highlight.
+2. **Cool the structure.** Switch the page background to a near-neutral with a slight cool bias, and use cooler gray surfaces and text.
+3. **Add a neutral bridge.** A neutral that sits between the warm brand and the cool structure prevents the palette from splitting in two.
+4. **Recheck contrast.** The warm accent should now be the only element that advances.
+
+The palette did not lose its warmth; it gained hierarchy. A warm accent is strongest when the surrounding interface is not also warm.
+
+## Temperature and Accessibility
+
+Temperature is not a contrast metric. A warm orange and a cool blue can have the same lightness and become unreadable together. Check contrast separately; the [accessibility section of the color theory guide](/blog/color-theory-in-design#color-theory-and-accessibility) covers the WCAG thresholds.
+
+Temperature can also hide state differences. Warm red and warm orange may be distinguishable to you but not to someone with color vision deficiency. Pair color with icons, labels, or patterns. On dark surfaces, reduce the saturation of warm accents to avoid glare, and check that cool elements do not disappear into the background.
+
+## Common Mistakes
+
+- **Treating temperature as absolute.** A hex code does not have a fixed temperature; its neighbors change how it reads.
+- **Using warm and cool as the only contrast.** Temperature is not a contrast ratio. Check value and contrast separately.
+- **Splitting the design 50/50.** Without a dominant temperature, the palette can feel unresolved.
+- **Overusing warm accents.** Warm colors draw attention, but only while they are scarce.
+- **Ignoring dark mode.** Warm colors can glare on dark surfaces, while cool colors may recede too far.
+- **Assuming a color means the same thing to everyone.** Culture and personal experience change interpretation; test the palette with real users.
+
+## A Practical Workflow
+
+1. **Choose a dominant temperature.** Decide whether the design should feel warmer or cooler overall.
+2. **Assign roles.** Set the background, surface, text, primary action, and accent before refining individual colors.
+3. **Use the opposite temperature for contrast.** Let the accent be the exception, not the rule.
+4. **Check value and accessibility.** Verify text and UI contrast; temperature alone does not make an interface readable.
+5. **Test in context.** Review the palette in light and dark mode, with real content and real states.
+
+## Conclusion
+
+Temperature is a relationship, not a label. Warm and cool colors can create depth, hierarchy, and mood, but only when they are balanced against value, contrast, and context. Decide which temperature should lead, use the other deliberately, and test the result where it will actually appear.
+
+If you want to compare warm and cool palettes in realistic layouts, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. For the fundamentals behind these decisions, read [Color Theory in Design](/blog/color-theory-in-design) and its [accessibility section](/blog/color-theory-in-design#color-theory-and-accessibility).

@@ -1,0 +1,258 @@
+import { ProportionBar, SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+Color harmony is often explained as a list of schemes: complementary, analogous, triadic, and so on. Learning the names is useful, but it does not explain why one palette feels balanced and another feels noisy even when both follow the same rule.
+
+This guide covers every major harmony scheme, what each one is good at, where it breaks down, and how to choose between them. For the underlying color properties, see [Color Theory in Design](/blog/color-theory-in-design). For choosing a base hue on the wheel, see [The Color Wheel Explained](/blog/color-wheel-explained).
+
+## What Color Harmony Actually Means
+
+Harmony is the balanced interaction of colors, not just a combination that follows a geometric rule. Four things decide whether a palette works:
+
+- **Hue relationship:** how the hues relate on the color wheel.
+- **Value contrast:** whether elements separate in lightness.
+- **Saturation:** how loud or muted each color is.
+- **Proportion:** how much space each color occupies.
+
+A scheme can satisfy the first and fail the rest. A complementary pair can still fail if the two colors have similar lightness; hue contrast does not guarantee readable text. A triadic palette can look chaotic if all three colors are equally loud. Harmony comes from managing all four factors, not from picking the right angle alone.
+
+## The Seven Core Harmony Schemes
+
+Most color systems describe seven schemes. Each is a starting structure, not a guarantee.
+
+### Monochromatic
+
+A monochromatic scheme uses one hue and varies its value and saturation.
+
+- **How it works:** choose a base hue, then build tints, shades, and muted versions of it.
+- **Use it when:** you want cohesion, a calm interface, or a design system with many related surfaces.
+- **Watch out for:** low contrast between adjacent elements, especially in charts and status indicators. One hue can also make it harder to distinguish categories.
+
+<SwatchRow
+  label="Monochromatic: teal"
+  colors={[
+    { name: "Deep", hex: "#0F766E" },
+    { name: "Base", hex: "#14B8A6" },
+    { name: "Light", hex: "#5EEAD4" },
+    { name: "Pale", hex: "#CCFBF1" },
+  ]}
+  note="The hue stays the same; contrast comes from value and saturation."
+/>
+
+### Analogous
+
+An analogous scheme uses hues that sit next to each other on the wheel.
+
+- **How it works:** pick a base hue and one or two neighbors, such as green, yellow-green, and yellow.
+- **Use it when:** you want a natural, calm, or cohesive mood with more variety than a monochromatic palette.
+- **Watch out for:** weak hierarchy when every color comes from the same slice of the wheel. Use value and saturation to separate elements.
+
+A high-key analogous scheme adds white to the adjacent hues. It produces a soft, atmospheric palette, but it reduces contrast further, so it needs careful text and UI colors.
+
+<SwatchRow
+  label="Analogous: green to yellow"
+  colors={[
+    { name: "Deep green", hex: "#166534" },
+    { name: "Green", hex: "#22C55E" },
+    { name: "Yellow-green", hex: "#A3E635" },
+  ]}
+  note="Related hues feel calm, but they need value contrast to create hierarchy."
+/>
+
+### Complementary
+
+A complementary scheme pairs colors opposite each other on the wheel.
+
+- **How it works:** choose a base hue and its opposite, such as blue and orange or purple and yellow.
+- **Use it when:** you need strong emphasis, a clear primary action, or a high-impact brand moment.
+- **Watch out for:** vibration and fatigue when both colors are fully saturated in large areas. Red and green are also a difficult pair for many color-blind users.
+
+<SwatchRow
+  label="Complementary: violet and yellow"
+  colors={[
+    { name: "Violet", hex: "#7C3AED" },
+    { name: "Yellow", hex: "#FACC15" },
+  ]}
+  note="High hue contrast; let one color dominate rather than splitting the design evenly."
+/>
+
+### Split-Complementary
+
+A split-complementary scheme uses a base hue plus the two hues adjacent to its complement. It is sometimes called compound harmony.
+
+- **How it works:** find the complement, then move one step to either side instead of using the complement itself.
+- **Use it when:** you want contrast, but a direct complementary pair feels too harsh.
+- **Watch out for:** ambiguity about which color is the accent. Choose one dominant color and treat the other two as support.
+
+<SwatchRow
+  label="Split-complementary: green, orange, red-violet"
+  colors={[
+    { name: "Green", hex: "#16A34A" },
+    { name: "Orange", hex: "#F97316" },
+    { name: "Red-violet", hex: "#DB2777" },
+  ]}
+  note="The two warm accents sit beside green's complement, softening the clash."
+/>
+
+### Triadic
+
+A triadic scheme uses three hues spaced evenly around the wheel, roughly 120° apart.
+
+- **How it works:** place an equilateral triangle on the wheel; the three corners are your hues.
+- **Use it when:** you need a vibrant palette with several distinct accents, such as categories, tags, or a playful brand.
+- **Watch out for:** balance. Three strong hues at equal strength compete. Let one color lead and mute or reduce the other two.
+
+<SwatchRow
+  label="Triadic: red, yellow, blue"
+  colors={[
+    { name: "Red", hex: "#DC2626" },
+    { name: "Yellow", hex: "#FACC15" },
+    { name: "Blue", hex: "#2563EB" },
+  ]}
+  note="Vibrant and balanced in hue, but rarely balanced in equal amounts."
+/>
+
+### Tetradic
+
+A tetradic scheme uses two complementary pairs, usually forming a rectangle on the wheel. It is also called a double-complementary scheme.
+
+- **How it works:** choose two pairs of opposites, such as blue/orange and red/green.
+- **Use it when:** you need a rich palette with several accent colors and can manage the complexity.
+- **Watch out for:** balance. Tetradic is the hardest scheme to keep coherent. Pick one dominant color and let the other three support it; equal amounts usually look chaotic.
+
+<SwatchRow
+  label="Tetradic: two complementary pairs"
+  colors={[
+    { name: "Blue", hex: "#2563EB" },
+    { name: "Orange", hex: "#F97316" },
+    { name: "Red", hex: "#DC2626" },
+    { name: "Green", hex: "#16A34A" },
+  ]}
+  note="Rich but demanding: one color must clearly lead."
+/>
+
+### Square
+
+A square scheme is a variant of tetradic that uses four colors spaced evenly around the wheel, roughly 90° apart.
+
+- **How it works:** place a square on the wheel and take the four corner hues.
+- **Use it when:** you want four distinct colors that feel evenly related, such as a playful editorial system or a multi-category product.
+- **Watch out for:** visual noise. Square schemes often work best when all four colors appear consistently, but they still need a dominant color and clear roles.
+
+<SwatchRow
+  label="Square: four evenly spaced hues"
+  colors={[
+    { name: "Violet", hex: "#7C3AED" },
+    { name: "Amber", hex: "#F59E0B" },
+    { name: "Emerald", hex: "#10B981" },
+    { name: "Sky", hex: "#0EA5E9" },
+  ]}
+  note="Four related accents; use them consistently rather than equally."
+/>
+
+## The Schemes at a Glance
+
+| Scheme | Hues | Contrast | Balance difficulty | Best for |
+| --- | --- | --- | --- | --- |
+| Monochromatic | One hue | Low to high, depending on value | Low | Minimal interfaces and systems |
+| Analogous | Adjacent hues | Low to medium | Low | Calm, cohesive layouts |
+| Complementary | Two opposites | High | Medium | Emphasis and primary actions |
+| Split-complementary | Base plus two near-complements | Medium to high | Medium | Contrast with less tension |
+| Triadic | Three evenly spaced | High | Medium to high | Categories and playful brands |
+| Tetradic | Two complementary pairs | High | High | Rich, multi-accent palettes |
+| Square | Four evenly spaced | High | High | Consistent multi-color systems |
+
+## Proportion Decides Whether Harmony Reads
+
+A harmony scheme describes hue relationships, but it says nothing about how much of each color to use. That is why two palettes can use the same three hues and feel completely different.
+
+The classic guideline is **60–30–10**: roughly 60% dominant color, 30% supporting color, and 10% accent. Treat it as a starting point, not a law. The useful idea is that a palette needs hierarchy. Most of the interface should be quiet; a smaller share supports it; a very small share draws attention.
+
+<ProportionBar
+  label="A 60–30–10 starting point"
+  colors={[
+    { name: "Dominant neutral", hex: "#F1F5F9", weight: 60 },
+    { name: "Supporting blue", hex: "#2563EB", weight: 30 },
+    { name: "Accent orange", hex: "#F97316", weight: 10 },
+  ]}
+  note="The accent has power because it is scarce. Using it everywhere removes the hierarchy."
+/>
+
+Value contrast matters more than hue harmony for readability. A perfectly analogous palette with similar lightness still produces weak text, buttons, and borders. Check value in grayscale before blaming the hue relationship.
+
+## Choosing a Scheme for the Job
+
+- **Calm, content-first interface:** monochromatic or analogous.
+- **One clear primary action:** complementary or split-complementary.
+- **Multiple categories or a playful brand:** triadic or square.
+- **Rich brand system with several accents:** tetradic, with a strict dominant color.
+- **Premium, minimal product:** monochromatic neutrals with one small accent.
+- **Charts and data:** choose a scheme, then add labels, value differences, and patterns; do not rely on hue alone.
+
+If two schemes seem equally suitable, choose the simpler one. It is easier to maintain, easier to make accessible, and less likely to overwhelm the content.
+
+## Worked Example: One Base Color, Different Schemes
+
+Start with the same blue (#2563EB) and change only the relationship:
+
+| Scheme | Colors added | Effect | Good for |
+| --- | --- | --- | --- |
+| Monochromatic | Darker and lighter blues | Quiet, unified | Backgrounds and systems |
+| Analogous | Cyan and green | Calm, related | Content sections |
+| Complementary | Orange | Strong contrast | Primary button or one metric |
+| Split-complementary | Red-orange and yellow-orange | Contrast with less tension | A small accent set |
+| Triadic | Red and yellow | Vibrant, multi-accent | Categories and playful brands |
+
+The base color did not change; the relationship did. That is the useful mental model: a scheme is a direction, not a fixed palette.
+
+## How Many Colors Do You Actually Need?
+
+Most interfaces do not need seven hues. A practical starting point is:
+
+- one dominant hue for brand and primary actions;
+- one neutral family for backgrounds, surfaces, and text;
+- one accent for attention;
+- semantic colors for success, warning, and error.
+
+That is several values, but only a few hue families. Add more hues only when each has a role. A tetradic palette is not automatically better than a monochromatic one; it is simply harder to control.
+
+## Harmony in UI: Roles, States, and Accessibility
+
+A harmony scheme becomes a usable interface only when each color has a job. Define roles such as background, surface, text, primary action, secondary action, accent, success, warning, and error.
+
+Keep neutrals dominant. Brand and accent colors should support the content, not compete with it. Semantic colors should stay semantic: if green means success, do not reuse the same green as a decorative brand accent, or users will misread the interface.
+
+Contrast is a separate requirement from harmony. The accessibility section of the [color theory guide](/blog/color-theory-in-design#color-theory-and-accessibility) covers the WCAG thresholds; the short version is that normal text needs at least 4.5:1 and large text at least 3:1. A harmonious hue pair can still fail those numbers.
+
+Color alone should not carry meaning. Pair states and categories with text, icons, labels, or patterns. Red and green are especially risky as the only distinction for error and success. Test the palette in light and dark mode, and check how it reads for color-blind users.
+
+## Does Harmony Work in Dark Mode?
+
+A palette that feels balanced on white can lose its relationships on a dark surface. Hue differences remain, but perceived lightness and saturation shift. Dark mode usually needs darker surfaces instead of pure black, accents that are slightly desaturated to avoid glare, and separately checked text and UI contrast.
+
+Do not simply invert the palette. Test the same scheme in both themes and adjust values, not just hues.
+
+## Common Harmony Mistakes
+
+- **Treating a scheme as a rule.** A palette can follow a scheme and still fail on contrast, proportion, or context.
+- **Using every color equally.** Equal amounts of three or four strong hues produce noise, not harmony.
+- **Ignoring value contrast.** Hue relationships do not guarantee readable text.
+- **Adding too many colors.** A simple scheme with clear roles usually beats a complex one.
+- **Skipping semantic roles.** If every hue is decorative, users cannot tell what is clickable or what state they are in.
+- **Forgetting dark mode.** A palette that works on white can collapse on a dark surface.
+- **Testing only in a swatch row.** A palette that looks balanced in isolation can fail in a real layout.
+
+## A Practical Harmony Workflow
+
+1. **Define the job.** Decide what the design needs to emphasize and what should stay quiet.
+2. **Choose one dominant color.** Base it on brand, content, or audience expectations.
+3. **Pick one scheme.** Use the list above to match the job rather than choosing a favorite combination.
+4. **Assign roles and proportions.** Decide which color is background, support, and accent before refining values.
+5. **Adjust value and saturation.** Fix hierarchy and readability before adding another hue.
+6. **Check contrast and color-blind safety.** Verify text, UI components, and states.
+7. **Test in context.** Review the palette in the real layout, in both themes, with real content.
+
+## Conclusion
+
+Color harmony is a relationship, not a formula. The seven schemes give you useful starting structures, but the final result depends on value, saturation, proportion, roles, context, and accessibility. Pick one scheme deliberately, give every color a job, and test the palette where it will actually appear.
+
+If you want to compare harmonious palettes in context, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. You can see how proportion and contrast behave across realistic website sections before committing to a palette. For the fundamentals, read [Color Theory in Design](/blog/color-theory-in-design); for choosing a base hue, read [The Color Wheel Explained](/blog/color-wheel-explained).
