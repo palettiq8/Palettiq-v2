@@ -214,8 +214,8 @@ export function AccountSettings({
                   className={cn(
                     "relative flex min-h-28 flex-col items-start gap-3 rounded-xl border p-4 text-left transition-colors",
                     isActive
-                      ? "border-primary bg-primary/5"
-                      : "border-border hover:bg-muted/50",
+                      ? "border-border bg-muted text-foreground"
+                      : "border-border hover:border-transparent hover:bg-muted hover:text-foreground",
                     !mounted && "cursor-wait opacity-60",
                   )}
                 >
@@ -223,12 +223,12 @@ export function AccountSettings({
                     <Icon
                       className={cn(
                         "size-5",
-                        isActive ? "text-primary" : "text-muted-foreground",
+                        isActive ? "text-foreground" : "text-muted-foreground",
                       )}
                     />
 
                     {isActive && (
-                      <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                      <span className="flex size-5 items-center justify-center rounded-full bg-foreground text-background">
                         <Check className="size-3" />
                       </span>
                     )}
@@ -288,10 +288,10 @@ export function AccountSettings({
           description="Permanently remove your account and all associated data."
         />
 
-        <div className="flex flex-col gap-4 rounded-xl border border-destructive/30 bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/10">
-              <Trash2 className="size-4 text-destructive" />
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
+              <Trash2 className="size-4 text-muted-foreground" />
             </div>
 
             <div className="min-w-0 space-y-1">
@@ -304,8 +304,8 @@ export function AccountSettings({
           </div>
 
           <Button
-            variant="destructive"
-            className="w-full shrink-0 sm:w-auto"
+            variant="outline"
+            className="w-full shrink-0 text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto"
             type="button"
             onClick={() => setDeleteOpen(true)}
           >

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { SiInstagram, SiPinterest } from "@icons-pack/react-simple-icons";
+import { SiInstagram, SiPinterest, SiX } from "@icons-pack/react-simple-icons";
 import Image from "next/image";
 import { FooterBrand } from "./FooterBrand";
 import { Button } from "@/components/ui/button";
@@ -145,6 +145,22 @@ export function Footer() {
                 }
               >
                 <SiPinterest className="size-4.5" />
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                nativeButton={false}
+                render={
+                  <a
+                    href="https://x.com/palettiq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X"
+                  />
+                }
+              >
+                <SiX className="size-4.5" />
               </Button>
             </div>
           </div>

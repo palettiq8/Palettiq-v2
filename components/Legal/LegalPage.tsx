@@ -52,8 +52,8 @@ export function LegalPage({
               className={cn(
                 "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 isActive
-                  ? "border-primary bg-primary/5 text-foreground"
-                  : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
+                  ? "border-border bg-muted text-foreground"
+                  : "border-border text-muted-foreground hover:border-transparent hover:bg-muted hover:text-foreground",
               )}
             >
               {link.label}

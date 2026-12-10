@@ -200,14 +200,14 @@ export function FeedbackForm({ initialType }: FeedbackFormProps) {
                     className={cn(
                       "group flex w-full items-center gap-4 p-4 text-left transition-colors sm:p-5",
                       index !== 0 && "border-t",
-                      isActive ? "bg-primary/5" : "hover:bg-muted/50",
+                      isActive ? "bg-muted" : "hover:bg-muted",
                     )}
                   >
                     <span
                       className={cn(
                         "flex size-10 shrink-0 items-center justify-center rounded-full transition-colors",
                         isActive
-                          ? "bg-primary text-primary-foreground"
+                          ? "bg-background text-foreground"
                           : "bg-muted text-muted-foreground group-hover:text-foreground",
                       )}
                     >
@@ -233,12 +233,12 @@ export function FeedbackForm({ initialType }: FeedbackFormProps) {
                       className={cn(
                         "flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors",
                         isActive
-                          ? "border-primary"
+                          ? "border-foreground"
                           : "border-border group-hover:border-muted-foreground/50",
                       )}
                     >
                       {isActive && (
-                        <span className="size-2.5 rounded-full bg-primary" />
+                        <span className="size-2.5 rounded-full bg-foreground" />
                       )}
                     </span>
                   </button>
