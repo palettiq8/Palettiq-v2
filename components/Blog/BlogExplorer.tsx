@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarDays, Clock } from "lucide-react";
 
 import { cn } from "cn";
@@ -16,6 +17,7 @@ interface BlogCategoryGroup {
 
 interface BlogExplorerProps {
   categories: BlogCategoryGroup[];
+  availableSlugs: string[];
 }
 
 const blogDateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -24,8 +26,12 @@ const blogDateFormatter = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
 });
 
-export function BlogExplorer({ categories }: BlogExplorerProps) {
+export function BlogExplorer({
+  categories,
+  availableSlugs,
+}: BlogExplorerProps) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const availableSlugSet = new Set(availableSlugs);
 
   const visibleCategories =
     activeCategory === "all"
@@ -89,7 +95,15 @@ export function BlogExplorer({ categories }: BlogExplorerProps) {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {category.posts.map((post) => (
-                <PostCard key={post.slug} post={post} />
+                <PostCard
+                  key={post.slug}
+                  post={post}
+                  href={
+                    availableSlugSet.has(post.slug)
+                      ? `/blog/${post.slug}`
+                      : undefined
+                  }
+                />
               ))}
             </div>
           </section>
@@ -99,9 +113,9 @@ export function BlogExplorer({ categories }: BlogExplorerProps) {
   );
 }
 
-function PostCard({ post }: { post: BlogPost }) {
-  return (
-    <article className="group overflow-hidden rounded-2xl border border-border bg-card backdrop-blur-xl shadow-sm transition-colors hover:bg-background">
+function PostCard({ post, href }: { post: BlogPost; href?: string }) {
+  const card = (
+    <article className="group h-full overflow-hidden rounded-2xl border border-border bg-card backdrop-blur-xl shadow-sm transition-colors hover:bg-background">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         <Image
           src={post.coverImage}
@@ -140,5 +154,18 @@ function PostCard({ post }: { post: BlogPost }) {
         </div>
       </div>
     </article>
+  );
+
+  if (!href) {
+    return card;
+  }
+
+  return (
+    <Link
+      href={href}
+      className="block rounded-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+    >
+      {card}
+    </Link>
   );
 }

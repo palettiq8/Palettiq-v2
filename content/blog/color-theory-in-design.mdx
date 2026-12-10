@@ -1,0 +1,224 @@
+import {
+  ColorWheel,
+  PropertyDemo,
+  WarmCoolCompare,
+  SwatchRow,
+} from "@/components/Blog/ArticleVisuals";
+
+Color is one of the first things people notice about a design. It shapes how an interface feels before anyone reads a word, and choosing colors well is a skill built on observation, contrast, and an understanding of how colors interact.
+
+Color theory is the study of those interactions. It gives designers a shared language and a practical framework for building combinations that feel intentional. This guide covers the fundamentals, from the color wheel to harmony, accessibility, and everyday UI decisions.
+
+## What Is Color Theory?
+
+Color theory is the body of principles that explains how colors relate and how people perceive them. It includes the color wheel, color models, harmony relationships, and the effects of lightness, saturation, and temperature.
+
+Color is a perception, not a fixed property of an object. Light source, surrounding colors, and the viewer's visual system all influence what a color appears to be. The same hex value can look different on a white card or a dark background.
+
+Color also carries information. It separates a primary action from a secondary one, groups related content, and signals state. Inconsistent signals force users to decode the interface.
+
+## Understanding the Color Wheel
+
+The color wheel arranges hues in a circle so their relationships become visible. Sir Isaac Newton is credited with an early version in 1666. Colors near each other feel related; colors across from each other create strong contrast.
+
+<ColorWheel />
+
+### Primary, Secondary, and Tertiary Colors
+
+Traditional art education treats red, yellow, and blue as primary colors. Secondary colors mix two primaries — orange, green, and violet. Tertiary colors sit between a primary and a secondary, such as red-orange or blue-green.
+
+On screens, the model changes. Digital displays use additive color: red, green, and blue light combine to create the full range you see. Print uses a subtractive model, typically cyan, magenta, yellow, and black (CMYK), where inks absorb light. They describe different mediums.
+
+| Model | Primary colors | How it works | Where it is used |
+| --- | --- | --- | --- |
+| Traditional | Red, yellow, blue | Mixing pigments | Art and design education |
+| Additive (RGB) | Red, green, blue | Combining light | Screens and digital UI |
+| Subtractive (CMYK) | Cyan, magenta, yellow, black | Absorbing light with ink | Print production |
+
+For digital design, RGB and HSL/HSV are the practical models. They let you adjust hue, saturation, and lightness directly.
+
+## Understanding Color Properties
+
+Hue, saturation, and brightness or value describe most colors. Reasoning about them separately makes a palette easier to diagnose.
+
+### Hue
+
+Hue is the color family — red, orange, yellow, green, blue, violet. Changing hue changes the identity of the color. A blue button and an orange button may share lightness, but they communicate differently.
+
+### Saturation
+
+Saturation, also called chroma or intensity, describes how vivid or muted a color is. A fully saturated blue is intense; a desaturated blue drifts toward gray. Lowering saturation can make a loud palette feel more refined.
+
+### Brightness and Value
+
+Brightness, or value, describes how light or dark a color is. It is the property most responsible for contrast and readability. Two colors can be different hues but similar in value, which makes them hard to separate — a common problem when colored text sits on a colored background.
+
+<PropertyDemo />
+
+Troubleshoot one property at a time: reduce hues when a palette feels chaotic, and add value contrast when it feels flat.
+
+## Warm Colors vs. Cool Colors
+
+Warm colors — reds, oranges, and yellows — advance toward the viewer and feel energetic or inviting. Cool colors — greens, blues, and violets — recede and feel calmer or more formal. These are tendencies, not rules.
+
+Balance them deliberately. A neutral interface with one warm accent draws attention to a primary action. A cool, restrained palette lets a warm warning state stand out. Problems appear when everything competes at the same temperature.
+
+A red feels warm beside blue and cool beside orange, so judge temperature in context.
+
+<WarmCoolCompare />
+
+## Understanding Color Harmony
+
+Harmony describes combinations that feel balanced and coherent. The relationships below are starting points, not formulas. A palette can follow a rule and still fail if contrast, context, or proportion are wrong.
+
+### Complementary
+
+Complementary colors sit opposite each other, such as blue and orange or red and green. The opposition creates strong contrast and makes both feel more vivid.
+
+- **Use it for:** emphasis, calls to action, and high-impact brand moments.
+- **Watch out for:** vibration and fatigue when both are fully saturated in large areas.
+
+<SwatchRow
+  label="Complementary"
+  colors={[
+    { name: "Blue", hex: "#0B5CD5" },
+    { name: "Orange", hex: "#F76B15" },
+  ]}
+/>
+
+### Analogous
+
+Analogous colors sit next to each other, such as blue, blue-green, and green. Because they share underlying hues, they feel harmonious and calm.
+
+- **Use it for:** cohesive backgrounds, illustrations, and gentler interfaces.
+- **Watch out for:** weak hierarchy when every element comes from the same narrow slice of the wheel. Use value and saturation for separation.
+
+<SwatchRow
+  label="Analogous"
+  colors={[
+    { name: "Blue", hex: "#2563EB" },
+    { name: "Cyan", hex: "#06B6D4" },
+    { name: "Green", hex: "#10B981" },
+  ]}
+/>
+
+### Triadic
+
+Triadic palettes use three hues spaced evenly around the wheel, such as red, yellow, and blue. The result is vibrant and balanced because no single hue dominates.
+
+- **Use it for:** playful brands, editorial layouts, and designs needing multiple accents.
+- **Watch out for:** overuse. Let one color lead and treat the other two as support.
+
+<SwatchRow
+  label="Triadic"
+  colors={[
+    { name: "Red", hex: "#E5484D" },
+    { name: "Yellow", hex: "#F5D90A" },
+    { name: "Blue", hex: "#0B5CD5" },
+  ]}
+/>
+
+### Split-Complementary
+
+Split-complementary uses a base color plus the two colors adjacent to its complement. It keeps much of the contrast of a complementary scheme but softens the clash.
+
+- **Use it for:** contrast without the tension of direct opposites.
+- **Watch out for:** ambiguity about which color is the accent. Choose a clear dominant color.
+
+<SwatchRow
+  label="Split-complementary"
+  colors={[
+    { name: "Blue", hex: "#2563EB" },
+    { name: "Amber", hex: "#F59E0B" },
+    { name: "Red-orange", hex: "#F97316" },
+  ]}
+/>
+
+### Monochromatic
+
+A monochromatic palette uses one hue with variations in lightness and saturation. It is the most restrained relationship and the easiest to keep consistent.
+
+- **Use it for:** minimal interfaces, product surfaces, and systems needing many shades of one brand color.
+- **Watch out for:** insufficient contrast between adjacent elements, especially charts and status indicators.
+
+<SwatchRow
+  label="Monochromatic"
+  colors={[
+    { name: "Deep", hex: "#0A2A66" },
+    { name: "Base", hex: "#1B55B3" },
+    { name: "Light", hex: "#4C82D4" },
+    { name: "Pale", hex: "#A8C6F4" },
+  ]}
+/>
+
+## How Colors Influence Design and Perception
+
+Colors carry associations. In many Western contexts, blue suggests trust and technology, green growth and health, red urgency or danger, and yellow attention or warmth. These are shortcuts, not universal laws.
+
+Context matters. A red error state and a red sale badge use the same hue for different purposes. Culture changes meaning too: colors tied to celebration in one region may carry different connotations in another. Surrounding colors and personal experience also shift interpretation.
+
+Treat color psychology as a hypothesis. Test important decisions with real users in context; a palette can behave differently once it is inside an interface.
+
+## How to Apply Color Theory in Digital Design
+
+### Website Design
+
+Start with the content and the brand, not a favorite swatch. Choose a neutral base for most surfaces, one primary brand color for key actions, and a small set of semantic colors for success, warning, and error states.
+
+### UI/UX Design
+
+Use color to communicate function. Primary buttons should look interactive; secondary buttons should recede; destructive actions should be distinguishable. Keep hover, focus, active, and disabled states consistent so users learn them once.
+
+### Branding and Visual Identity
+
+A brand palette needs enough range for web, social, packaging, and print. Define a primary color, a secondary accent, and a set of neutrals. Test it at small sizes, in dark mode, and on both light and dark backgrounds.
+
+### Backgrounds, Text, Buttons, and Accents
+
+- **Backgrounds:** keep large surfaces quiet. A near-white or dark neutral gives content room to breathe.
+- **Text:** prioritize contrast over color. Body text should be easy to read for long periods.
+- **Buttons:** reserve the strongest color for the most important action on the screen.
+- **Accents:** use sparingly. An accent loses power when it appears everywhere.
+
+### Visual Hierarchy and Consistency
+
+Color should reinforce hierarchy, not replace it. Size, spacing, and weight already tell users what matters; color should make that order clearer. Reuse the same color for the same role across pages, and document those roles as the product grows.
+
+## Color Theory and Accessibility
+
+Readable combinations are a baseline requirement. Foreground and background contrast determines whether text is readable for people with low vision, color vision deficiencies, or glare.
+
+WCAG 2.2 Level AA requires a contrast ratio of at least **4.5:1** for normal text and **3:1** for large text — roughly 18pt regular or 14pt bold. User interface components and meaningful graphics need at least **3:1** against adjacent colors. These are minimums; body text often benefits from more.
+
+Color alone should never communicate important information. Pair color with text, an icon, a pattern, or a label so the meaning survives for people who cannot distinguish hues. WCAG's Use of Color criterion addresses this directly.
+
+For authoritative details, see the W3C explanations of [Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), and [Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
+
+## Common Color Theory Mistakes
+
+- **Too many hues.** Start with one dominant hue and one accent, then add only what content requires.
+- **Ignoring value contrast.** Two colors from different hue families can still be too close in brightness. Check them in grayscale.
+- **Saturating everything.** Full saturation everywhere creates noise. Let neutrals carry most of the interface.
+- **Assuming color meaning is universal.** Test associations with your audience instead of applying a generic chart.
+- **Using color as the only signal.** Error states, required fields, and chart categories need a second indicator.
+- **Forgetting dark mode.** A palette that works on white can fail on dark surfaces. Test both themes.
+- **Skipping accessibility checks.** Verify contrast with a tool, not by eye.
+
+## Practical Tips for Beginners
+
+1. **Define the job of each color.** Write down the role of each color before choosing values.
+2. **Start neutral.** Build the interface in grayscale first so hierarchy works without color.
+3. **Choose one dominant hue.** Add a second only when it has a clear role.
+4. **Use a harmony relationship as a constraint.** Pick complementary, analogous, triadic, split-complementary, or monochromatic deliberately.
+5. **Vary value and saturation before adding hues.** Most missing contrast can be solved without a new color.
+6. **Test at real sizes.** A palette that looks good in a large mockup may fail on a 12px label.
+7. **Check contrast.** Verify normal text, large text, icons, and focus states against WCAG thresholds.
+8. **Review both themes.** Check light and dark mode on the same screen, not in isolation.
+9. **Limit the palette.** A small, well-defined set is easier to maintain and harder to misuse.
+10. **Test with real content.** Placeholder text hides contrast and hierarchy problems that real content exposes.
+
+## Conclusion
+
+Color theory is less about memorizing rules and more about learning to see relationships. Once you understand hue, saturation, value, the color wheel, and the main harmony patterns, you can make decisions with a reason instead of guessing. Contrast testing and clear color roles then keep the work consistent and readable.
+
+The best way to build that judgment is to compare palettes in context. [Palettiq](/) is a palette exploration and visualization platform: you can browse palettes by color, mood, and style, then open them in the Palette Visualization experience to see how the same colors behave across realistic website interfaces. It is a practical way to test warmth, hierarchy, and contrast before committing a palette. The [Help Center](/help-center) covers exploration, saving, and visualization.

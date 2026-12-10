@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { blogPosts, type BlogPost } from "@/lib/blog";
+import { getAvailableBlogSlugs } from "@/lib/blog-content";
 import { BlogExplorer } from "@/components/Blog/BlogExplorer";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ function groupByCategory(posts: BlogPost[]) {
 
 export default function BlogPage() {
   const categories = groupByCategory(blogPosts);
+  const availableSlugs = getAvailableBlogSlugs();
 
   return (
     <div className="relative isolate mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
@@ -65,7 +67,10 @@ export default function BlogPage() {
           </p>
         </header>
 
-        <BlogExplorer categories={categories} />
+        <BlogExplorer
+          categories={categories}
+          availableSlugs={availableSlugs}
+        />
       </div>
     </div>
   );
