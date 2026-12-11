@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
+import { CalendarDays, Clock } from "lucide-react";
 
 import { blogPosts } from "@/lib/blog";
 import {
@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BlogBackButton } from "@/components/Blog/BlogBackButton";
 import { BlogToc } from "@/components/Blog/BlogToc";
 
 const CANONICAL_ORIGIN = "https://www.palettiq.net";
@@ -106,13 +107,7 @@ async function BlogArticleContent({ params }: BlogArticlePageProps) {
     <main className="mx-auto w-full max-w-6xl py-8 sm:py-10 xl:px-6">
       <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,48rem)_14rem] xl:items-start xl:justify-center">
         <div className="mx-auto w-full min-w-0 max-w-3xl px-4 sm:px-6">
-          <Link
-        href="/blog"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="size-3.5" />
-        Back to blog
-      </Link>
+          <BlogBackButton />
 
       <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-2xl border bg-muted">
         <Image

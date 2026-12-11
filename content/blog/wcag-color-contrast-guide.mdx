@@ -1,0 +1,247 @@
+WCAG color contrast is one of the most cited accessibility requirements and one of the most misunderstood. Teams often know “4.5:1” but are unsure which elements it applies to, when 3:1 is allowed, what AAA requires, and which exceptions are real.
+
+This guide explains the WCAG 2.2 success criteria that involve color, how to meet them in practice, and where designers commonly misapply them. For the readability side of contrast, see [How to Use Color Contrast](/blog/color-contrast-for-readability).
+
+## WCAG in Plain English
+
+WCAG is organized into guidelines, success criteria, and conformance levels.
+
+- **Level A** is the minimum baseline.
+- **Level AA** is the level most teams target, and many regulations reference it.
+- **Level AAA** is an enhanced level; it is not required for AA conformance.
+
+Each success criterion has a number, a level, and a testable requirement. Color is covered across several criteria, not just one contrast rule.
+
+## The Criteria That Involve Color
+
+| Success criterion | Level | What it requires | Applies to |
+| --- | --- | --- | --- |
+| 1.4.3 Contrast (Minimum) | AA | 4.5:1 normal text; 3:1 large text | Text and images of text |
+| 1.4.6 Contrast (Enhanced) | AAA | 7:1 normal text; 4.5:1 large text | Text and images of text |
+| 1.4.11 Non-text Contrast | AA | 3:1 | UI components and meaningful graphics |
+| 1.4.1 Use of Color | A | Color is not the only visual means | Links, errors, charts, states |
+| 2.4.7 Focus Visible | AA | Keyboard focus is visible | Interactive elements |
+| 2.4.11 Focus Not Obscured | AA | Focus is not entirely hidden | Sticky headers, overlays |
+| 2.4.13 Focus Appearance | AAA | Enhanced focus indicator | Optional enhanced target |
+| 1.4.5 Images of Text | AA | Use real text instead of images of text | Text rendered into images |
+
+This is the practical core for designers. Other criteria, such as resize text and reflow, also affect readability but are not color-contrast rules.
+
+## WCAG 2.1 vs. 2.2 in Practice
+
+The color-contrast criteria in 2.2 are largely the same as 2.1. The notable additions are focus-related: Focus Not Obscured (Minimum) and Focus Appearance. If a product already targets WCAG 2.1 AA, it does not automatically meet the new 2.2 focus requirements.
+
+For most teams, the practical target is still AA. The version matters for the audit checklist, not for the basic 4.5:1 and 3:1 thresholds.
+
+## Conformance Is Not a Badge
+
+WCAG conformance applies to full pages and processes, not to a palette or a component library in isolation. A component can pass contrast and still fail Use of Color, focus visibility, or another criterion.
+
+Legal requirements also vary by jurisdiction and may reference a specific WCAG version at a specific level. Consult legal or compliance guidance for your context. In general, say “designed to meet AA” rather than “WCAG compliant” unless the relevant pages have actually been audited.
+
+## Contrast (Minimum), 1.4.3
+
+Normal text needs a contrast ratio of at least **4.5:1** against its background. Large text needs at least **3:1**.
+
+Large text means roughly:
+
+- 18pt (24px) regular, or
+- 14pt (18.66px) bold.
+
+The ratio is calculated from relative luminance, not hue. A red and a green can have the same contrast against a background if their brightness is similar.
+
+### What counts as text
+
+The criterion applies to text in the page, including:
+
+- body copy, labels, and headings;
+- placeholder text;
+- text in form controls;
+- text in images of text;
+- text shown on hover or focus.
+
+Placeholder text is not exempt. It is text, even when it looks like a hint.
+
+### The 1.4.3 exceptions
+
+There are a few exceptions:
+
+- **Large text:** the lower 3:1 threshold applies.
+- **Incidental text:** decorative text, invisible text, or text inside a picture that contains significant other visual content.
+- **Logotypes:** text that is part of a logo or brand name has no contrast requirement.
+
+“Inactive user interface components” are also exempt, but that is an exemption from contrast, not a license to make a disabled control invisible.
+
+## A Short Note on Calculation
+
+The ratio compares relative luminance: `(L1 + 0.05) / (L2 + 0.05)`, where `L1` is the lighter color. Luminance is calculated from sRGB values, so hue is not part of the result.
+
+Use a contrast checker instead of estimating by eye, and avoid rounding up a borderline value. A computed 4.49:1 does not meet 4.5:1. Opacity, transparency, and blending can also change the effective pair, so test the rendered result.
+
+## Contrast (Enhanced), 1.4.6
+
+Level AAA raises the thresholds to **7:1** for normal text and **4.5:1** for large text.
+
+AAA is optional for teams targeting AA. Do not claim AAA conformance because a few pairs pass 7:1; AAA applies across the relevant content and criteria. For body text, 7:1 is a useful target when readability is especially important, but it is not the default requirement.
+
+## Large Text and Responsive Type
+
+Large text is based on the rendered size, not the design token. A 24px desktop heading may become 18px on mobile, and browser zoom or a user's font-size setting changes the size further.
+
+Check the size at each breakpoint and in the rendered browser. Do not shrink body text to qualify for the 3:1 threshold; if it is not genuinely large, it still needs 4.5:1. “Bold” is roughly a 700 weight, but the exact rendering depends on the typeface.
+
+## Non-text Contrast, 1.4.11
+
+User interface components and meaningful graphical objects need at least **3:1** contrast against adjacent colors.
+
+This includes:
+
+- input borders and control boundaries;
+- icons that convey meaning;
+- focus indicators;
+- selected, checked, and toggled states;
+- chart lines, bars, and meaningful graphical objects.
+
+### Boundaries and inactive controls
+
+A control does not always need a visible border if its text, icon, or position clearly identifies it. But if the boundary is the only way to recognize the control, the boundary needs 3:1.
+
+Logos and inactive components are exempt. Focus indicators are part of the active state and need to remain visible.
+
+## Use of Color, 1.4.1
+
+Color must not be the only visual means of conveying information, indicating an action, prompting a response, or distinguishing an element.
+
+Common failures:
+
+- an error shown only with a red border;
+- a link distinguished only by color;
+- chart series distinguished only by hue;
+- a required field indicated only by a colored asterisk;
+- a selected row indicated only by a background tint.
+
+Add text, an icon, an underline, a pattern, or another cue. This criterion is separate from contrast: a red border can pass contrast and still fail because it is the only signal.
+
+## Focus Criteria
+
+Keyboard focus is part of color accessibility.
+
+- **2.4.7 Focus Visible (AA):** the keyboard focus indicator must be visible.
+- **2.4.11 Focus Not Obscured (AA):** the focused element must not be entirely hidden by sticky headers, footers, or overlays.
+- **2.4.13 Focus Appearance (AAA):** an enhanced focus-indicator requirement.
+
+The focus indicator is also a UI component state, so it needs at least 3:1 against adjacent colors under 1.4.11. Do not remove outlines without an equally visible replacement.
+
+## Images of Text, 1.4.5
+
+Text rendered into an image cannot resize, reflow, or be read as text by assistive technology. Use real text where possible.
+
+Images of text are allowed when a particular presentation is essential, or when the text can be visually customized. Logos are exempt. A screenshot of a paragraph is not.
+
+## Disabled Controls, Placeholders, and Logos
+
+These are common sources of confusion.
+
+- **Disabled controls:** exempt from contrast requirements, but still should be recognizable and legible enough to understand.
+- **Placeholder text:** not exempt; it is text and needs contrast.
+- **Logos and brand names:** exempt from the text contrast requirement.
+- **Text in images:** subject to image-of-text requirements; contrast still matters.
+- **Decorative text:** can be exempt when it is purely decorative and conveys no information.
+
+Exemptions are narrow. Do not use them to justify low-contrast body copy.
+
+## A Component-by-Component Checklist
+
+| Component | What to check | Common failure |
+| --- | --- | --- |
+| Body text | 4.5:1 on every surface | Muted text set too light |
+| Headings | 3:1 only if genuinely large; otherwise 4.5:1 | Treating every heading as large text |
+| Buttons | Label against fill, including states | White text on a bright fill |
+| Links | 3:1 from surrounding text plus a non-color cue | Color-only link |
+| Inputs | Border, background, placeholder, error | Light 1px border with no other cue |
+| Focus | 3:1 against adjacent colors; not obscured | Invisible ring on a filled button |
+| Icons | 3:1 if meaningful | Low-contrast icon used as a control |
+| Charts | 3:1 for graphics; labels and patterns | Hue-only series |
+| Modals | Surface, border, and text contrast | Shadow-only separation |
+
+## Testing WCAG Contrast
+
+| Method | What it verifies | Limitation |
+| --- | --- | --- |
+| Contrast checker | A single foreground/background pair | Does not check states, images, or real content |
+| Browser devtools | Rendered colors on the page | Requires manual selection and interpretation |
+| Automated audit | Some text and UI contrast issues | Misses many dynamic and visual cases |
+| Manual page review | States, themes, images, and context | Time-consuming and dependent on judgment |
+| Color-blind simulation | Hue-only meaning | Does not measure contrast |
+| Keyboard test | Focus visibility and obscuring | Does not judge visual quality |
+
+Test the rendered colors, not just the design tokens. Opacity, blending, gradients, and images can change the effective pair. Check default, hover, focus, active, disabled, and error states in both themes.
+
+## How to Fix a Failing Pair
+
+Most failing pairs can be fixed by changing luminance rather than hue:
+
+- darken the foreground or lighten the background until the ratio passes;
+- remove opacity and use an explicit solid value;
+- add a solid panel or scrim behind text on images;
+- increase the font size or weight only when it genuinely qualifies as large text;
+- for UI components, add a visible border or stronger icon contrast;
+- for focus, use a dedicated ring token rather than the border color.
+
+Do not automatically aim for 7:1 everywhere. AA is the common requirement; higher contrast is useful for body text, but excessive contrast on every element can flatten hierarchy.
+
+## Applying WCAG to a Design System
+
+A design system should make the accessible choice the default.
+
+- Store approved text/background pairs as semantic tokens.
+- Document which pairs are approved for body text, large text, and UI.
+- Include hover, focus, disabled, and error values in the component specs.
+- Add contrast checks to the review or CI process where possible.
+- Keep a list of exceptions, such as logos or disabled controls, rather than leaving them implicit.
+- Pair color tokens with non-color cues in component documentation.
+
+If designers have to memorize ratios for every component, the system is doing too little. The tokens and documentation should encode the decisions.
+
+## Common Misunderstandings
+
+- **“Everything needs 4.5:1.”** Large text can use 3:1, and non-text UI can use 3:1.
+- **“3:1 is enough for all text.”** Only large text gets the lower text threshold.
+- **“AAA is required.”** AA is the common target; AAA is enhanced.
+- **“Passing an automated check means accessible.”** Contrast is one requirement among several.
+- **“Color blindness and contrast are the same issue.”** Contrast is luminance; use of color is a separate criterion.
+- **“Disabled text can be invisible.”** It is exempt, but still needs to communicate that the control exists.
+- **“A logo can be any color, so all brand text is exempt.”** The exemption is for the logo itself, not general text.
+- **“Dark mode is exempt.”** The same thresholds apply.
+
+## A Practical Compliance Workflow
+
+1. **Choose the target level.** AA is the usual baseline; decide whether AAA is required.
+2. **Inventory text and UI pairs.** Include every surface, state, and theme.
+3. **Check 1.4.3 and 1.4.6.** Normal text, large text, and text in images.
+4. **Check 1.4.11.** Controls, icons, focus, and meaningful graphics.
+5. **Check 1.4.1.** Add non-color cues wherever color carries meaning.
+6. **Check focus criteria.** Visible, unobscured, and 3:1 against adjacent colors.
+7. **Review exceptions.** Disabled, logos, and decorative text only where they genuinely apply.
+8. **Document the result.** Record the pairs tested, the level targeted, and any known exceptions.
+
+## A Simple Audit Record
+
+A short record makes results reviewable and regressions visible.
+
+| Page/component | Criterion | Pair | Ratio | Result | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Home hero CTA | 1.4.3 | `#FFFFFF` on `#3B82F6` | 3.68:1 | Fails normal; passes large | Darken fill or use a larger label |
+| Body text | 1.4.3 | `#475569` on `#F8FAFC` | 7.24:1 | Passes AA | — |
+| Input border | 1.4.11 | `#CBD5E1` on `#FFFFFF` | 1.48:1 | Fails | Strengthen boundary or add another cue |
+| Focus ring | 1.4.11 | `#2563EB` on `#F8FAFC` | 4.94:1 | Passes | Check on filled buttons too |
+
+The exact columns can change, but keep the page, criterion, pair, ratio, result, and owner.
+
+## Conclusion
+
+WCAG color contrast is not a single ratio. It is a set of criteria covering text, large text, UI components, graphics, focus, images of text, and the use of color as a signal.
+
+Target AA for normal text at 4.5:1, large text at 3:1, and meaningful UI at 3:1. Add non-color cues, test the rendered interface, and apply exceptions narrowly. For the readability side, see [How to Use Color Contrast](/blog/color-contrast-for-readability); for the broader accessibility workflow, see [How to Choose Accessible Colors](/blog/accessible-colors-for-ux).
+
+If you want to check a palette across real components, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. Conformance is easier to judge when the colors are applied to the interface.

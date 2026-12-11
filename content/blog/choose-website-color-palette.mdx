@@ -1,0 +1,209 @@
+import {
+  SwatchRow,
+  WebsitePalettePreview,
+} from "@/components/Blog/ArticleVisuals";
+
+A website palette is not a brand palette pasted onto a page. A brand palette has to work in a logo and a campaign; a website palette has to keep text readable, distinguish actions, survive forms and tables, and still make sense in dark mode. It is a functional system before it is a mood.
+
+This guide focuses on the website-specific decisions: page roles, contrast, states, tokens, and testing. For the general palette-building process, see [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette).
+
+## What a Website Palette Must Do
+
+A website palette has to support four jobs at once:
+
+- **Reading:** body text, headings, labels, and placeholders must stay legible.
+- **Navigation:** users need to distinguish links, menus, and current location.
+- **Action:** primary and secondary actions must be visually distinct.
+- **Feedback:** success, warning, error, and information states must be recognizable.
+
+That is why a website usually needs more than a brand color. It needs a neutral structure, a primary action color, a small accent, and semantic colors. The palette succeeds when those roles are predictable, not when every color is beautiful on its own.
+
+## Start With the Site's Job
+
+The same palette rules do not fit every website. Start with the primary task and content density.
+
+| Site type | Palette emphasis | Watch out for |
+| --- | --- | --- |
+| Blog or content site | Neutral background, strong text, one accent | Low-contrast gray text and too many category colors |
+| SaaS or dashboard | Neutral surfaces, clear primary action, semantic states | Chart overload, disabled states, dark mode |
+| E-commerce | Quiet UI, product imagery, high-contrast CTA | Brand color competing with product photos |
+| Portfolio or editorial | More expressive palette, strong type contrast | Readability and inconsistent page treatments |
+| Landing page | Strong hero, one clear CTA color | Text over images and too many accent colors |
+
+A content site should usually let the writing lead. A dashboard should let data and actions lead. An e-commerce site should let the products lead. The palette’s job changes with the site.
+
+## The Minimum Website Palette
+
+A practical website palette usually contains:
+
+- **Neutrals:** background, surface, border, primary text, and muted text.
+- **Primary:** the main action and link color.
+- **Accent:** a scarce color for attention or highlights.
+- **Semantic:** success, warning, error, and information.
+- **Secondary:** optional, for a second brand role or supporting action.
+
+<SwatchRow
+  label="A website palette by role"
+  colors={[
+    { name: "Background", hex: "#F8FAFC" },
+    { name: "Surface", hex: "#FFFFFF" },
+    { name: "Text", hex: "#0F172A" },
+    { name: "Primary", hex: "#2563EB" },
+    { name: "Accent", hex: "#F97316" },
+    { name: "Success", hex: "#16A34A" },
+    { name: "Error", hex: "#DC2626" },
+  ]}
+  note="The colors are not interchangeable. Each one has a job in the page."
+/>
+
+<WebsitePalettePreview />
+
+## Choosing the Primary Action Color
+
+The primary color is not always the brand color. A brand color can be perfect in a logo and fail as a button because white text does not contrast enough, or because it sits too close to the page background.
+
+Test the primary color in the places it will actually appear: filled buttons, text links, focus rings, selected states, and charts. If the exact brand color fails, use a darker or lighter variant for the action while keeping the brand color for recognition. Do not use the primary color for destructive actions; keep those clearly distinct.
+
+One primary action per screen is a useful discipline. If several buttons compete, users cannot tell which action matters.
+
+## Designing the Neutral Structure
+
+Most of a website is neutral. Get this layer right before adding brand color.
+
+- **Background vs. surface:** the page background and cards need a small but visible difference.
+- **Borders:** use borders to separate surfaces when shadows are subtle.
+- **Text vs. muted text:** primary text must be strong; muted text must still pass contrast.
+- **Near-black and near-white:** pure black on pure white can feel harsh; slightly tinted neutrals often read more comfortably.
+- **Dark mode:** use separate neutral steps; pure black surfaces can make shadows and borders disappear.
+
+A neutral system with five to ten steps is usually enough for backgrounds, cards, borders, text, and disabled states.
+
+## Three Common Website Palette Structures
+
+Most sites use one of a few structures:
+
+| Structure | How it works | Good for | Watch out for |
+| --- | --- | --- | --- |
+| Neutral + brand + accent | Quiet neutrals, one brand color for actions, one accent | Most marketing sites and apps | Accent overuse |
+| Dark interface + accent | Dark surfaces, light text, one bright accent | Developer tools, media, premium products | Glare, contrast, too much saturation |
+| Editorial monochrome + accent | Near-black and white, strong type, one color | Portfolios, publications, brands | Weak hierarchy if the accent is overused |
+
+The structure matters more than the exact hues. Pick one and keep it consistent.
+
+## How Many Colors Does a Website Need?
+
+Most websites need three to five hue families: one neutral, one primary, one accent, and semantic colors. A secondary brand color can be added when it has a role. More colors increase the chance of inconsistency and make hierarchy harder.
+
+If a new color is proposed, ask which existing color it replaces or which role it fills. If the answer is “it looks nice,” it probably belongs in a campaign, not the core system.
+
+## Website-Specific Constraints
+
+### Contrast
+
+Normal text needs at least 4.5:1 against its background; large text needs 3:1; meaningful UI components and graphics need 3:1. These are minimums, not targets. The [accessibility section](/blog/color-theory-in-design#color-theory-and-accessibility) covers the WCAG details.
+
+Do not forget placeholder text, disabled controls, icons, borders, and focus rings. A focus ring that disappears against the background is an accessibility failure even if the rest of the palette is fine.
+
+### Links and States
+
+Links need more than a different hue. Use an underline or another non-color cue, especially when the link color is also the brand color. Define hover, focus, active, visited, and disabled values for buttons and links. If the states were not designed, the palette is incomplete.
+
+### Text Over Images and Gradients
+
+Text placed directly on photography often fails contrast. Use an overlay, a solid panel, or a text shadow carefully. Gradients can also reduce contrast in part of the area; test the lightest and darkest points, not just the middle.
+
+### Dark Mode
+
+Do not simply invert the light palette. Dark mode needs its own surface steps, borders, text colors, and accent variants. Saturated blues and oranges can glare on dark backgrounds, while dark blues can disappear. Test contrast again in the dark theme.
+
+### Color Alone
+
+Error states, required fields, chart categories, and selected items should not rely on color alone. Pair color with text, an icon, a pattern, or a label. This helps color-blind users and anyone using a low-quality screen in bright light.
+
+## Build the Tokens
+
+Name colors by role, not hue. A token called `--blue` becomes wrong when the brand changes; `--primary` stays meaningful. A small CSS token set might look like this:
+
+```css
+:root {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #f97316;
+  --focus: #2563eb;
+}
+
+[data-theme="dark"] {
+  --background: #0b1120;
+  --surface: #111827;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border: #1f2937;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --accent: #fb923c;
+  --focus: #93c5fd;
+}
+```
+
+Build scales for the primary and neutral colors so components can use tints, pressed states, and subtle borders without inventing new values. Reuse tokens across pages; one-off hex values are how a site becomes inconsistent.
+
+## Test on Real Pages
+
+Do not approve a palette from a swatch row. Build a page inventory and test the palette in every context:
+
+- header, navigation, and current-page state;
+- hero and large headings;
+- cards, lists, and tables;
+- forms, labels, placeholders, errors, and success messages;
+- modals, dropdowns, and tooltips;
+- footer and legal text;
+- charts and data visualizations.
+
+Test the states too: default, hover, focus, active, disabled, selected, error, and success. Then test content extremes: long headings, small labels, dense tables, and images. A palette that works for a short demo can fail on a real page.
+
+Check the site in grayscale and with a color-blind simulator. Review it on a phone outdoors if that is a realistic context. Finally, verify that the same tokens are used across pages rather than a different “close enough” blue in each component.
+
+## Color and Conversion
+
+You may see claims that a specific button color increases conversions. Those claims rarely generalize; the result depends on the offer, audience, page context, and the rest of the design. If you test a CTA color, test it against a control, keep everything else stable, and measure the behavior you care about. A palette should not be redesigned every time a single test wins.
+
+## Auditing an Existing Website Palette
+
+A palette audit is often more useful than a new palette. Start with a sample of pages: home, a content page, a form, a dashboard, and a modal. Extract the colors used, group them by role, and look for near-duplicates: five grays that should be one scale, three blues that should be one primary, or an accent used in unrelated places.
+
+Check the most common text/background pairs for contrast, then list the fixes in priority order. Many sites do not need a new palette; they need the existing one reduced and applied consistently.
+
+## Common Website Palette Mistakes
+
+- **Gray text that is too light.** Muted text is still text; check it against the surface.
+- **Using the brand color for every button.** Primary, secondary, and destructive actions need different treatments.
+- **A CTA that blends into the background.** The main action should be the most obvious interactive element.
+- **Too many accent colors.** An accent stops working when it appears everywhere.
+- **Designing only the default state.** Hover, focus, disabled, and error states are part of the palette.
+- **Ignoring dark mode.** A light palette is not automatically a dark palette.
+- **Relying on color alone.** Add icons, labels, or patterns for important states.
+- **Testing only on a large desktop screen.** Check small screens, low-quality displays, and bright environments.
+
+## A Practical Workflow
+
+1. **Define the site's job.** Identify the primary task, content type, and conversion goal.
+2. **Choose the neutral structure.** Set background, surface, border, text, and muted text.
+3. **Choose the primary action color.** Check it against the backgrounds where it will appear.
+4. **Add one accent and semantic colors.** Keep them role-specific.
+5. **Build tokens and scales.** Create light and dark values before building components.
+6. **Test a real page inventory.** Cover navigation, cards, forms, tables, modals, and states.
+7. **Check accessibility.** Contrast, focus, color blindness, and non-color cues.
+8. **Document the palette.** Publish tokens and usage rules so the site stays consistent.
+
+## Conclusion
+
+A good website palette is not the most attractive set of swatches; it is the set that makes reading, navigation, actions, and feedback work together. Keep the neutral structure quiet, give the primary action a clear color, use accents sparingly, and test every state on real pages.
+
+Start with the site's job, build roles and tokens, and verify the result in context. For the broader palette mechanics, read [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette); for brand-level decisions, see [Color Psychology in Branding](/blog/color-psychology-in-branding).
+
+If you want to see a palette applied to realistic website sections, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. It is a faster way to catch hierarchy and contrast problems before they reach production.

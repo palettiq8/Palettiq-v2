@@ -1,0 +1,200 @@
+A palette can look perfect in a swatch row and fail on the first real page. The problem is context: adjacent colors, text size, image backgrounds, hover states, dark mode, and the actual content change how a palette behaves.
+
+Testing a palette before launch is not about approving a mood board. It is about checking the colors in production components, with real content, across states and environments. This guide covers a practical pre-launch protocol. For the broader palette process, see [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+## Why Swatches Lie
+
+A swatch has no text, no hierarchy, and no states. A real page has all three.
+
+- A color that looks balanced beside four other swatches may compete with a headline.
+- A button color that passes on white may fail on a tinted card.
+- A muted text color can look elegant and become unreadable at 12px.
+- A dark-mode accent can glare even when it passes contrast.
+- A color on a designer's monitor can shift on a phone outdoors.
+
+Testing means putting the palette in the places where it will actually be used.
+
+## Step 1: Freeze the Palette and Tokens
+
+Before testing, agree on what is being tested. Freeze the palette and semantic tokens so the review has a stable subject.
+
+- Define the base, text, primary, secondary, accent, and semantic colors.
+- Confirm the light and dark values.
+- Use production components and tokens, not a separate mockup.
+- Record the token names alongside the colors, so feedback can be tied to a role rather than a hex value.
+
+If the palette changes after every comment, the test will never converge. Test one version, collect issues, then revise deliberately.
+
+## Step 2: Build a Color Test Page
+
+Create one internal page that contains every component the palette touches. It does not need to be polished; it needs to be representative.
+
+Include:
+
+- header and navigation, including active and hover states;
+- hero section with large text and a primary action;
+- cards, lists, and a dense table;
+- forms with labels, placeholders, errors, success, and disabled fields;
+- modals, dropdowns, and tooltips;
+- alerts for success, warning, error, and information;
+- charts or data visualizations;
+- footer and legal text.
+
+Use the real components. A palette tested on a custom test page with simplified markup can behave differently in production.
+
+## Step 3: Populate Real Content
+
+Placeholder text hides problems. Replace it with realistic content.
+
+- Long headings and long button labels.
+- Small labels and dense table rows.
+- Real names, numbers, dates, and currency.
+- User-generated text with unpredictable length.
+- Images, missing images, and images with light and dark areas.
+- Localized or translated strings if the product supports them.
+
+A palette that works with “Lorem ipsum” can fail with a 60-character product name or a table of numbers.
+
+## Test Dynamic and Edge-Case Content
+
+Static mockups rarely include the content that breaks palettes:
+
+- empty states, loading skeletons, and error states;
+- user-generated avatars, images with transparent backgrounds, and dark logos;
+- charts with one series, many series, or zero values;
+- long translations, right-to-left text, and currency formats;
+- tables with empty cells and dense numeric columns.
+
+Test these with the palette. They often reveal contrast and hierarchy failures that default screens hide.
+
+## Step 4: Test Every State
+
+Default screens are the easiest and least informative. Build a state inventory.
+
+| Area | What to test | Pass signal |
+| --- | --- | --- |
+| Text | Body, muted, placeholder, labels on every surface | Meets 4.5:1 or 3:1 as applicable |
+| Actions | Primary, secondary, destructive, hover, focus, disabled | Roles stay distinct; focus is visible |
+| Forms | Borders, errors, success, required, disabled | Non-color cues present; UI contrast passes |
+| Data | Tables, charts, selected rows, legends | Labels or patterns; no color-only meaning |
+| Overlays | Modals, menus, tooltips on page and cards | Elevation and borders remain visible |
+| Feedback | Success, warning, error, info | Consistent, readable, and paired with text/icons |
+
+Also test keyboard focus. Tab through the page and confirm that the focus ring remains visible on every surface, including filled buttons and sticky headers.
+
+## Step 5: Test Themes and Environments
+
+A palette is not finished until it has been seen in the conditions users will encounter.
+
+- **Light and dark mode.** Check both, even if dark mode is not the default.
+- **High contrast or forced colors.** Check that the layout does not collapse.
+- **Different screens.** Test a phone, a laptop, and an external monitor if possible.
+- **Different brightness levels.** Low brightness can make muted text disappear.
+- **Zoom.** Test at 200% and check that text does not overflow or clip.
+- **Images and gradients.** Re-check text over the lightest and darkest areas.
+- **Color profiles.** If color accuracy matters, check the display profile and any print assets.
+
+Take screenshots at each breakpoint and theme. The screenshots become the record of what was reviewed.
+
+## Use Visual Regression Screenshots
+
+Take baseline screenshots of key pages and components in light and dark mode at several widths. After a token change, compare the new screenshots with the baseline.
+
+This catches:
+
+- unintended color shifts;
+- components still using old hard-coded values;
+- dark-mode styles that were not updated;
+- layout changes caused by contrast adjustments.
+
+Screenshots do not judge readability. They catch changes; a human still has to decide whether the new result is acceptable.
+
+## Step 6: Test Accessibility
+
+Accessibility is part of palette testing, not a separate afterthought.
+
+- Check text and UI contrast in every theme.
+- Simulate common color vision deficiencies.
+- Confirm that errors, success, selection, and chart series have non-color cues.
+- Check focus visibility and focus not being obscured.
+- Review muted text and placeholders, not just body copy.
+- Test with a keyboard and, if possible, a screen reader.
+
+For the full workflow, see [How to Choose Accessible Colors](/blog/accessible-colors-for-ux) and [How to Use Color Contrast](/blog/color-contrast-for-readability).
+
+## Step 7: Test With People
+
+A palette review by the design team is not user testing. Show the page to a few people who resemble the audience and ask about comprehension, not taste.
+
+- What do you notice first?
+- What do you think is clickable?
+- Which action is primary?
+- What does this color state mean?
+- Is anything hard to read?
+- Does the page feel trustworthy, energetic, calm, or something else?
+
+Preference is useful, but it is not the same as comprehension. A palette can be liked and still confuse users about what to do.
+
+If the site has enough traffic, an A/B test can measure a specific behavior. Change one thing at a time, keep the rest stable, and do not treat a single result as a permanent rule.
+
+## Step 8: Compare and Sign Off
+
+Put the test page beside the closest competitors and the previous version of the site.
+
+- Is the palette distinctive without being confusing?
+- Does it still look like the brand?
+- Are the roles consistent across pages?
+- Are the same tokens used everywhere?
+
+Create a short sign-off record: the palette version, the pages reviewed, the issues found, the fixes, and the owner. A palette that is not signed off will keep changing after launch.
+
+## Common Testing Mistakes
+
+- **Testing swatches instead of pages.** Context is the point.
+- **Testing only the default state.** Hover, focus, disabled, and error states matter.
+- **Testing only light mode.** Dark mode is a second palette.
+- **Testing only on a large desktop screen.** Check small screens, low brightness, and zoom.
+- **Using placeholder content.** Real text exposes the failures.
+- **Trusting automated tools alone.** They catch some contrast issues, not comprehension.
+- **Changing the palette and the layout at the same time.** You will not know what caused the result.
+- **Skipping sign-off.** Without an owner and a record, the palette drifts.
+
+## Test the Worst-Case Page
+
+If time is limited, test the densest page first: a dashboard with tables, filters, forms, charts, and status messages. If the palette survives that page, simpler pages are likely to be fine.
+
+Also include the page with the most difficult imagery: a hero over a photograph, a product page with white backgrounds, or a page with dark logos and transparent images. Those are where contrast and hierarchy fail first.
+
+## A Pre-Launch Checklist
+
+- The palette and tokens are frozen for the review.
+- A production-component test page exists.
+- Real content is in place.
+- Default, hover, focus, active, disabled, error, and success states are covered.
+- Light and dark modes are checked.
+- Text, UI, and focus contrast are measured.
+- Color-blind simulation and non-color cues are checked.
+- Mobile, desktop, zoom, and low brightness are reviewed.
+- At least a small group of users has reviewed comprehension.
+- The final palette, issues, and fixes are documented.
+
+## After Launch
+
+Launch is not the end of palette testing.
+
+- Monitor support complaints about readability, contrast, or confusing states.
+- Watch analytics for drop-off on key actions, but treat it as a signal, not proof.
+- Collect feedback about what the colors seem to mean.
+- Audit new components for hard-coded colors and missing states.
+- Re-run the test page after token changes.
+- Keep the screenshots and the sign-off record with the design system.
+
+A palette that is not maintained will drift as new screens and components are added.
+
+## Conclusion
+
+Testing a palette before launch is not a final visual check. It is a set of experiments: production components, real content, every state, both themes, multiple environments, and real people.
+
+Freeze the palette, build a representative page, test the states and themes, check accessibility, and record the result. For a rapid issue-finding pass, see [10 Common Color Mistakes in UI Design](/blog/common-ui-color-mistakes).
+
+If you want to compare a palette in realistic website sections before launch, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. Testing in context is the only way to know whether the palette survives the page.

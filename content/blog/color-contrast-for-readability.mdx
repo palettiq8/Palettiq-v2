@@ -1,0 +1,174 @@
+Contrast is one of the few parts of color design that can be measured. That makes it tempting to treat a passing ratio as proof of readability. It is not. Contrast is necessary, but readability also depends on font size, weight, spacing, background, and context.
+
+This guide explains what contrast actually measures, how to read the thresholds, and how to apply them to text, buttons, icons, images, and dark mode. For the broader accessibility workflow, see [How to Choose Accessible Colors](/blog/accessible-colors-for-ux).
+
+## What Contrast Actually Measures
+
+Contrast ratio compares the relative luminance of two colors:
+
+`(L1 + 0.05) / (L2 + 0.05)`
+
+`L1` is the lighter color, `L2` is the darker one. Hue is not part of the formula. A red and a green can have the same contrast against a background if their luminance is similar.
+
+The ratio ranges from 1:1 (no contrast) to 21:1 (black on white). The thresholds are pass/fail lines, not comfort scores.
+
+## The Thresholds That Matter
+
+| Requirement | Level | Threshold |
+| --- | --- | --- |
+| Normal text | AA | 4.5:1 |
+| Large text | AA | 3:1 |
+| Normal text | AAA | 7:1 |
+| Large text | AAA | 4.5:1 |
+| UI components and meaningful graphics | AA | 3:1 |
+
+“Large text” means roughly 18pt (24px) regular or 14pt (18.66px) bold. The size and weight matter because larger, thicker strokes are easier to read at lower contrast.
+
+Logos, inactive controls, and purely decorative text are exempt from the text requirement. Placeholder text and text in images are not exempt.
+
+## Contrast Is Not the Same as Readability
+
+A pair can pass 4.5:1 and still be uncomfortable. A thin, light font at a small size, tight line height, or a busy background can make readable contrast feel unreadable. Anti-aliasing can also make text appear lighter than its specified color.
+
+The reverse is also true: a large, bold heading can be readable at 3:1. That is why the standard allows a lower threshold for large text.
+
+Use contrast as the floor, then improve readability with size, weight, line height, spacing, and a quiet background.
+
+## Font Size, Weight, and Anti-Aliasing
+
+Small, thin text needs more contrast than large, bold text. The 3:1 allowance for large text exists because thicker strokes are easier to read at lower contrast.
+
+Anti-aliasing can make light text appear thinner and fainter than its defined color. A pair that nominally passes may still look weak on screen. If the text is small, thin, or placed on a busy background, increase the size, the weight, or the contrast.
+
+## Contrast, Color Blindness, and Hue
+
+Contrast is luminance-based, so it often remains useful for people with color vision deficiency. A red and a green with very different lightness can still be distinguished by brightness even when the hues are not.
+
+Contrast does not solve meaning, though. If error and success use the same lightness and differ only by hue, the distinction may disappear. Use contrast for readability and additional cues for meaning.
+
+## Contrast Is a Hierarchy Tool
+
+High contrast is not always better. If every heading, label, and border uses maximum contrast, the page becomes noisy and the hierarchy flattens.
+
+- Use high contrast for primary text and key actions.
+- Use moderate, still-passing contrast for secondary text.
+- Keep borders and dividers visible but quieter.
+- Let inactive or decorative elements recede without becoming invisible.
+
+Contrast should decrease as importance decreases, while text and meaningful UI stay above their minimums.
+
+## Real Contrast Examples
+
+These ratios are calculated from sRGB luminance. They show how the same threshold produces different results.
+
+| Pair | Ratio | Result |
+| --- | --- | --- |
+| `#0F172A` on `#F8FAFC` | 17.06:1 | Passes normal and large |
+| `#475569` on `#F8FAFC` | 7.24:1 | Passes normal and large |
+| `#94A3B8` on `#F8FAFC` | 2.45:1 | Fails normal and large |
+| `#FFFFFF` on `#2563EB` | 5.17:1 | Passes AA normal |
+| `#FFFFFF` on `#3B82F6` | 3.68:1 | Fails normal; passes large and UI |
+| `#FFFFFF` on `#F59E0B` | 2.15:1 | Fails normal and large |
+| `#94A3B8` on `#0F172A` | 6.96:1 | Passes AA normal; not AAA |
+| `#FFFFFF` on `#16A34A` | 3.30:1 | Fails normal; passes large and UI |
+
+The blue at 3.68:1 is a common trap: it works for a large heading or a graphical element, but not for a normal-size button label. The amber at 2.15:1 fails for white text at any normal size.
+
+## Text Contrast in Practice
+
+Check the actual foreground/background pairs used in the interface, not the raw swatches.
+
+- **Body text:** 4.5:1 on every surface.
+- **Muted text:** still text; do not dim it below the threshold.
+- **Placeholder text:** must be readable; it is not decoration.
+- **Button labels:** check the label against the fill, including hover and disabled variants.
+- **Links:** make them distinguishable from surrounding text with an underline or another non-color cue.
+- **Headings:** large text can use 3:1, but verify the size and weight.
+- **Text in images:** the same contrast rules apply.
+
+Avoid creating muted text with opacity alone. A 60% black text token may pass on one background and fail on another. Define explicit text colors and test each surface.
+
+## UI and Non-Text Contrast
+
+Meaningful non-text elements need 3:1 against adjacent colors:
+
+- input borders and control boundaries;
+- icons that carry meaning;
+- focus indicators;
+- selected states;
+- chart lines and graphical objects.
+
+A button does not always need a visible border if its text or icon already identifies it. But if the boundary is the only way to recognize the control, the boundary needs 3:1 contrast. Focus indicators should be tested against every surface they can appear on.
+
+## Contrast in Charts
+
+Chart lines, bars, and markers are meaningful graphics. They need at least 3:1 against their background so they can be seen.
+
+- Give adjacent series different luminance or patterns, not just hue.
+- Do not let gridlines disappear into the plotting area; they should be visible but quieter than the data.
+- Add direct labels or values so the chart does not depend on color matching.
+- Test the chart in grayscale and with color-vision simulation.
+- Check the chart on dark backgrounds and at small sizes.
+
+## Images, Gradients, and Overlays
+
+Text over an image is one of the most common contrast failures. The background is not a single color, and it can change when the image is replaced.
+
+- Test the lightest and darkest parts of the image or gradient.
+- Use an overlay or scrim to stabilize the background.
+- Prefer a solid panel when the text is essential.
+- Do not rely on a text shadow as the only fix.
+- Check the image at different screen sizes, where cropping changes what sits behind the text.
+
+## Dark Mode and Contrast
+
+The thresholds do not change in dark mode. A dark theme still needs 4.5:1 for normal text, 3:1 for large text, and 3:1 for meaningful UI.
+
+- Use off-white text on near-black surfaces rather than pure white on pure black.
+- Re-check muted text, borders, and focus rings.
+- Desaturate accents that glare on dark surfaces.
+- Do not reuse light-mode values without testing.
+- Check text over images in the dark theme too.
+
+## Testing Contrast
+
+A contrast checker is the fastest way to test a pair, but it needs the right pairs.
+
+1. List every text style and its backgrounds.
+2. Test the default, hover, focus, disabled, and error states.
+3. Test both light and dark themes.
+4. Test text over images and gradients at the extremes.
+5. Check icons, borders, and focus rings separately from text.
+6. Review the result with real content and font sizes.
+
+Automated tools catch many pairs, but they cannot see whether a layout is actually comfortable. Combine the measurements with a visual review.
+
+## Common Contrast Mistakes
+
+- **Using light gray for body text.** It may look elegant and still fail.
+- **White text on yellow or amber.** Bright fills often fail with white.
+- **Checking only default states.** Hover, disabled, and error states are part of the design.
+- **Creating muted text with opacity.** The result changes with the background.
+- **Ignoring text over images.** The image can make the pair fail in one area.
+- **Assuming dark mode is safe.** The thresholds still apply.
+- **Checking one surface.** The same text can appear on cards, modals, and tinted sections.
+- **Treating 4.5:1 as a comfort guarantee.** It is a minimum, not a readability score.
+
+## A Practical Workflow
+
+1. **Inventory the text styles.** Body, muted, placeholder, labels, buttons, links, headings.
+2. **Set the base and surface colors.** Check text on each one.
+3. **Check normal and large text separately.**
+4. **Check UI elements.** Borders, icons, focus rings, selected states.
+5. **Test images and gradients.** Use an overlay where needed.
+6. **Repeat in dark mode.**
+7. **Test states and real content.**
+8. **Document the approved pairs.**
+
+## Conclusion
+
+Contrast is measurable, but readability is broader. Use the ratios as a floor: 4.5:1 for normal text, 3:1 for large text and meaningful UI, and 7:1 when you want an enhanced target. Then improve the result with size, weight, spacing, and a stable background.
+
+Check the pairs that actually appear in the interface, including states, images, and dark mode. For the accessibility workflow, read [How to Choose Accessible Colors](/blog/accessible-colors-for-ux); for the palette system, see [How to Build a Professional UI Color System](/blog/build-ui-color-system).
+
+If you want to test contrast in a realistic layout, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. A ratio on a swatch is only the beginning; the page shows whether the text is actually comfortable.

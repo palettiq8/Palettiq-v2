@@ -1,0 +1,168 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+Few topics in design attract as many confident claims as color psychology. Red creates urgency. Blue builds trust. Yellow makes people happy. The advice sounds precise, but human responses to color are rarely that simple.
+
+This guide separates what the evidence supports from what is convention, and shows how to use color to support emotion without pretending a hue can control it. For perception fundamentals, see [Color Theory in Design](/blog/color-theory-in-design); for temperature, see [Warm vs. Cool Colors](/blog/warm-vs-cool-colors).
+
+## What Color Psychology Can and Cannot Do
+
+Color psychology studies how color affects perception, attention, and emotion. In design, it is most useful for directing attention, grouping information, signaling status, and building brand recognition. It is much weaker as a tool for guaranteeing a specific feeling.
+
+| It can help with | It cannot do |
+| --- | --- |
+| Directing attention through contrast and salience | Guarantee that users feel a specific emotion |
+| Reinforcing brand recognition through consistency | Predict every user's reaction |
+| Signaling status through established conventions | Replace user research |
+| Supporting visual hierarchy | Work the same way across all cultures |
+
+The useful claims are usually modest: color can make an element more noticeable, a brand more recognizable, or a state easier to identify. Claims that a single hue reliably produces a complex emotion are usually oversimplified.
+
+## Why “Blue Means Trust” Is an Oversimplification
+
+People respond to color through at least three filters: biological, cultural, and personal. Biology gives some colors immediate salience. Culture supplies learned associations, such as red signaling danger in many Western contexts and good fortune in some Eastern ones. Personal experience adds another layer: a color connected to a good or bad memory can carry a meaning that no chart predicts.
+
+Context decides which association becomes active. The same red can mean error in a form, a discount in a sale badge, or passion in a brand campaign. Researchers describe this as color-in-context theory: a color's effect depends on the meaning and setting in which it appears.
+
+Color is also not perceived in isolation. Its value, saturation, size, and surrounding colors change how it reads. A soft blue and a saturated blue are not interchangeable, and a color that feels calm on a small icon can feel overwhelming across a full page.
+
+## Common Associations, With Caveats
+
+The table below lists common associations in many Western contexts. They are useful for understanding conventions, not for predicting individual responses.
+
+| Color | Common Western associations | Common design use | Caution |
+| --- | --- | --- | --- |
+| Red | Passion, urgency, danger, energy | Errors, sales, strong calls to action | Can overwhelm; meanings vary across cultures |
+| Orange | Warmth, creativity, enthusiasm | Promotions, friendly brands, highlights | Can feel informal or loud |
+| Yellow | Optimism, attention, caution | Warnings, highlights, playful brands | Low contrast on white; can feel cheap |
+| Green | Nature, growth, success, money | Success states, sustainability, finance | Also associated with inexperience or envy |
+| Blue | Trust, calm, stability, technology | Finance, healthcare, enterprise software | Common enough to feel generic |
+| Purple | Luxury, creativity, mystery | Premium products, beauty, editorial | Can feel artificial or overly decorative |
+| White | Simplicity, purity, cleanliness | Backgrounds, minimal brands, healthcare | Can feel empty or clinical |
+| Black | Sophistication, formality, power | Luxury, fashion, premium technology | Can feel severe or impersonal |
+
+Treat this as a map of conventions, not a set of levers. A color that works in one category may feel wrong in another, and a color that feels trustworthy to one audience may feel cold to another.
+
+## How Color Influences Emotion
+
+Color does not act through a single channel. At least three mechanisms are involved:
+
+- **Biological salience:** some colors capture attention quickly because they stand out from their surroundings or resemble familiar signals. These responses are fast, but they are not necessarily conscious emotions.
+- **Learned associations:** culture and category teach us that red often means stop or error, and green often means go or success. These conventions can be strong inside a product or region and weak outside it.
+- **Personal memory:** a color linked to a specific experience can carry a private meaning that no general chart captures.
+
+These mechanisms can point in different directions. A user may recognize the convention that red means error while also having a positive personal association with red. That is why a single “color emotion chart” cannot be reliable for everyone.
+
+## Same Color, Different Context
+
+The same hue changes meaning when the context changes.
+
+| Context | What red may signal | A better design response |
+| --- | --- | --- |
+| Form error | Something is wrong | Icon and message, not color alone |
+| Sale badge | Urgency or a discount | Use briefly, keep contrast, avoid making everything red |
+| Brand accent | Energy or identity | Use consistently enough to build recognition |
+| Warning state | Caution | Combine with text or an icon and check the convention |
+
+The hue did not change; the context did. Designers control context through labels, placement, repetition, and surrounding colors. That is more reliable than assuming the hue carries a fixed meaning.
+
+## Emotion Is Not One Variable
+
+“Emotion” in design usually mixes several things:
+
+- **Immediate affect:** does this feel pleasant or unpleasant?
+- **Perceived personality:** does this feel premium, trustworthy, playful, or technical?
+- **Task emotion:** did I succeed, or did I get stuck?
+
+Color may influence the first two weakly, and the third mostly through feedback clarity. If users cannot find an error message, changing red to orange will not fix the frustration. Better placement, clearer copy, and a visible icon will.
+
+## Color, Attention, and Emotion in Interfaces
+
+In an interface, color usually affects emotion indirectly. It guides attention, creates hierarchy, and signals whether something is normal, selected, or wrong. Those functional effects are more reliable than the emotional ones.
+
+- **Contrast is more dependable than hue.** A high-contrast element gets noticed regardless of whether it is red or blue.
+- **Saturation and area affect intensity.** A small saturated accent draws attention; a large saturated surface can feel aggressive or tiring.
+- **Surrounding colors change meaning.** A warm accent feels warmer on a cool interface and less distinctive on a warm one.
+- **Conventions reduce learning.** Red for errors, green for success, and yellow for warnings are common in many products, but they should still be paired with text or icons.
+
+<SwatchRow
+  label="Common status conventions"
+  colors={[
+    { name: "Success", hex: "#16A34A" },
+    { name: "Warning", hex: "#D97706" },
+    { name: "Error", hex: "#DC2626" },
+    { name: "Info", hex: "#0EA5E9" },
+  ]}
+  note="Conventions, not universal laws. Pair them with labels or icons and check contrast."
+/>
+
+Emotion is also carried by typography, spacing, imagery, motion, and copy. A calm blue interface with aggressive copy and dense layouts will not feel calm. Color is one part of the composition, not a substitute for it.
+
+## How to Use Color Psychology Responsibly
+
+### Start With the Perception You Want
+
+Define the impression the product should create: trustworthy, energetic, premium, approachable, technical. Then ask which colors support that impression in this category. Do not start with a list of color meanings.
+
+### Research the Context
+
+Look at the audience, the industry, the competitors, and the culture. A financial product and a children's app may both want to feel "friendly," but the colors that support that impression will differ. The [perception section of the color theory guide](/blog/color-theory-in-design#how-colors-influence-design-and-perception) covers context and culture in more detail.
+
+### Assign Roles, Not Emotions
+
+Use color to define roles: background, surface, text, primary action, secondary action, accent, success, warning, error, and information. A hue that is supposed to "feel trustworthy" is less useful than a consistent primary color that users learn to associate with the main action.
+
+### Test With Real Users
+
+Show the palette in the actual interface, with real content and states. Ask users what they notice, what they think each color means, and whether anything feels confusing. Preference tests are not enough; observe behavior and comprehension.
+
+### Check Accessibility
+
+Do not rely on color alone to communicate meaning. Pair states and categories with text, icons, patterns, or labels. Check contrast for text and UI components; the [accessibility section](/blog/color-theory-in-design#color-theory-and-accessibility) covers the WCAG thresholds.
+
+### Localize When Necessary
+
+If the product serves multiple regions, review color meanings with local researchers or users. Red, white, and green are common examples where associations can differ significantly. A palette that is merely translated can still communicate the wrong thing.
+
+### Measure Behavior
+
+If a color change is meant to improve a metric, test it against a control. Measure the outcome you care about, not just which version people say they prefer. A color can win a preference test and lose on comprehension.
+
+## A Note on Evidence
+
+Color psychology is a mix of perception research, marketing folklore, and practical convention. Some findings are robust enough to guide attention and salience; others are small, context-specific, or difficult to replicate. Claims that a hue reliably changes purchasing behavior, appetite, or personality deserve caution.
+
+When you encounter a color-psychology claim, ask:
+
+- Was the effect measured in a context like yours?
+- Was it about hue, or about contrast, lightness, and saturation?
+- Did it measure preference, comprehension, or behavior?
+- Has it been replicated across cultures and audiences?
+
+If the answers are unclear, treat the claim as a hypothesis to test, not a rule to apply.
+
+## Common Myths
+
+- **“Red makes people hungry.”** Red is common in food branding, but appetite is not reliably caused by a hue. The association is a convention, not a mechanism.
+- **“Blue is universally calming.”** Blue is widely used by financial and healthcare brands, but the response depends on shade, context, culture, and personal experience.
+- **“Pink is for girls and blue is for boys.”** These are recent cultural conventions, not innate preferences.
+- **“Yellow makes people happy.”** Yellow is highly visible and often used for attention or caution; its emotional effect is not guaranteed.
+- **“This color increases conversions by a fixed percentage.”** Precise universal numbers rarely survive changes in audience, context, and design. Test the specific case.
+- **“Color alone can carry meaning.”** It cannot do so reliably, especially for users with color vision deficiency.
+
+## A Practical Workflow
+
+1. **Define the impression.** Write down the qualities the design should communicate.
+2. **Audit conventions.** Check what the category, culture, and competitors already use.
+3. **Choose a palette.** Use the process in [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette) rather than picking isolated hues.
+4. **Assign functional roles.** Map colors to actions, surfaces, text, and states.
+5. **Test in context.** Review the palette in the real interface, with real content and both themes.
+6. **Validate accessibility.** Check contrast and add non-color cues.
+7. **Document and iterate.** Record the reasoning, then revisit it when the audience or product changes.
+
+## Conclusion
+
+Color can influence attention, recognition, and mood, but it does not operate as a universal emotional switch. The same hue can mean different things across cultures, categories, and individuals, and its effect depends on contrast, saturation, proportion, and context.
+
+Use color psychology as a source of hypotheses, not a set of rules. Start with the impression you want, respect conventions where they help users, test with real people, and make sure the interface still works without color.
+
+If you want to compare how colors feel in a realistic layout, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. You can judge warmth, hierarchy, and emphasis in context rather than in a swatch row. For the fundamentals, start with [Color Theory in Design](/blog/color-theory-in-design).

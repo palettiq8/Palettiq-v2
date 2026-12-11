@@ -1,0 +1,196 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+Most color problems in UI design are not caused by choosing the wrong hue. They come from missing roles, weak contrast, inconsistent values, or asking color to do too much. The palette may look fine in a mockup and still fail in a real interface.
+
+Here are ten mistakes that show up repeatedly, with the symptom, why it hurts, and a practical fix. For the deeper theory, the linked guides cover each topic in detail.
+
+## How to Diagnose a Color Problem
+
+Before changing colors, identify what is actually failing. A few quick checks reveal most issues:
+
+- **Squint test:** what stands out first? If everything competes, the hierarchy is missing.
+- **Grayscale:** does the layout still work without hue? If not, color is carrying too much.
+- **Contrast check:** test body text, muted text, placeholders, icons, and focus rings.
+- **State inventory:** list default, hover, focus, active, disabled, selected, and error states.
+- **Dark mode:** review the same components in the dark theme.
+- **Color-blind simulation:** check whether meaning survives without hue.
+- **Real content:** test long labels, small text, images, and dense tables.
+
+## Why These Mistakes Happen
+
+Most teams do not set out to create bad color systems. The mistakes come from predictable pressures:
+
+- **Screen-level decisions:** each page is designed in isolation, so a new blue or gray seems harmless until the product has ten of them.
+- **Brand pressure:** the brand color is treated as a requirement for every element, not as one role among several.
+- **Missing states:** default screens get reviewed; hover, focus, disabled, and error states do not.
+- **Accessibility at the end:** contrast is checked after the visual direction is locked.
+- **Screenshot review:** colors are judged in a static mockup, not with real content and lighting.
+- **No ownership:** no one owns the palette, so it drifts.
+
+Naming the cause makes the fix easier: a token system, a review checklist, and one owner.
+
+## The 10 Mistakes
+
+### 1. No Color Hierarchy
+
+**The symptom:** several saturated colors compete for attention. Every card has an accent, every heading is colored, and the primary action does not stand out.
+
+**Why it hurts:** users cannot tell what to read first or what to click. Color becomes decoration instead of hierarchy.
+
+**The fix:** assign roles. Most of the interface should be neutral, one color should carry the primary action, and the accent should be rare. Test in grayscale and with the squint test. See [Primary, Secondary, Accent & Neutral Colors](/blog/ui-color-roles-explained).
+
+<SwatchRow
+  label="Mistake: everything competes"
+  colors={[
+    { name: "Red", hex: "#E11D48" },
+    { name: "Orange", hex: "#F97316" },
+    { name: "Yellow", hex: "#FACC15" },
+    { name: "Green", hex: "#16A34A" },
+    { name: "Blue", hex: "#2563EB" },
+  ]}
+  note="Five loud colors with no roles; the eye has nowhere to land."
+/>
+
+<SwatchRow
+  label="Fix: a clear hierarchy"
+  colors={[
+    { name: "Neutral", hex: "#F8FAFC" },
+    { name: "Text", hex: "#0F172A" },
+    { name: "Primary", hex: "#2563EB" },
+    { name: "Accent", hex: "#F97316" },
+  ]}
+  note="Neutrals dominate, primary carries the action, and the accent stays scarce."
+/>
+
+### 2. Low-Contrast Secondary Text
+
+**The symptom:** body text, captions, placeholders, or disabled text are so light that they disappear on the background. The interface looks “elegant” in a screenshot but is difficult to read.
+
+**Why it hurts:** muted text is still text. Placeholder text and form labels need to be readable, and low-vision users may not see them at all.
+
+**The fix:** normal text needs at least 4.5:1, large text at least 3:1, and meaningful UI at least 3:1. Check the actual foreground/background pairs, not just the swatches. For the full workflow, see [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+### 3. Using Color as the Only Signal
+
+**The symptom:** an error is shown only with a red border, chart series are distinguished only by hue, or the selected row is indicated only by a tint.
+
+**Why it hurts:** users with color vision deficiency, low-quality screens, or bright environments may miss the meaning entirely.
+
+**The fix:** pair color with text, an icon, a pattern, or a label. A red border plus “Enter a valid email” is better than a red border alone. The [accessibility section](/blog/color-theory-in-design#color-theory-and-accessibility) covers the requirements.
+
+### 4. Primary Color Inflation
+
+**The symptom:** every button is filled with the brand color. Primary, secondary, and destructive actions look the same, and links compete with buttons.
+
+**Why it hurts:** if everything is primary, nothing is. Users cannot identify the main action or distinguish a safe action from a destructive one.
+
+**The fix:** reserve the strongest fill for the primary action on each screen. Use an outline or quieter treatment for secondary actions, and a distinct treatment for destructive actions. For brand-level decisions, see [Color Psychology in Branding](/blog/color-psychology-in-branding).
+
+### 5. Near-Duplicate Shades
+
+**The symptom:** five blues, four grays, and a different “close enough” value on every page. The design looks slightly inconsistent without an obvious cause.
+
+**Why it hurts:** near-duplicates create visual noise and make maintenance expensive. Every new component invents another value.
+
+**The fix:** build scales and use tokens instead of raw hex values. Audit the CSS for repeated colors, consolidate them, and replace component-level values with semantic tokens. See [How to Build a Professional UI Color System](/blog/build-ui-color-system).
+
+### 6. Missing Interaction States
+
+**The symptom:** the default button looks fine, but there is no hover, focus, active, or disabled state. Focus rings are invisible, or disabled controls are just 40% opacity.
+
+**Why it hurts:** users cannot tell whether an element is interactive, what is focused, or whether a control is unavailable. Keyboard users are especially affected.
+
+**The fix:** define states as part of the color system. Use explicit hover, active, focus, disabled, and selected tokens; give focus rings at least 3:1 against adjacent colors; do not rely on opacity alone.
+
+### 7. Naive Dark Mode
+
+**The symptom:** the light palette is inverted. Pure white text sits on pure black, saturated blues and oranges glow, and cards disappear into the page because shadows are gone.
+
+**Why it hurts:** dark mode is a second palette, not an inversion. Inverted colors often fail contrast, feel harsh, and lose elevation.
+
+**The fix:** build a separate dark mapping with surface steps, borders, off-white text, and desaturated accents. Test on real devices and at low brightness. See [How to Use Colors Effectively in Dark Mode](/blog/dark-mode-color-design).
+
+### 8. Accent Overuse and Oversaturation
+
+**The symptom:** the accent color appears on every badge, icon, and heading. Neon colors are used for large areas, and the screen feels tiring after a few minutes.
+
+**Why it hurts:** an accent works because it is scarce. When it appears everywhere, it becomes noise, and high saturation can cause glare or fatigue.
+
+**The fix:** limit the accent to a small number of elements, reduce saturation for large areas, and use tinted surfaces or borders instead of full-color fills. If everything needs emphasis, the hierarchy is missing.
+
+### 9. Text Over Images and Gradients Without Contrast
+
+**The symptom:** hero text sits directly on a photograph, or white text is placed on a light gradient. The text looks fine in the mockup and becomes unreadable with a different image.
+
+**Why it hurts:** image content changes, and gradient contrast varies across the area. Testing the middle of a gradient is not enough.
+
+**The fix:** use an overlay, a solid panel, or a scrim behind the text. Test the lightest and darkest points of the image or gradient, and check contrast with the actual content.
+
+### 10. Misusing Semantic Colors
+
+**The symptom:** the brand red is also the error color, success green is used as decoration, and warning amber appears in marketing sections. The same hue means different things in different places.
+
+**Why it hurts:** semantic colors carry meaning. Reusing them decoratively makes states ambiguous, and conventions can differ across markets and products.
+
+**The fix:** keep success, warning, error, and information colors separate from the brand palette. Use them consistently, pair them with icons or text, and localize conventions where necessary. See [What Do Colors Mean?](/blog/color-meanings-and-symbolism).
+
+## A 15-Minute Color Audit
+
+1. Screenshot three representative pages: a landing page, a form, and a data-heavy screen.
+2. View them in grayscale and write down what still stands out.
+3. List the colors used and assign each one a role; flag colors with no role.
+4. Contrast-check the ten most common text/background pairs.
+5. Inventory the states of one button, one input, and one link.
+6. Switch to dark mode and repeat steps 2–4.
+7. Run a color-blind simulation on a chart or status message.
+8. Fix the three highest-impact issues first.
+
+## A Pre-Launch Checklist
+
+- Every color has a named role.
+- Each screen has one clear primary action.
+- Body text meets 4.5:1; large text and UI meet 3:1.
+- Muted text and placeholders were checked, not assumed.
+- Focus rings pass 3:1 on every surface they appear on.
+- Hover, active, disabled, and selected states exist.
+- Error and success states use an icon or text, not color alone.
+- Dark mode has its own surfaces, text, and accent values.
+- Text over images and gradients was tested at the extremes.
+- Components use tokens, not raw hex values.
+- The palette was reviewed with real content and on a small screen.
+- A color-blind simulation was part of the review.
+
+## Reviewing Color in a Design Crit
+
+Color review is often too subjective. Replace “I don't like this blue” with checks:
+
+1. What is the primary action on this screen?
+2. Can you read the body text without effort?
+3. What happens in grayscale?
+4. Which interaction states are missing?
+5. Does the accent appear more than once per view?
+6. Does the dark theme still work?
+7. What does the palette look like with real content?
+
+Assign one owner for the final decision, and group feedback by role rather than personal preference.
+
+## What Good Color Looks Like
+
+A good UI palette is not necessarily memorable. It is:
+
+- **Hierarchical:** one clear primary action and a rare accent.
+- **Readable:** text and controls pass contrast.
+- **Consistent:** each role resolves to the same value everywhere.
+- **Complete:** hover, focus, active, disabled, and error states exist.
+- **Resilient:** it works in dark mode, with real content, and for color-blind users.
+- **Restrained:** most of the screen is neutral.
+
+If a palette has those properties, it can afford personality. If it lacks them, adding more color will not fix it.
+
+## Conclusion
+
+Most UI color mistakes are structural, not aesthetic. The fix is usually fewer colors, clearer roles, stronger contrast, explicit states, and a palette that survives real content and dark mode.
+
+Start with hierarchy and accessibility, then refine the palette. For the underlying system, read [How to Build a Professional UI Color System](/blog/build-ui-color-system); for the page-level application, see [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+If you want to test whether a palette survives real layouts, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. Problems that are invisible in a swatch row usually show up in context.

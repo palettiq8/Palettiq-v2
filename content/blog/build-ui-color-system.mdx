@@ -1,0 +1,309 @@
+import { ColorScale } from "@/components/Blog/ArticleVisuals";
+
+A UI color system is not a palette document. A palette is a set of colors; a color system is a set of decisions about which color is allowed to do what, encoded so every component and theme follows the same rules. That difference is what makes a system maintainable.
+
+This guide builds the system from scratch: token layers, roles, scales, surfaces, states, theming, validation, and governance. For the broader palette-building process, see [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette); for website-level application, see [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+## What a UI Color System Is
+
+A color system has three jobs:
+
+- **Encode decisions.** Which color is a background, a border, a primary action, or an error state?
+- **Keep roles consistent.** The same role should resolve to the same value across every component.
+- **Support themes and change.** Light, dark, multi-brand, and future updates should not require editing every component.
+
+The Design Tokens Community Group published a stable design-token specification in October 2025, including theming, aliases, and modern color spaces. You do not need the full specification to build a system, but the core idea is useful: colors should be stored as reusable tokens, not hard-coded in components.
+
+## The Three Token Layers
+
+Professional systems usually separate tokens into three layers.
+
+| Layer | Example | Purpose | Rule |
+| --- | --- | --- | --- |
+| Primitive | `blue-600: #2563EB` | Raw palette values | Never use directly in components |
+| Semantic | `color-primary`, `color-text` | Role-based aliases | Components consume these |
+| Component | `button-primary-bg` | Component-specific mapping | Add only when semantic tokens are insufficient |
+
+Primitive tokens describe what a color is. Semantic tokens describe what it does. Component tokens describe where it is used. Most systems need primitives and semantics; component tokens are useful for complex components with unusual states, but they can also create duplication if used everywhere.
+
+## A Token Naming Convention
+
+Naming is part of the architecture. A predictable pattern makes tokens searchable and prevents duplicates. One workable pattern is:
+
+`color.{group}.{role}.{variant}.{state}`
+
+Examples:
+
+- `color.surface.default`
+- `color.surface.raised`
+- `color.text.default`
+- `color.text.muted`
+- `color.action.primary.default`
+- `color.action.primary.hover`
+- `color.feedback.danger.background`
+
+Rules that keep the names useful:
+
+- Describe the role, not the hue. `color.text.muted` survives a rebrand; `color.gray-600` does not.
+- Use `.default` for the base value and add states explicitly.
+- Keep state names consistent across components: `hover`, `active`, `focus`, `disabled`, `selected`.
+- Alias primitives instead of duplicating values.
+- Use a component prefix only when the semantic layer genuinely cannot express the case.
+
+Consistency matters more than the exact separators. Pick a convention, document it, and apply it everywhere.
+
+## Step 1: Define the Roles
+
+Start with the jobs a UI actually has, not with a list of colors. A practical role set looks like this:
+
+| Group | Roles | Purpose |
+| --- | --- | --- |
+| Surfaces | `background`, `surface`, `surface-elevated`, `surface-muted` | Separate page, card, and inset areas |
+| Text | `text`, `text-muted`, `text-disabled`, `text-inverse` | Establish reading hierarchy |
+| Actions | `primary`, `primary-hover`, `primary-active`, `on-primary`, `secondary`, `accent` | Distinguish actions and their states |
+| Feedback | `success`, `warning`, `error`, `info`, plus `on-*` variants | Communicate status |
+
+The `on-*` roles matter as much as the fill colors. `on-primary` is the text or icon color placed on top of the primary color. Without it, every component invents its own foreground and contrast becomes inconsistent.
+
+Roles should be named by purpose, not hue. `color-danger` survives a change from red to orange; `color-red` does not.
+
+## Mapping Components to Tokens
+
+Once the roles exist, map the component parts to them. This is where an abstract system becomes concrete.
+
+| Component | Part | Token |
+| --- | --- | --- |
+| Primary button | Background | `color.action.primary.default` |
+| Primary button | Hover background | `color.action.primary.hover` |
+| Primary button | Label | `color.action.primary.foreground` |
+| Secondary button | Border | `color.border.default` |
+| Input | Background | `color.surface.default` |
+| Input | Border | `color.border.default` |
+| Input | Focus ring | `color.focus.ring` |
+| Card | Background | `color.surface.raised` |
+| Card | Border | `color.border.subtle` |
+| Table header | Background | `color.surface.muted` |
+| Table row hover | Background | `color.surface.hover` |
+| Error message | Text | `color.feedback.danger.text` |
+
+If a component needs a token that does not exist, decide whether it is a missing semantic role or a genuine one-off. Prefer adding a semantic role over hard-coding a value. Component tokens are a last resort for parts that cannot be expressed by the semantic layer.
+
+## Step 2: Build the Scales
+
+Each hue family needs a scale, not a single value. A neutral scale handles backgrounds, borders, and text; a brand scale handles actions and accents; each semantic color needs enough steps for fills, text, and states.
+
+<ColorScale
+  label="A neutral scale for surfaces, borders, and text"
+  steps={[
+    { step: "50", hex: "#F8FAFC" },
+    { step: "100", hex: "#F1F5F9" },
+    { step: "200", hex: "#E2E8F0" },
+    { step: "300", hex: "#CBD5E1" },
+    { step: "400", hex: "#94A3B8" },
+    { step: "500", hex: "#64748B" },
+    { step: "600", hex: "#475569" },
+    { step: "700", hex: "#334155" },
+    { step: "800", hex: "#1E293B" },
+    { step: "900", hex: "#0F172A" },
+  ]}
+/>
+
+A common pattern is to use the light steps for backgrounds and surfaces, the middle steps for borders and muted text, and the dark steps for primary text. These are starting points; verify contrast rather than assuming the step number guarantees it.
+
+Generate scales in a perceptual color space such as OKLCH when possible. Perceptually even steps make it easier to choose a hover state or a tinted background without surprises. If you generate mechanically in HSL, check the results by eye and by contrast, because equal numeric steps do not always look equal.
+
+Scales can be produced in three ways:
+
+- **Hand-tuned:** a designer adjusts each step. Best for brand-critical scales, but slower to maintain.
+- **Algorithmic tints and shades:** mix toward white or black, or use `color-mix()`. Fast, but the perceived lightness steps may be uneven.
+- **Perceptual generation:** use OKLCH or a similar space to keep steps even. Modern tooling supports this; still verify contrast in the final components.
+
+Whichever method you use, keep semantic scales separate from the brand scale when they serve different roles. A danger red and a brand red should not be forced into the same scale just because they share a hue. Reserve the extremes for specific jobs, verify the text/background pairs, and test the hover and active steps in real components.
+
+## Step 3: Define Surfaces and Text Hierarchy
+
+Most of a UI is surfaces and text. Get this layer right before adding more color.
+
+- **Background:** the page-level base.
+- **Surface:** cards, panels, and containers.
+- **Surface-elevated:** modals, popovers, and elements that sit above the page.
+- **Surface-muted:** secondary or inset areas.
+- **Border:** separators, input outlines, and dividers.
+
+In light mode, elevation is often expressed with a slightly lighter surface and a border or shadow. In dark mode, shadows are less visible, so surface steps and borders carry more of the hierarchy. Do not rely on a single shadow to distinguish layers.
+
+Text needs its own hierarchy: primary text, muted text, disabled text, and inverse text. Muted text is still text; it must meet contrast requirements. Disabled text is exempt from WCAG contrast, but it should remain legible enough to understand that the control exists.
+
+## Step 4: Define Interaction States
+
+A color system is incomplete without states. Define them as tokens, not as opacity applied to a base color.
+
+| State | Token approach | Watch out for |
+| --- | --- | --- |
+| Default | Base semantic token | Must pass contrast on its surface |
+| Hover | A darker or lighter step | Should not reduce legibility |
+| Active/pressed | A stronger step or inset treatment | Must remain distinguishable from hover |
+| Focus | A separate focus-ring token | Needs 3:1 against adjacent colors |
+| Disabled | Explicit disabled fill and text tokens | Opacity alone often produces unpredictable contrast |
+| Selected | Surface, border, and a non-color cue | Do not rely on color alone |
+| Error | Error fill, text, and icon tokens | Pair with a message, not just a red border |
+
+Focus deserves special attention. A focus ring that disappears on a dark background or a colored button is an accessibility failure. Use a dedicated ring token and test it against every surface it can appear on.
+
+## Step 5: Implement Theming
+
+Themes should remap semantic tokens, not rewrite components. With CSS variables, the same component can use `--color-primary` in every theme.
+
+```css
+:root {
+  /* primitives */
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --neutral-50: #f8fafc;
+  --neutral-900: #0f172a;
+
+  /* semantic */
+  --color-background: var(--neutral-50);
+  --color-surface: #ffffff;
+  --color-text: var(--neutral-900);
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+  --color-on-primary: #ffffff;
+}
+
+[data-theme="dark"] {
+  --color-background: #0b1120;
+  --color-surface: #111827;
+  --color-text: #f8fafc;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-on-primary: #0b1120;
+}
+```
+
+This structure supports multiple themes without duplicating component styles. A brand theme can remap the primary tokens; a high-contrast theme can strengthen borders and text tokens. Keep the semantic names stable so components do not need to know which theme is active.
+
+## Theme Dimensions
+
+A theme is a mapping, not a separate component library. Plan for at least three dimensions:
+
+- **Mode:** light and dark. Each maps semantic tokens to different primitives.
+- **Brand:** multi-brand variants remap action and accent tokens while keeping the structure.
+- **Contrast:** a high-contrast mode strengthens borders, text, and focus tokens.
+
+Apply themes with data attributes on the root, such as `data-theme`, `data-brand`, and `data-contrast`, and keep component styles reading the same semantic tokens. Avoid theme-specific selectors inside components; that defeats the system. Test each theme with the same component inventory.
+
+## A Small Reference Mapping
+
+| Semantic token | Light | Dark |
+| --- | --- | --- |
+| `color.background` | neutral-50 | neutral-950 |
+| `color.surface` | white | neutral-900 |
+| `color.surface.raised` | white | neutral-800 |
+| `color.text` | neutral-900 | neutral-50 |
+| `color.text.muted` | neutral-600 | neutral-300 |
+| `color.border` | neutral-200 | neutral-800 |
+| `color.action.primary` | blue-600 | blue-300 |
+| `color.action.primary.foreground` | white | neutral-950 |
+| `color.focus.ring` | blue-600 | blue-300 |
+| `color.feedback.danger` | red-600 | red-300 |
+| `color.feedback.danger.foreground` | white | red-950 |
+
+The exact values depend on your scales; the mapping is the point. Each semantic token resolves to a primitive, and the theme changes the resolution without changing the component.
+
+## Step 6: Validate the System
+
+A color system is only professional if it holds up under use. Validate at three levels: token pairs, components, and pages.
+
+| Check | Method | Pass criteria |
+| --- | --- | --- |
+| Text contrast | Contrast checker on every text/surface pair | 4.5:1 normal, 3:1 large |
+| UI contrast | Check icons, borders, and focus rings | 3:1 for meaningful UI |
+| State coverage | Inventory default, hover, focus, active, disabled, selected | No missing or duplicate states |
+| Dark mode | Re-check the same pairs in the dark theme | No inverted or glaring combinations |
+| Color-blind safety | Simulate common deficiencies; add non-color cues | Meaning survives without hue |
+| Token usage | Search components for raw hex values | Components use semantic tokens |
+| Visual regression | Screenshot key pages and components | No unintended shifts after token changes |
+
+Do not stop at the token file. A token can be correct in isolation and still fail when a component places it on an unexpected surface. Test real pages, forms, tables, modals, and charts.
+
+## Step 7: Govern the System
+
+A color system needs ownership and rules, or it will drift.
+
+- **Naming:** use a consistent pattern such as `color-{role}-{variant}`. Keep hue names out of semantic tokens.
+- **Source of truth:** store tokens in one place and generate platform outputs from it where possible.
+- **Versioning:** treat token changes as API changes; document breaking changes.
+- **Deprecation:** remove old tokens with a migration path instead of leaving both forever.
+- **Contribution:** require new colors to justify a role, not just a preference.
+- **Documentation:** show approved pairings, states, and examples for every role.
+
+The Design Tokens Community Group’s format supports aliases, theming, and modern color spaces, which helps keep design tools and code in sync. Even without a formal pipeline, a single token file and a short contribution rule prevent most drift.
+
+## Migrating an Existing UI
+
+Most teams do not start from scratch. A migration can be incremental:
+
+1. **Inventory.** Search styles and design files for hex values; count frequency and contexts.
+2. **Cluster.** Group near-duplicates: five blues that should be one scale, four grays that should be one neutral.
+3. **Map.** Decide which existing values become background, surface, text, primary, and feedback.
+4. **Introduce aliases.** Add semantic tokens that point to the existing values, so the UI does not change yet.
+5. **Replace by component.** Move components to semantic tokens one at a time and screenshot-compare.
+6. **Remove duplicates.** Delete deprecated values and document the migration.
+
+A big-bang rename is harder to review and easier to break. The system should be usable during the migration.
+
+## Automating Enforcement
+
+A system drifts when nothing checks it. Add lightweight enforcement:
+
+- a lint rule or search that flags raw hex values in component styles;
+- a token-usage audit in CI for deprecated or missing tokens;
+- visual regression screenshots for key pages in light and dark themes;
+- automated contrast checks for the approved token pairs;
+- a changelog or version number for token releases.
+
+Automation does not replace design judgment, but it catches the accidental `#3b82f6` that slipped into a component.
+
+## Documentation Template
+
+For each semantic role, document:
+
+- the token name and value in each theme;
+- when to use it and when not to;
+- approved foreground/background pairs;
+- required states: hover, focus, active, disabled, selected;
+- one real component example.
+
+A short, searchable table is more useful than a long brand PDF. The goal is to answer “which token do I use here?” without a meeting.
+
+## Common Mistakes
+
+- **Using primitives directly in components.** It makes theme changes and role updates expensive.
+- **Too many primitives.** A palette with hundreds of near-duplicate values is harder to maintain than a smaller, deliberate scale.
+- **No `on-*` tokens.** Foreground colors get invented per component, and contrast becomes inconsistent.
+- **Opacity-based states.** Hover, disabled, and pressed states become unpredictable across surfaces.
+- **Only designing light mode.** Dark mode is a second mapping, not an afterthought.
+- **No focus token.** Focus rings get lost against colored buttons and dark surfaces.
+- **Using color alone.** States and categories need text, icons, or patterns.
+- **No governance.** Without ownership and naming rules, the system fragments.
+
+## A Practical Build Order
+
+1. **Audit the UI.** List the components, surfaces, and states that need color.
+2. **Define roles.** Start with surfaces, text, actions, and feedback.
+3. **Build primitives.** Create neutral, brand, and semantic scales.
+4. **Map semantics.** Connect roles to primitives for the light theme.
+5. **Add states.** Define hover, active, focus, disabled, and selected tokens.
+6. **Map dark mode.** Remap semantic tokens to dark primitives.
+7. **Implement in code.** Use CSS variables or your platform’s token system.
+8. **Validate.** Check contrast, states, themes, and raw-value usage.
+9. **Document and govern.** Publish the rules and review contributions.
+
+## Conclusion
+
+A professional UI color system is a small architecture: primitives, semantic roles, scales, states, themes, and rules for change. The value is not in the number of colors; it is in the consistency and control the system provides.
+
+Build the roles first, connect them to scales, define every state, and validate the result in real components. For the palette itself, read [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette); for page-level application, read [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+If you want to see how a palette behaves across realistic UI surfaces, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. A system is easier to judge when the colors appear in context.

@@ -1,0 +1,211 @@
+A contrast ratio is one of the few accessibility measurements you can calculate exactly. That makes it useful — and easy to get wrong. The formula is simple, but the inputs, rounding, transparency, and rendering can change the result.
+
+This guide explains how the ratio is calculated, walks through a complete example, and shows how to improve a pair that fails. For the WCAG criteria themselves, see [WCAG Color Contrast Explained](/blog/wcag-color-contrast-guide).
+
+## What the Ratio Means
+
+Contrast ratio compares the relative luminance of two colors. It ranges from 1:1 (no difference) to 21:1 (black on white).
+
+The formula is:
+
+`(L1 + 0.05) / (L2 + 0.05)`
+
+`L1` is the lighter color's luminance, `L2` is the darker one. Hue is not part of the calculation. A red and a green can have the same luminance and therefore the same contrast against a background.
+
+Luminance is not the same as HSL lightness. HSL is a convenient color model, but it does not represent perceived brightness in the way WCAG's formula does.
+
+## Why the Thresholds Are What They Are
+
+The thresholds are not arbitrary.
+
+- **3:1** is the baseline for minimum acceptable contrast for normal observers, used in standards such as ISO 9241-3 and ANSI/HFES 100.
+- **4.5:1** accounts for the contrast sensitivity loss associated with roughly 20/40 vision.
+- **7:1** accounts for a loss closer to 20/80 vision and is used for the enhanced AAA target.
+
+Large text gets 3:1 because thicker strokes are easier to read at lower contrast. The numbers are thresholds, not aesthetic preferences.
+
+## Contrast Is Not Linear
+
+A contrast ratio is not a linear percentage. A 4.5:1 pair is not “twice as contrasty” as a 2.25:1 pair. The formula uses relative luminance, so changes near black or white can have a large effect on the ratio.
+
+That is why a small darkening of light text can move a pair from failing to passing, while a similar change in a mid-tone may move it only slightly.
+
+## Choosing the Right Pair to Test
+
+A ratio only matters for a pair that actually appears in the interface. Test:
+
+- each text style against each surface it uses;
+- button labels against the fill, hover, and disabled states;
+- icons, borders, and focus rings against their backgrounds;
+- text over images or gradients at the lightest and darkest points;
+- the same components in light and dark themes.
+
+Do not test arbitrary color combinations that never co-occur. Calculate the pairs the user will actually see.
+
+## The Calculation Steps
+
+To calculate a ratio from two hex colors:
+
+1. Convert each hex channel to an 8-bit value (0–255).
+2. Divide by 255 to get an sRGB value (0–1).
+3. Linearize each channel.
+4. Weight the linear channels to get relative luminance.
+5. Compare the lighter and darker luminance values.
+
+The linearization step is the part people skip. sRGB values are gamma-encoded; the formula needs linear-light values.
+
+For each channel `C`:
+
+- if `C / 255 <= 0.04045`, use `(C / 255) / 12.92`;
+- otherwise use `((C / 255 + 0.055) / 1.055) ^ 2.4`.
+
+Then:
+
+`L = 0.2126 R + 0.7152 G + 0.0722 B`
+
+where `R`, `G`, and `B` are the linearized channels.
+
+## A Complete Worked Example
+
+Let's calculate `#475569` on `#F8FAFC`, a common body-text pair.
+
+### The foreground: #475569
+
+| Channel | 8-bit | sRGB | Linear |
+| --- | --- | --- | --- |
+| R | 71 | 0.2784 | 0.0630 |
+| G | 85 | 0.3333 | 0.0908 |
+| B | 105 | 0.4118 | 0.1413 |
+
+Now apply the weights:
+
+`L = 0.2126 × 0.0630 + 0.7152 × 0.0908 + 0.0722 × 0.1413`
+
+`L = 0.0886`
+
+The background `#F8FAFC` has a relative luminance of about `0.9536`.
+
+### The ratio
+
+`(0.9536 + 0.05) / (0.0886 + 0.05) = 1.0036 / 0.1386 = 7.24`
+
+The ratio is **7.24:1**. That passes AA for normal text, passes AAA for normal text, and passes for large text.
+
+A second example: `#FFFFFF` on `#3B82F6` has a ratio of **3.68:1**. That fails AA for normal text, but passes the 3:1 threshold for large text and for non-text UI. Context decides whether that is acceptable.
+
+## A Small Implementation
+
+If you need to calculate ratios in code, the whole formula fits in a few lines. This expects six-digit hex values without the `#`.
+
+```js
+const linearize = (channel) => {
+  const value = channel / 255;
+  return value <= 0.04045
+    ? value / 12.92
+    : ((value + 0.055) / 1.055) ** 2.4;
+};
+
+const luminance = (hex) => {
+  const [r, g, b] = hex.match(/\w\w/g).map((value) => linearize(parseInt(value, 16)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrastRatio = (foreground, background) => {
+  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+};
+```
+
+Use a library or a tested calculator in production. The point of the snippet is to show how the number is produced, not to replace a maintained tool.
+
+## Why Your Number May Differ
+
+Different tools can report slightly different ratios for the same pair.
+
+- **Rounding.** Rounding intermediate values, or rounding 4.49 up to 4.5, changes the result. Keep several decimal places until the end.
+- **Transparency.** If the foreground or background has alpha, the rendered color is a blend. Calculate the composite color first.
+- **Gradients and images.** There is no single background color. Sample the lightest and darkest areas, or add a solid panel.
+- **Wide-gamut colors.** WCAG 2.x contrast is defined around sRGB. If you work in a wider gamut, convert to sRGB for evaluation.
+- **Anti-aliasing and font rendering.** These do not change the formula, but they change how readable the same ratio feels.
+- **Different metrics.** APCA and other newer methods are not the same as the WCAG 2.x contrast ratio. Do not compare their numbers directly.
+
+## Verifying With Tools
+
+Use a tested contrast checker or your browser's inspection tools to read the computed colors from the rendered page. That avoids guessing whether a token, an opacity, or a background image changed the effective pair.
+
+Automated audits can catch some issues, but they cannot see every state, image, or interaction. Check the default, hover, focus, disabled, and error states manually, and record the pairs you verified.
+
+If two tools disagree slightly, check their rounding and whether one is compositing alpha. The rendered pair is the source of truth.
+
+## Alpha and Composite Colors
+
+When a color has transparency, the rendered color is a composite of the foreground and the background. For each channel:
+
+`C = alpha × foreground + (1 - alpha) × background`
+
+For example, `#0F172A` at 50% opacity over `#F8FAFC`:
+
+- R: `0.5 × 15 + 0.5 × 248 = 132`
+- G: `0.5 × 23 + 0.5 × 250 = 137`
+- B: `0.5 × 42 + 0.5 × 252 = 147`
+
+The rendered color is about `#848993`, which has a contrast ratio of **3.36:1** against the background. It fails for normal text, even though `#0F172A` at full opacity passes easily.
+
+This is why opacity-based muted text is unreliable. Calculate the composite or use an explicit solid token.
+
+## How to Improve a Failing Pair
+
+Change luminance first. Changing only the hue rarely fixes a contrast failure.
+
+- Darken the foreground.
+- Lighten the background.
+- Adjust both until the pair passes comfortably.
+- Remove opacity and use an explicit solid color.
+- Place text on a solid panel or scrim when it sits over an image.
+- Increase font size or weight only when the text genuinely qualifies as large.
+- For UI, strengthen the border or icon contrast instead of relying on a pale outline.
+- For focus, use a dedicated focus-ring token that contrasts with every surface.
+
+Do not automatically push every pair to 7:1. AA is the common target; higher contrast is useful for small or thin body text, but excessive contrast everywhere can flatten hierarchy.
+
+## Before and After: Fixing Real Pairs
+
+The fastest fixes change luminance, not hue.
+
+| Problem pair | Ratio | Adjusted pair | New ratio |
+| --- | --- | --- | --- |
+| `#94A3B8` on `#F8FAFC` | 2.45:1 | `#475569` on `#F8FAFC` | 7.24:1 |
+| `#FFFFFF` on `#3B82F6` | 3.68:1 | `#FFFFFF` on `#1D4ED8` | 6.70:1 |
+| `#FFFFFF` on `#F59E0B` | 2.15:1 | `#1C1917` on `#F59E0B` | 8.14:1 |
+| `#FFFFFF` on `#16A34A` | 3.30:1 | `#FFFFFF` on `#15803D` | 5.02:1 |
+
+Each fix preserves the hue direction while changing the value enough to pass. Verify the final pair in the rendered component; the table is a starting point, not a design system.
+
+## Common Calculation Mistakes
+
+- **Using HSL lightness as luminance.** HSL lightness is not relative luminance.
+- **Averaging RGB channels.** Luminance uses weighted channels, not a simple average.
+- **Rounding up a borderline value.** A computed 4.49:1 does not meet 4.5:1.
+- **Ignoring alpha.** Semi-transparent text is not the same as the defined token color.
+- **Checking a token instead of the rendered color.** Opacity, blending, and images change the result.
+- **Testing only the default state.** Hover, focus, disabled, and error states need checks too.
+- **Assuming 3:1 works for all text.** Only large text gets the lower text threshold.
+- **Confusing contrast with color-blind safety.** A high-contrast pair can still rely on hue for meaning.
+
+## A Practical Workflow
+
+1. **List the pair.** Foreground, background, and where it appears.
+2. **Calculate or check the ratio.** Use a tested tool.
+3. **Confirm the text size.** Normal or large text changes the threshold.
+4. **Check the rendered state.** Include opacity, images, and themes.
+5. **Adjust luminance** until the pair passes.
+6. **Check UI and focus separately.**
+7. **Record the result** with the token names and the page/component.
+
+## Conclusion
+
+The contrast ratio is a luminance calculation, not a guess based on hue or HSL lightness. Linearize the sRGB channels, weight them, and compare the lighter and darker values. Keep precision until the end, and calculate the rendered color when transparency or images are involved.
+
+When a pair fails, change luminance before changing hue. For the thresholds and criteria, read [WCAG Color Contrast Explained](/blog/wcag-color-contrast-guide); for the readability side, see [How to Use Color Contrast](/blog/color-contrast-for-readability).
+
+If you want to check a palette across real components, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. The ratio tells you whether a pair passes; the page tells you whether it works.

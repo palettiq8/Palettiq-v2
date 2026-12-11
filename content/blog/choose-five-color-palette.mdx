@@ -1,0 +1,175 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+A five-color palette is a useful constraint. It is enough to establish hierarchy, mood, and action without turning the interface into a color chart. But five colors only work when each one has a distinct job.
+
+This guide treats five as five base colors with roles, not five random swatches. For the broader website palette process, see [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette); for the system behind roles and states, see [How to Build a Professional UI Color System](/blog/build-ui-color-system).
+
+## Five Is a Constraint, Not a Rule
+
+Five is not a magic number. It is a practical limit that forces decisions: which color leads, which supports, and which is allowed to attract attention.
+
+The five are base colors. Tints, shades, hover states, focus rings, and semantic colors are derived from them or handled as a separate functional layer. Do not count every tint as a new color, and do not expect five base colors to cover every state without variants.
+
+## The Five Roles
+
+| Role | Job | Typical share | Avoid |
+| --- | --- | --- | --- |
+| Base neutral | Page background and large surfaces | 50–70% | A base that competes with content |
+| Text neutral | Body text, headings, borders | Small but critical | Pure black that feels harsh everywhere |
+| Primary | Main action and brand cue | 10–20% | Every button and decorative element |
+| Secondary | Support, links, secondary actions | 5–10% | A second color as loud as primary |
+| Accent | Rare attention and highlights | Under 5% | Large areas or repeated badges |
+
+### 1. Base Neutral
+
+The base covers most of the page. It is usually a near-white or a dark neutral, depending on the theme, with a slight warm or cool undertone.
+
+Choose a base that gives content room to breathe and lets the primary action stand out. If the base is strongly tinted, every other color has to fight it.
+
+### 2. Text Neutral
+
+The text color carries readability. Use a near-black or off-white rather than pure black or pure white, and define a muted text variant for secondary information.
+
+Text is not a small role just because it covers little area. It is the most important contrast pair on the page.
+
+### 3. Primary
+
+The primary color carries the main action and the strongest brand cue. Use it for primary buttons, active navigation, and key links.
+
+It needs enough contrast for its foreground text, and it needs hover, active, focus, and disabled variants. If the exact brand color fails as a button fill, use a darker or lighter variant for the action.
+
+### 4. Secondary
+
+The secondary color supports the primary without competing with it. It can be a second brand hue, a quieter version of the primary, or a neutral outline treatment.
+
+Use it for secondary actions, supporting links, and less important highlights. If the secondary is as saturated and prominent as the primary, the hierarchy collapses.
+
+### 5. Accent
+
+The accent is the smallest share of the palette. It draws attention to a new feature, a promotion, a status badge, or a single metric.
+
+Keep it rare. If the accent appears on every card, it becomes decoration. Check its contrast carefully; bright accents often fail on light surfaces.
+
+## Where Each Color Comes From
+
+A simple way to choose the five is to give each a source:
+
+- **Base:** a neutral, not the brand color. Choose a light or dark value with a deliberate undertone.
+- **Text:** a near-black or off-white neutral; check it against every surface.
+- **Primary:** the brand's action color, or a variant that passes contrast as a button fill.
+- **Secondary:** a quieter version of the primary or a second brand hue used at lower intensity.
+- **Accent:** a complementary or warm hue used only for small highlights.
+
+If a color cannot be traced to one of these jobs, it is probably a sixth color rather than a role.
+
+## How the Five Work Together
+
+A good five-color palette has a clear order:
+
+1. The base sets the page.
+2. The text neutral makes it readable.
+3. The primary identifies the main action.
+4. The secondary supports the action hierarchy.
+5. The accent highlights one thing at a time.
+
+Surfaces such as cards and modals are usually tints of the base and text neutrals, not a sixth base color. Success, warning, error, and information states are a separate semantic layer, even if some of them reuse a brand hue.
+
+<SwatchRow
+  label="A five-color palette with roles"
+  colors={[
+    { name: "Base", hex: "#F8FAFC" },
+    { name: "Text", hex: "#0F172A" },
+    { name: "Primary", hex: "#2563EB" },
+    { name: "Secondary", hex: "#0F766E" },
+    { name: "Accent", hex: "#EA580C" },
+  ]}
+  note="Five base colors. Tints, states, and semantic colors are derived or handled separately."
+/>
+
+## Common Five-Color Patterns
+
+- **Neutral-led:** a light base, dark text, one primary, one muted secondary, and one warm accent. This is the most common pattern for content sites and apps.
+- **Warm editorial:** a cream base, ink text, terracotta primary, olive secondary, and a mustard accent. It feels more distinctive but needs careful contrast.
+- **Dark interface:** a near-black base, off-white text, a light primary, a muted secondary, and a small accent. Test glare and surface separation carefully.
+- **Monochrome plus accent:** two neutrals and two tints of the brand hue, with one accent. This is the most restrained pattern and the easiest to keep consistent.
+
+The pattern matters more than the exact hex values. Pick one and keep the roles stable.
+
+## When the Brand Has More Than Five Colors
+
+Brand guidelines often contain more than five colors: a primary, a secondary, a tertiary, campaign colors, and several tints. Do not force all of them into the interface.
+
+Prioritize the core UI roles first: base, text, primary, secondary, and accent. Move extra brand colors to marketing pages, packaging, or campaigns. Derive tints and states from the core five, and keep semantic colors separate.
+
+A website can be on-brand while using a subset of the brand system. The brand palette and the UI palette are related, but they are not identical.
+
+## Worked Example
+
+Using the palette above:
+
+- **Base:** page background.
+- **Text:** headings, body copy, and borders.
+- **Primary:** the “Get started” button and active navigation.
+- **Secondary:** text links, supporting icons, and secondary actions.
+- **Accent:** a single “New” badge or highlighted metric.
+
+Cards use a white or lightly tinted surface derived from the base. Error and success messages use separate semantic colors, not the accent. The result is a page with one obvious action and a small number of supporting colors.
+
+## Choosing the Accent Without Breaking the Palette
+
+The accent is the easiest color to get wrong. A few rules:
+
+- choose it last, after the base, text, primary, and secondary are working;
+- give it one job, such as a badge, highlight, or promotion;
+- check contrast on the surface where it will actually appear;
+- use a tinted background or border if a full fill is too loud;
+- do not use it for large areas;
+- if it looks like a second primary, mute it or remove it.
+
+An accent can be complementary, analogous, or simply warmer than the rest. The relationship matters less than its scarcity and contrast.
+
+## Testing the Five
+
+Before committing, check:
+
+- text on the base and on card surfaces;
+- button label on the primary fill;
+- secondary links against the page background;
+- accent text or icons on their surfaces;
+- focus rings on every background;
+- grayscale hierarchy;
+- color-blind simulation;
+- dark mode, which usually needs a separate mapping rather than the same five values.
+
+Five colors are a starting system, not a full theme. If the page needs more than five base colors to communicate, the problem may be hierarchy rather than palette size.
+
+## Common Mistakes
+
+- **Five saturated colors.** A palette with no neutral has no place for content to rest.
+- **No text neutral.** Without a readable dark or light text color, the palette is decorative, not functional.
+- **Accent and primary doing the same job.** If both are used for main actions, there are effectively two primaries.
+- **A secondary as loud as the primary.** Supporting colors should support, not compete.
+- **Counting tints as separate colors.** Five base colors plus tints is a system; five near-duplicates is not.
+- **Forgetting semantic states.** Success, warning, error, and information still need colors and non-color cues.
+- **Skipping dark mode.** The same five values rarely work unchanged on a dark surface.
+- **Choosing colors without testing.** Swatches are not a page; contrast and hierarchy change in context.
+
+## A Practical Workflow
+
+1. Choose the base neutral.
+2. Choose the text neutral and check contrast.
+3. Choose the primary action color.
+4. Choose a secondary that supports it.
+5. Add one accent with a specific job.
+6. Derive surfaces, tints, and states.
+7. Add semantic colors separately.
+8. Test in grayscale, dark mode, and real content.
+9. Document the roles.
+
+## Conclusion
+
+A five-color palette works when the five colors have different jobs: base, text, primary, secondary, and accent. The constraint is useful because it forces hierarchy. It becomes limiting only when every color tries to do the same thing.
+
+Pick the base and text first, choose a primary, support it with a quieter secondary, and keep the accent scarce. Then test the result in a real page. For the full website palette process, read [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+If you want to see a five-color palette in a realistic layout, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. The page will tell you more than the swatches.

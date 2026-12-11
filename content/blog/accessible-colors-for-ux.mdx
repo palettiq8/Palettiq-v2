@@ -1,0 +1,199 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+Accessible color is not a separate aesthetic. It is the difference between a palette that works for most people and one that excludes people with low vision, color vision deficiency, or ordinary glare on a phone screen. Good color choices make an interface easier to read, navigate, and understand for everyone.
+
+This guide covers the WCAG numbers that matter, the non-color cues that make meaning survive, focus and state requirements, and how to test accessible color combinations. For the broader palette process, see [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette).
+
+## What Accessible Color Actually Means
+
+Accessible color is more than “enough contrast.” It means:
+
+- text is readable against its background;
+- interactive controls and meaningful graphics are distinguishable;
+- meaning does not depend on hue alone;
+- focus is visible and not hidden;
+- states such as error, success, and selected are understandable;
+- the interface still works in dark mode, at different zoom levels, and with real content.
+
+WCAG gives measurable minimums for several of these. It is a baseline, not a complete definition of a good experience.
+
+## The WCAG Numbers That Matter
+
+| Requirement | Level | Threshold | Applies to |
+| --- | --- | --- | --- |
+| 1.4.3 Contrast (Minimum) | AA | 4.5:1 normal text; 3:1 large text | Text and images of text |
+| 1.4.6 Contrast (Enhanced) | AAA | 7:1 normal text; 4.5:1 large text | Optional enhanced target |
+| 1.4.11 Non-text Contrast | AA | 3:1 | UI components and meaningful graphics |
+| 1.4.1 Use of Color | A | Do not use color alone | Links, errors, charts, states |
+| 2.4.7 Focus Visible | AA | Visible keyboard focus | Interactive elements |
+| 2.4.11 Focus Not Obscured | AA | Focus must not be hidden | Sticky headers, overlays |
+
+“Large text” means roughly 18pt (24px) regular or 14pt (18.66px) bold. Contrast is calculated from relative luminance, not hue, so two different colors can have the same contrast against a background.
+
+Disabled controls and logos are exempt from the text contrast requirement, but exemption is not a reason to make them illegible. Placeholder text, labels, and text in images are not exempt.
+
+For the authoritative details, see the W3C explanations of [Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), and [Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
+
+## Why Contrast Is About Luminance, Not Hue
+
+Contrast ratio compares relative luminance: `(L1 + 0.05) / (L2 + 0.05)`, where `L1` is the lighter color and `L2` is the darker one. Hue is not part of the calculation.
+
+That is why two colors can look very different and still have the same contrast against a background. A vivid red and a vivid green may feel like opposites, but if their luminance is similar, neither will separate well from the same surface. Judging by eye is unreliable; a contrast checker is faster and more consistent.
+
+The threshold is also a pass/fail line, not a comfort scale. A pair at 4.6:1 meets AA, but long body text may still benefit from more. A pair at 4.4:1 does not meet the requirement, even if it looks close.
+
+## Large Text and Exceptions
+
+Large text is roughly 18pt (24px) regular or 14pt (18.66px) bold. It needs at least 3:1, while normal text needs 4.5:1.
+
+Some elements are exempt from the text contrast requirement: logos, inactive controls, and pure decoration. Those exceptions are narrow. Placeholder text is still text. Text baked into an image is still text, and it needs to meet contrast; use real text where possible so it can resize and be read by assistive technology.
+
+Disabled controls are exempt, but “exempt” does not mean invisible. A disabled control should still be recognizable as a control and understandable as unavailable.
+
+## Start With Text and Background Pairs
+
+Most accessibility problems are text problems. Check the actual pairs used in the interface, not the raw swatches.
+
+- **Body text:** at least 4.5:1 on every surface it appears on.
+- **Muted text:** still text; “secondary” does not mean low contrast.
+- **Placeholder text:** must be readable; placeholder is not decoration.
+- **Labels and table text:** check against their specific backgrounds.
+- **Button labels:** check text against the button fill, including hover and disabled variants.
+- **Links:** ensure the link color is distinguishable from surrounding text; an underline is the safest non-color cue.
+
+Avoid using opacity to create muted text unless the resulting pair has been measured. It is easier to define explicit text tokens and verify each one. A gray that looks elegant in a mockup can land just below the threshold on a real surface.
+
+## Never Rely on Color Alone
+
+Color should reinforce meaning, not carry it alone. Add a second cue wherever color communicates something important.
+
+- **Errors:** red border plus an icon and a message.
+- **Success:** green plus a check and text.
+- **Warnings:** amber plus an icon and a description.
+- **Selected items:** background change plus a check, border, or label.
+- **Required fields:** text or an icon, not only a colored asterisk.
+- **Charts:** labels, patterns, shapes, or direct annotation.
+- **Links:** underline or another persistent cue.
+
+<SwatchRow
+  label="Status colors need a second cue"
+  colors={[
+    { name: "Success", hex: "#15803D" },
+    { name: "Warning", hex: "#B45309" },
+    { name: "Error", hex: "#B91C1C" },
+    { name: "Info", hex: "#1D4ED8" },
+  ]}
+  note="The colors are only part of the message. Each state also needs an icon and a label, and the contrast must be checked."
+/>
+
+Color blindness is common enough that red–green as the only distinction is a reliable failure. Blue and orange, or blue and yellow, often remain more distinguishable, but the safest approach is to add text, icons, or patterns rather than relying on any hue pair.
+
+## Charts and Data Visualization
+
+Charts often rely on color as their only encoding. Add direct labels, patterns, shapes, or annotations so the data can be read without hue.
+
+- Do not use red–green as the only distinction between series.
+- Test the chart palette in grayscale and with color-vision simulation.
+- Use value differences and line styles, not just hue differences.
+- Prefer direct labels over legends alone; legends require memory and color matching.
+- Check the chart in dark mode and at small sizes.
+- Do not rely on hover tooltips for essential information; they are unavailable in print, exports, and some assistive setups.
+
+## Focus and Interactive States
+
+Keyboard users need to see where they are. A focus indicator must be visible, and it should have at least 3:1 contrast against adjacent colors. WCAG 2.2 also requires that focus is not entirely hidden by sticky headers, footers, or overlays.
+
+- Use a dedicated focus-ring token rather than inheriting the border color.
+- Test the ring on the page background, on cards, and on filled buttons.
+- Do not remove outlines without providing an equally visible replacement.
+- Define hover, active, disabled, and selected states for buttons and links.
+- Disabled controls are exempt from contrast requirements, but they should still be recognizable as disabled.
+- UI component boundaries and meaningful icons need 3:1 contrast.
+
+Focus is part of the color system, not a browser default to be discarded.
+
+### Focus Appearance in Practice
+
+WCAG 2.2 separates three concerns: Focus Visible (2.4.7, AA), Focus Not Obscured (2.4.11, AA), and Focus Appearance (2.4.13, AAA). In practice:
+
+- use a focus ring with at least 3:1 contrast against adjacent colors;
+- offset the ring so it is not lost inside a border;
+- consider a two-color ring when the interface has both light and dark surfaces;
+- tab through sticky headers, modals, and scrollable regions to check that focus is not hidden;
+- verify that focus remains visible on filled primary buttons and image backgrounds;
+- never remove the outline without an equally visible replacement.
+
+## Dark Mode and Images
+
+WCAG contrast applies in dark mode too. Dark themes are not exempt because the palette “looks calm.”
+
+- Use off-white text on near-black surfaces rather than pure white on pure black.
+- Re-check muted text, borders, and focus rings in the dark theme.
+- Desaturate bright accents that glare on dark surfaces.
+- Check text over images and gradients at the lightest and darkest points.
+- Use an overlay or scrim when text must sit on photography.
+- Test chart colors on dark backgrounds; labels and patterns still matter.
+
+## Testing Accessible Color
+
+Automated tools help, but they do not replace review. Use several methods.
+
+| Method | What it catches | What it misses |
+| --- | --- | --- |
+| Contrast checker | Text and UI color pairs | Dynamic states and real content |
+| Color-blind simulator | Hue-only meaning | Individual experience and context |
+| Automated audit | Some contrast and markup issues | Canvas, images, and design judgment |
+| Keyboard test | Focus visibility and obscuration | Visual contrast quality |
+| Zoom and text resize | Layout breakage and truncation | Meaning conveyed by color |
+| Grayscale review | Reliance on hue | Subtle contrast differences |
+| Testing with disabled users | Real barriers and workarounds | Sample size and coverage |
+
+A contrast checker is necessary, but it cannot tell you whether a red border without a message is understandable. Test the interface, not only the hex values.
+
+## Testing With Real Users
+
+Automated checks are a floor, not a finish line. Include people with different access needs:
+
+- low-vision users, color-blind users, keyboard users, and screen-reader users;
+- tasks that require finding errors, reading charts, and identifying selected states;
+- zoom at 200% or more, dark mode, and a small screen;
+- places where they hesitate, miss feedback, or use a workaround.
+
+Small qualitative samples do not prove universal accessibility, but they reveal barriers that automated tools miss. Combine what you see with the measured contrast results.
+
+## Common Accessible Color Mistakes
+
+- **Gray text that is too light.** Muted text is still text; check it on every surface.
+- **Color-only errors.** A red border without a message does not explain the problem.
+- **Red–green as the only distinction.** Add icons, labels, or patterns.
+- **Invisible focus.** Removing outlines without a replacement blocks keyboard users.
+- **Disabled controls made illegible.** Exemption is not an excuse for invisibility.
+- **Placeholder text treated as decoration.** It must meet text contrast.
+- **Text over images without a scrim.** Contrast changes with the image.
+- **Checking only the default state.** Hover, focus, disabled, and error states need checks too.
+- **Trusting an automated score.** Tools catch some issues, not all of them.
+
+## A Practical Workflow
+
+1. **List the text and UI pairs.** Include every surface where they appear.
+2. **Set the neutral structure.** Ensure text, muted text, and borders are readable.
+3. **Check contrast.** Test normal text, large text, and UI components separately.
+4. **Add non-color cues.** Icons, labels, patterns, and underlines.
+5. **Define focus and states.** Test keyboard focus on every surface.
+6. **Review dark mode and images.** Re-check the same pairs.
+7. **Test with tools and people.** Combine automated checks with real use.
+8. **Document the approved pairs.** Make the accessible choices the default for new components.
+
+## Accessible Color Is Not Monochrome
+
+Accessibility does not require a gray interface. Vibrant color can be accessible when the text pairs pass contrast, states have non-color cues, and focus is visible. The constraint is on ambiguity, not saturation.
+
+Use bold color where it supports hierarchy, and reserve low-contrast treatments for decorative elements that carry no meaning.
+
+## Conclusion
+
+Accessible color is not a constraint on creativity; it is a constraint on ambiguity. Contrast, non-color cues, visible focus, and tested states make the interface usable for more people without making it less distinctive.
+
+Start with text and UI pairs, add a second cue wherever color carries meaning, and test in context. For the palette and system layers, read [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette) and [How to Build a Professional UI Color System](/blog/build-ui-color-system).
+
+If you want to test an accessible palette across real layouts, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. Contrast is easier to judge when the colors appear in context.

@@ -1,0 +1,177 @@
+import {
+  DarkModePreview,
+  SwatchRow,
+} from "@/components/Blog/ArticleVisuals";
+
+Dark mode is not the light theme with the colors swapped. A light palette inverted usually produces harsh text, glowing accents, and surfaces that collapse into one another. Dark mode is a second palette with its own surface hierarchy, contrast targets, and accent values.
+
+This guide covers the practical decisions: surfaces, text, brand colors, semantic states, images, and testing. For the token architecture, see [How to Build a Professional UI Color System](/blog/build-ui-color-system); for role definitions, see [Primary, Secondary, Accent & Neutral Colors](/blog/ui-color-roles-explained).
+
+## Dark Mode Is a Second Palette
+
+The roles stay the same: background, surface, text, border, primary, accent, success, warning, error. The values change. A token name such as `color.surface` should resolve to an almost-white value in light mode and a dark gray in dark mode.
+
+That means dark mode is not a CSS filter or an inversion. It is a second mapping of semantic tokens to primitives. If the light palette has not been built with roles, dark mode will expose the gaps: hard-coded whites, brand colors used as text, and surfaces that only worked because of shadows.
+
+## Choose a Dark-Mode Strategy
+
+Dark mode is not one look. Three common strategies are:
+
+- **Near-black:** a base such as `#0B1120` with slightly lighter surfaces. It feels soft and layered, and suits dashboards, long sessions, and content-heavy apps.
+- **True black:** a `#000` base. It maximizes contrast and can look striking, but it can also feel harsh and makes elevation harder to express.
+- **Tinted dark:** a dark navy, green, or brown base that carries the brand's temperature. It can feel warmer or more distinctive, but too much tint reduces contrast and makes colors muddy.
+
+Pick one strategy and document it. Do not mix pure black and near-black surfaces at random, or the hierarchy will feel inconsistent.
+
+## Start With Surfaces
+
+Most of a dark interface is surface. Get the hierarchy right before adjusting accents.
+
+| Role | Light-mode behavior | Dark-mode guidance |
+| --- | --- | --- |
+| Base background | Near-white | Near-black, but usually not pure black |
+| Surface | White card | Slightly lighter than the base |
+| Raised surface | White plus shadow | A lighter step plus a border |
+| Border | Light gray | A subtle light border, not a dark one |
+| Text | Near-black | Off-white, not pure white |
+
+Many design systems avoid pure `#000` and pure `#FFF` because the contrast can feel harsh, and some readers report halation around pure white text on pure black. A near-black base with off-white text is often more comfortable. This is a design convention, not a WCAG requirement; contrast still has to pass.
+
+Elevation works differently in dark mode. Shadows are less visible, so a lighter surface step and a border carry more of the hierarchy. A modal should not rely on a shadow alone to separate it from the page.
+
+<DarkModePreview />
+
+<SwatchRow
+  label="A dark surface hierarchy"
+  colors={[
+    { name: "Base", hex: "#0B1120" },
+    { name: "Surface", hex: "#111827" },
+    { name: "Raised", hex: "#1E293B" },
+    { name: "Border", hex: "#334155" },
+    { name: "Text", hex: "#E2E8F0" },
+    { name: "Primary", hex: "#60A5FA" },
+  ]}
+  note="The steps are close together; borders and text carry more of the hierarchy than shadows."
+/>
+
+## Color Temperature in Dark Mode
+
+Dark surfaces can lean warm or cool. Cool dark grays tend to feel technical, calm, and neutral. Warm dark browns and grays feel softer and more editorial. A slight brand tint can make the dark theme feel connected to the light theme, but too much tint reduces contrast and makes other colors look muddy.
+
+Test the tint at low brightness and on different displays. A navy that looks subtle on one screen can read as pure black on another.
+
+## Rework Brand and Accent Colors
+
+A saturated brand color that works as a button fill on white can glare on a dark surface. The hue can stay, but the value and saturation often need adjustment.
+
+- **Lighten the fill** so it remains visible against the dark base.
+- **Desaturate slightly** if the color vibrates or glows.
+- **Use a darker foreground** on lightened fills; white text on a light blue button may fail contrast.
+- **Keep the accent scarce.** A bright accent that looks controlled on white can dominate a dark screen.
+- **Reserve large saturated areas.** Use tinted surfaces or borders instead of filling whole panels with the accent.
+
+Do not reuse the light-mode button colors unchanged. A dark-mode primary often needs its own hover, active, and foreground values.
+
+## Text and Contrast
+
+WCAG contrast requirements do not relax in dark mode. Normal text still needs 4.5:1, large text 3:1, and meaningful UI 3:1. The [accessibility section](/blog/color-theory-in-design#color-theory-and-accessibility) covers the thresholds.
+
+A few practical rules:
+
+- Use off-white for primary text, not pure white.
+- Keep muted text readable; “secondary” does not mean low contrast.
+- Avoid large areas of pure white text on pure black; the contrast can be uncomfortable even when it technically passes.
+- Check placeholder text, disabled text, icons, and borders.
+- Give focus rings a dedicated color that remains visible on both surfaces and accent fills.
+
+## A Dark Token Mapping
+
+A dark theme should remap the same semantic roles, not introduce a parallel set of component styles.
+
+```css
+[data-theme="dark"] {
+  --background: #0b1120;
+  --surface: #111827;
+  --surface-raised: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --on-primary: #0b1120;
+  --accent: #fb923c;
+}
+```
+
+The component still reads `--color-primary`; only the value changes. That is what keeps the dark theme consistent across buttons, links, focus rings, and charts.
+
+## Semantic Colors
+
+Success, warning, error, and information colors need dark-mode variants. A green that passes on white may be too dark or too muted on a dark surface.
+
+Adjust the fill, text, and icon colors separately. A common pattern is a darker, low-saturation fill with a lighter text/icon color on top. Pair semantic colors with icons or labels; red and green should not be the only distinction for error and success.
+
+## Images and White Assets
+
+Bright images and pure-white logos can glare on a dark page. Provide dark-mode assets where the brand allows it, or place images on a surface that reduces the contrast.
+
+For logos, use a light or monochrome variant rather than forcing a dark logo onto a dark background. For product photography, keep the image as the focal point but avoid a pure-white frame around it. Overlays can help text sit on images without competing with the photo.
+
+## States and Components
+
+Every state needs a dark value: default, hover, active, focus, disabled, selected, error, and success.
+
+- **Hover:** a slightly lighter or more saturated surface, not a bright flash.
+- **Active:** a stronger step than hover, still readable.
+- **Focus:** a visible ring, tested on the page background and on filled controls.
+- **Disabled:** explicit muted fill and text tokens; opacity alone can produce unpredictable contrast.
+- **Selected:** surface change plus a border or check, not color alone.
+
+Modals, popovers, dropdowns, and tooltips need a raised surface and a border. Do not rely on shadows, which are harder to see on dark backgrounds.
+
+## Testing Dark Mode
+
+Test the actual dark theme, not a grayscale preview.
+
+- Check contrast on every text/surface pair.
+- Review on an OLED and an LCD screen if possible.
+- Test at low and high brightness.
+- Simulate color vision deficiencies.
+- Test system preference and a manual toggle.
+- Screenshot key pages before and after token changes.
+
+Also test the transition between themes. A user who switches modes should not see a flash of the wrong palette, and components should not keep hard-coded light values.
+
+## Dark Mode Is Not Always the Better Choice
+
+Dark mode is a preference, not a universal improvement. Some users find it easier at night; others find light text on dark surfaces harder to read, especially in bright rooms or with certain visual conditions. Offer a toggle, respect the system setting, and test both themes. Do not assume dark mode is automatically more accessible.
+
+## Common Mistakes
+
+- **Inverting the light palette.** Inversion ignores surface hierarchy and contrast.
+- **Using pure black and pure white everywhere.** The result can feel harsh and reduce comfort.
+- **Reusing saturated brand fills.** Bright colors can glare on dark surfaces.
+- **Relying on shadows for elevation.** Shadows are weaker in dark mode; use surface steps and borders.
+- **Dimming secondary text too far.** Muted text still needs to be readable.
+- **Forgetting semantic variants.** Success, warning, and error colors need dark-mode values.
+- **Leaving white logos and images unchanged.** They can become the brightest element on the page.
+- **Skipping focus states.** Focus rings can disappear against dark surfaces or colored fills.
+
+## A Practical Workflow
+
+1. **Map the roles.** Reuse the semantic token structure from the light theme.
+2. **Set the surface hierarchy.** Base, surface, raised, border, and text values.
+3. **Adjust brand and accent colors.** Lighten and desaturate where needed.
+4. **Set text and semantic values.** Re-check contrast and icon/text pairings.
+5. **Define every state.** Hover, active, focus, disabled, selected, error.
+6. **Prepare assets.** Dark logos, image treatments, and overlays.
+7. **Test on real devices.** OLED, LCD, low brightness, and system preference.
+8. **Document the dark mapping.** Keep it alongside the light theme.
+
+## Conclusion
+
+Dark mode is a second palette, not an inversion. Keep the roles, change the values, build a clear surface hierarchy, adjust saturated colors, and re-test contrast in every state.
+
+Start with surfaces and text, then rework brand and accent colors. Use borders and surface steps for elevation, not shadows alone. For the system architecture behind these decisions, read [How to Build a Professional UI Color System](/blog/build-ui-color-system).
+
+If you want to compare dark surfaces and accents in context, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. Dark-mode contrast is easier to judge on a real layout than in a swatch row.

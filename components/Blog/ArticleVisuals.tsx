@@ -339,3 +339,239 @@ export function ColorScale({ label, steps }: ColorScaleProps) {
     </figure>
   );
 }
+
+export function WebsitePalettePreview() {
+  return (
+    <figure className="my-8 overflow-hidden rounded-xl border bg-card p-4">
+      <div
+        role="img"
+        aria-label="A simplified website layout using a neutral background, dark text, a blue primary action, a light-blue surface card, and a small orange accent."
+        className="overflow-hidden rounded-lg border bg-white"
+      >
+        <div className="flex items-center gap-1.5 border-b bg-[#F1F5F9] px-3 py-2">
+          <span className="size-2 rounded-full bg-[#FCA5A5]" />
+          <span className="size-2 rounded-full bg-[#FCD34D]" />
+          <span className="size-2 rounded-full bg-[#86EFAC]" />
+          <span className="ml-2 h-4 flex-1 rounded bg-white" />
+        </div>
+
+        <div className="bg-[#F8FAFC] p-4 sm:p-5">
+          <div className="flex items-center justify-between">
+            <div className="h-2.5 w-16 rounded bg-[#1D4ED8]" />
+
+            <div className="flex gap-2">
+              <span className="h-2 w-8 rounded bg-[#64748B]" />
+              <span className="h-2 w-8 rounded bg-[#64748B]" />
+              <span className="h-2 w-8 rounded bg-[#64748B]" />
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <div className="h-3 w-4/5 rounded bg-[#0F172A]" />
+              <div className="mt-2 h-3 w-3/5 rounded bg-[#0F172A]" />
+              <div className="mt-3 h-2 w-full rounded bg-[#64748B]" />
+              <div className="mt-1.5 h-2 w-5/6 rounded bg-[#64748B]" />
+
+              <div className="mt-4 flex items-center gap-2">
+                <span className="h-7 w-24 rounded bg-[#2563EB]" />
+                <span className="h-7 w-20 rounded border border-[#E2E8F0] bg-white" />
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3">
+              <div className="h-16 rounded bg-[#DBEAFE]" />
+              <div className="mt-3 h-2 w-3/4 rounded bg-[#0F172A]" />
+              <div className="mt-1.5 h-2 w-1/2 rounded bg-[#64748B]" />
+              <div className="mt-3 h-4 w-12 rounded-full bg-[#F97316]" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        A simplified page with one neutral structure, one primary action color,
+        and one small accent. The same palette has to work for text, buttons,
+        cards, borders, and states.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function DarkModePreview() {
+  return (
+    <figure className="my-8 overflow-hidden rounded-xl border bg-card p-4">
+      <div
+        role="img"
+        aria-label="A simplified dark interface with a near-black page background, slightly lighter cards, muted borders, off-white headings, gray body text, a light blue primary button, and a small orange accent."
+        className="overflow-hidden rounded-lg border border-[#1F2937] bg-[#0B1120]"
+      >
+        <div className="flex items-center gap-1.5 border-b border-[#1F2937] bg-[#0B1120] px-3 py-2">
+          <span className="size-2 rounded-full bg-[#475569]" />
+          <span className="size-2 rounded-full bg-[#475569]" />
+          <span className="size-2 rounded-full bg-[#475569]" />
+          <span className="ml-2 h-4 flex-1 rounded bg-[#111827]" />
+        </div>
+
+        <div className="bg-[#0F172A] p-4 sm:p-5">
+          <div className="flex items-center justify-between">
+            <div className="h-2.5 w-16 rounded bg-[#60A5FA]" />
+
+            <div className="flex gap-2">
+              <span className="h-2 w-8 rounded bg-[#94A3B8]" />
+              <span className="h-2 w-8 rounded bg-[#94A3B8]" />
+              <span className="h-2 w-8 rounded bg-[#94A3B8]" />
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <div className="h-3 w-4/5 rounded bg-[#E2E8F0]" />
+              <div className="mt-2 h-3 w-3/5 rounded bg-[#E2E8F0]" />
+              <div className="mt-3 h-2 w-full rounded bg-[#94A3B8]" />
+              <div className="mt-1.5 h-2 w-5/6 rounded bg-[#94A3B8]" />
+
+              <div className="mt-4 flex items-center gap-2">
+                <span className="h-7 w-24 rounded bg-[#60A5FA]" />
+                <span className="h-7 w-20 rounded border border-[#334155] bg-[#111827]" />
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#1F2937] bg-[#111827] p-3">
+              <div className="h-16 rounded bg-[#1E3A8A]" />
+              <div className="mt-3 h-2 w-3/4 rounded bg-[#E2E8F0]" />
+              <div className="mt-1.5 h-2 w-1/2 rounded bg-[#94A3B8]" />
+              <div className="mt-3 h-4 w-12 rounded-full bg-[#FB923C]" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        A dark surface hierarchy: a near-black base, slightly lighter cards, a
+        raised card, off-white headings, muted body text, a light primary, and a
+        desaturated accent.
+      </figcaption>
+    </figure>
+  );
+}
+
+const LIGHT_DARK_THEMES = [
+  {
+    label: "Light theme",
+    page: "#F8FAFC",
+    surface: "#FFFFFF",
+    border: "#E2E8F0",
+    text: "#0F172A",
+    muted: "#64748B",
+    primary: "#2563EB",
+    accent: "#EA580C",
+  },
+  {
+    label: "Dark theme",
+    page: "#0B1120",
+    surface: "#111827",
+    border: "#334155",
+    text: "#E2E8F0",
+    muted: "#94A3B8",
+    primary: "#60A5FA",
+    accent: "#FB923C",
+  },
+] as const;
+
+export function LightDarkThemeCompare() {
+  return (
+    <figure className="my-8 grid gap-4 sm:grid-cols-2">
+      {LIGHT_DARK_THEMES.map((theme) => (
+        <div key={theme.label} className="rounded-xl border bg-card p-3">
+          <p className="mb-2 text-xs font-semibold tracking-tight text-foreground">
+            {theme.label}
+          </p>
+
+          <div
+            role="img"
+            aria-label={`${theme.label}: a simplified page with a page background, card surface, text, muted text, primary button, and accent badge.`}
+            className="overflow-hidden rounded-lg border"
+            style={{ backgroundColor: theme.page, borderColor: theme.border }}
+          >
+            <div
+              className="flex items-center justify-between border-b px-3 py-2"
+              style={{ borderColor: theme.border }}
+            >
+              <div
+                className="h-2 w-12 rounded"
+                style={{ backgroundColor: theme.primary }}
+              />
+
+              <div className="flex gap-1.5">
+                <span
+                  className="h-1.5 w-5 rounded"
+                  style={{ backgroundColor: theme.muted }}
+                />
+                <span
+                  className="h-1.5 w-5 rounded"
+                  style={{ backgroundColor: theme.muted }}
+                />
+              </div>
+            </div>
+
+            <div className="p-3">
+              <div
+                className="h-2.5 w-3/4 rounded"
+                style={{ backgroundColor: theme.text }}
+              />
+              <div
+                className="mt-2 h-2 w-full rounded"
+                style={{ backgroundColor: theme.muted }}
+              />
+              <div
+                className="mt-1.5 h-2 w-2/3 rounded"
+                style={{ backgroundColor: theme.muted }}
+              />
+
+              <div className="mt-3 flex gap-2">
+                <span
+                  className="h-6 w-20 rounded"
+                  style={{ backgroundColor: theme.primary }}
+                />
+                <span
+                  className="h-6 w-16 rounded border"
+                  style={{
+                    backgroundColor: theme.surface,
+                    borderColor: theme.border,
+                  }}
+                />
+              </div>
+
+              <div
+                className="mt-3 rounded-md border p-2"
+                style={{
+                  backgroundColor: theme.surface,
+                  borderColor: theme.border,
+                }}
+              >
+                <div
+                  className="h-2 w-1/2 rounded"
+                  style={{ backgroundColor: theme.text }}
+                />
+                <div
+                  className="mt-1.5 h-2 w-3/4 rounded"
+                  style={{ backgroundColor: theme.muted }}
+                />
+                <div
+                  className="mt-2 h-3 w-10 rounded-full"
+                  style={{ backgroundColor: theme.accent }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <figcaption className="text-center text-xs leading-relaxed text-muted-foreground sm:col-span-2">
+        The same roles and layout in both themes. Surfaces, text, primary, and
+        accent values change; the hierarchy does not.
+      </figcaption>
+    </figure>
+  );
+}

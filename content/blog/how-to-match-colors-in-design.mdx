@@ -1,0 +1,200 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+Matching colors is often described as finding the “right” hex value. In practice, it is about relationships. Two different hues can feel matched when their value, saturation, temperature, and undertone agree. Two nearly identical hex values can clash when one leans warm and the other cool.
+
+This guide covers practical techniques for making colors feel like they belong together, whether you are matching a brand color, a photograph, a print piece, or an existing interface. For the theory behind the relationships, see [Color Theory in Design](/blog/color-theory-in-design) and [The Color Wheel Explained](/blog/color-wheel-explained).
+
+## What Matching Actually Means
+
+A match is perceptual, not numerical. The eye compares colors against their neighbors, so a color changes depending on what surrounds it. A gray can look warm beside blue and cool beside orange.
+
+When two colors feel “off,” one of these properties is usually the cause:
+
+- value is too close or too far apart;
+- one color is warmer or cooler than the rest;
+- saturation is mismatched;
+- the undertone belongs to a different family;
+- there is no shared neutral to bridge them.
+
+Find which property is off before changing the hue.
+
+## Match Value First
+
+Value is the fastest way to make colors relate. Convert the palette to grayscale and look at the steps.
+
+- Colors with similar value compete or blend, depending on saturation.
+- Colors with a clear value difference create hierarchy.
+- Text and background need enough value separation to be readable.
+- A dark accent on a light palette will stand out more reliably than a hue change.
+
+If a palette feels muddy, the values may be too close. If it feels chaotic, the values may be jumping too far without a middle step.
+
+## Match Temperature and Undertone
+
+Temperature is relative, but it is one of the strongest matching cues. Warm colors and cool colors can coexist, but they need a reason.
+
+- A warm cream, warm gray, terracotta, and olive feel related because they share warmth.
+- A cool white, cool gray, blue, and slate feel related because they share coolness.
+- A warm color beside a cool color can look intentional or accidental, depending on the bridge between them.
+
+Undertone is the subtler version of the same idea. Two grays can look identical in isolation and clash side by side because one leans red and the other leans blue. Put candidate colors next to each other before deciding.
+
+<SwatchRow
+  label="Mismatch: no shared temperature or saturation"
+  colors={[
+    { name: "Vivid pink", hex: "#EC4899" },
+    { name: "Neutral gray", hex: "#78716C" },
+    { name: "Navy", hex: "#1E3A8A" },
+    { name: "Pale yellow", hex: "#FDE68A" },
+  ]}
+  note="Each color is plausible alone; together they pull in different directions."
+/>
+
+<SwatchRow
+  label="Matched: shared warmth and controlled saturation"
+  colors={[
+    { name: "Cream", hex: "#FAF7F2" },
+    { name: "Warm gray", hex: "#D6D3D1" },
+    { name: "Terracotta", hex: "#C2410C" },
+    { name: "Olive", hex: "#4D7C0F" },
+    { name: "Ink", hex: "#1C1917" },
+  ]}
+  note="The shared undertone makes different hues feel like one family."
+/>
+
+## Match Saturation
+
+Saturation is how loud a color is. Matching saturation means keeping colors at a similar intensity, or making the difference deliberate.
+
+- All-muted palettes feel calm and editorial.
+- All-vibrant palettes feel energetic but need strong hierarchy.
+- One vibrant accent among muted colors creates emphasis.
+- A single neon color among pastels will dominate, whether you intended it or not.
+
+For large surfaces, lower saturation. For small accents, you can keep more intensity. If two colors feel like they belong to different brands, compare their saturation before changing the hue.
+
+## Use a Shared Bridge Color
+
+A bridge color connects two otherwise unrelated colors. It is often a neutral, but it can also be a shared tint.
+
+- A warm gray can connect a warm brand color to a cool photograph.
+- A cool slate can connect a cool interface to a warm image.
+- A tinted neutral can carry a hint of the brand hue without becoming a second accent.
+
+The bridge can be a background, a border, a card surface, or a text neutral. If a palette feels split in two, add a bridge before adding another color.
+
+## The Shared-Undertone Trick
+
+One of the simplest ways to make a palette feel matched is to give every color a small amount of a common hue. Add a few percent of the brand hue to the neutrals, or choose neutrals that already share an undertone.
+
+The effect should be subtle: enough to unify, not enough to turn everything into the same color. Test the result in isolation and in context. A tint that looks invisible on one monitor may read as pink or green on another.
+
+## Matching Neutrals
+
+Neutrals are the hardest colors to match because the difference is subtle. Warm gray and cool gray can look identical in separate swatches and clash side by side.
+
+- Use one neutral family rather than several unrelated grays.
+- Choose an undertone that supports the brand temperature.
+- Use light, middle, and dark steps for surfaces, borders, and text.
+- Check muted text against every surface, not just the page background.
+- In dark mode, match the undertone of the surfaces to the light theme rather than using pure gray.
+
+## Sample From the Source, Then Adjust
+
+When matching a photograph, a brand asset, or a physical object, sampling is a good start but a poor finish.
+
+- Sample several points, not one pixel.
+- Adjust value for contrast and saturation for the screen.
+- Ignore colors created by shadows, reflections, or compression.
+- Keep the source's relationships, not every individual pixel.
+
+For a full extraction workflow, see [How to Create a Color Palette From an Image](/blog/create-color-palette-from-image).
+
+## Matching a Brand Color to a New Palette
+
+A fixed brand color is a constraint, not the whole palette.
+
+- Keep the exact value for the logo and recognition.
+- Create a darker or lighter variant when the exact value fails as a button or text color.
+- If the brand color is too saturated for large areas, use it as an accent rather than a background.
+- Bridge it with a neutral that shares its undertone.
+- Do not add a second brand hue just to fix a contrast problem; fix the role first.
+
+The goal is to preserve recognition while making the color usable in the interface.
+
+## Use a Wheel Relationship as a Constraint
+
+A color-wheel relationship can make a match feel intentional rather than random.
+
+- **Analogous:** neighboring hues feel calm and related.
+- **Complementary:** opposite hues create contrast and emphasis.
+- **Split-complementary:** contrast with less tension.
+- **Triadic:** three evenly spaced hues create variety.
+
+Pick one relationship and let one color dominate. A relationship is a constraint, not a guarantee; value and saturation still decide whether the result works. For the full comparison, see [Understanding Color Harmony](/blog/color-harmony-guide).
+
+## Matching Colors in Charts
+
+Charts need matches that survive without hue. Use a neutral base, a primary, an accent, and semantic colors, then check that the series remain distinguishable in grayscale and with color-vision simulation.
+
+Give categorical series different values, line styles, or direct labels. Do not use red and green as the only distinction, and do not assume a legend solves the problem; direct labels are more reliable. Test the chart in dark mode and at small sizes.
+
+## Match Across Media
+
+A color that matches on screen may not match in print or on a physical product.
+
+- Use the correct color profile for the medium.
+- Check CMYK builds and Pantone references for print.
+- Request a physical proof for brand-critical work.
+- Expect paper, ink, fabric, and lighting to shift the result.
+- Keep the brand's exact value for recognition, but create screen variants for UI use.
+
+Matching across media is about preserving the relationship, not forcing a single hex value everywhere.
+
+## Test in Context
+
+Swatches lie. A palette that looks matched in a row can separate or collapse on a real page.
+
+- Place the colors in the actual layout, not just beside each other.
+- Check text on backgrounds, borders on surfaces, and accents on cards.
+- Test in light and dark mode.
+- Check the palette in grayscale and with a color-blind simulator.
+- Try it with real content and real images.
+
+## Common Mistakes
+
+- **Matching hex values instead of perception.** A numeric match can still look wrong.
+- **Ignoring value.** Two colors with the same value compete, regardless of hue.
+- **Mixing saturation accidentally.** One neon color can make the rest look washed out.
+- **Mixing temperatures without a bridge.** Warm and cool can work, but they need a connection.
+- **Sampling a single pixel.** Shadows, reflections, and compression distort the result.
+- **Forcing one color across media.** Screen, print, and materials reproduce color differently.
+- **Testing only in swatches.** Context changes everything.
+
+## A Practical Matching Workflow
+
+1. **Identify the reference.** A brand color, image, material, or existing palette.
+2. **Check value in grayscale.** Adjust lightness for separation.
+3. **Compare temperature and undertone.** Shift hues toward the same family or add a bridge.
+4. **Match saturation.** Decide which colors should be quiet and which should be loud.
+5. **Choose a wheel relationship** if you need a new color.
+6. **Sample and adjust** from the source if one exists.
+7. **Test in context.** Layout, light and dark mode, and real content.
+
+## A Quick Matching Checklist
+
+- Value separation is visible in grayscale.
+- The colors share a temperature family, or the contrast is deliberate.
+- Saturation is aligned, or one loud accent is intentional.
+- A bridge neutral connects warm and cool elements.
+- Sampled colors were adjusted for contrast, not used raw.
+- Text and UI pairs pass contrast checks.
+- The palette was tested in the real layout, in dark mode, and with a color-blind simulation.
+
+## Conclusion
+
+Color matching is not about finding identical values. It is about aligning value, temperature, saturation, and undertone so different colors feel like they belong to the same system.
+
+Match value first, then temperature, then saturation. Add a bridge when the palette splits, sample and adjust when working from a source, and test in context. For the palette system behind the choices, see [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette).
+
+If you want to compare matched palettes in a realistic layout, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. A match that holds up in context is the only one that matters.

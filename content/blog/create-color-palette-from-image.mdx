@@ -1,0 +1,164 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+Creating a palette from an image is one of the fastest ways to find a color direction. A photograph already contains a set of colors that coexist in a real scene, so it can suggest a mood that a blank swatch page cannot. But an extracted palette is raw material, not a finished UI palette. The colors still need roles, contrast checks, and adjustment.
+
+This guide covers the extraction workflow: choosing the image, understanding what the tool is doing, reducing the result, and turning it into a usable palette. For the broader palette process, see [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette).
+
+## Why Start From an Image
+
+Images are useful because they provide context and relationships. A sunset, a forest, a product photo, or a brand illustration contains natural combinations of light, shadow, and accent colors. Extraction can capture that mood faster than starting from a color wheel.
+
+Images also carry problems. Lighting, white balance, compression, and background objects all affect the colors. A sky that looks blue to you may be a range of grays and cyans in the file. Extraction gives you what the pixels contain, not what you remember seeing.
+
+## Choose the Right Kind of Image
+
+Not every image produces a useful palette.
+
+- **Photographs** usually contain natural relationships between light, shadow, and accent. They are the best starting point for a mood-led palette.
+- **Illustrations** often have flatter, more deliberate colors. They can produce cleaner palettes, but may be too limited in range.
+- **Product photos** can be dominated by a white background or packaging. Crop tightly and extract from the product and its lighting.
+- **Logos and graphics** may carry trademarked colors. Use them as reference, not as a palette to copy.
+
+Choose the image for the color relationships you want, not because it is visually impressive. A busy image with many competing colors will produce a busy palette.
+
+## How Extraction Tools Work
+
+A typical tool reduces millions of pixels to a small set of representative colors. Common approaches include:
+
+- **Median cut:** repeatedly splits the color space into smaller boxes and takes a representative color from each.
+- **K-means clustering:** groups similar pixels around a chosen number of color centers.
+- **Octree quantization:** organizes colors in a tree and merges similar branches.
+
+The exact method matters less than the result: the tool is clustering, not understanding. It does not know which color is a background, which is a highlight, or which would work as a button. That is your job.
+
+“Dominant” usually means the color that covers the most pixels. A plain sky or wall can dominate the result even when it is the least useful color for the interface.
+
+## Dominant Color Is Not the Same as a Useful Color
+
+Dominance is a measurement of area, not a recommendation for a role. A large sky may dominate a photograph but make a poor button color; a small orange flower may be the best accent even though it is a tiny percentage of pixels.
+
+Use the dominant color for backgrounds or supporting surfaces, and choose the action color by contrast and role rather than pixel count. If the dominant color is near-white or near-black, it may be functioning as a neutral. That is useful, but it should not automatically become the primary.
+
+## Step 1: Prepare the Image
+
+Start with an image you have the right to use. A screenshot or a found photo may be fine for inspiration, but not for a published brand asset.
+
+- Choose an image whose colors you actually want, not one that is merely famous.
+- Crop to the area that carries the palette: the subject, not a large empty background.
+- Avoid heavily filtered or compressed images if color accuracy matters.
+- Check the color profile if the image will move between print and screen.
+- Remove or ignore backgrounds that introduce unrelated colors.
+
+A tight crop often produces a better palette than the full image. If the image is a product photo, crop around the product and the light that shapes it.
+
+## Step 2: Extract and Reduce
+
+Extract more colors than you need, then reduce. A tool might return eight or ten colors; a usable UI palette usually needs four to six roles.
+
+- Group near-duplicates. Three similar blues should become one blue direction.
+- Keep one light neutral, one dark neutral, one primary, and one or two accents.
+- Ignore colors that only appear because of a background, a shadow, or a compression artifact.
+- Look for a color that can carry text and a color that can carry action.
+
+Do not choose colors only by pixel percentage. A color can be rare in the image and still be the best accent for the interface.
+
+## Step 3: Turn Raw Colors Into a Palette
+
+Extracted colors are usually too literal for UI work. They may be too saturated, too dark, or too close in value. Adjust them into roles.
+
+<SwatchRow
+  label="Raw colors extracted from a warm landscape image"
+  colors={[
+    { name: "Sky", hex: "#3B82F6" },
+    { name: "Sun", hex: "#F59E0B" },
+    { name: "Highlight", hex: "#FDE68A" },
+    { name: "Foliage", hex: "#166534" },
+    { name: "Shadow", hex: "#1E293B" },
+    { name: "Earth", hex: "#92400E" },
+  ]}
+  note="The extraction reflects the scene, not the needs of an interface."
+/>
+
+| Raw color | Why it needs adjustment | UI role |
+| --- | --- | --- |
+| Sky blue | Too saturated for large surfaces | Muted background or secondary |
+| Sun orange | Too bright for body text | Accent or primary action |
+| Highlight yellow | Low contrast on white | Small highlight, darkened for text |
+| Foliage green | Useful but specific | Secondary or success |
+| Shadow navy | Nearly black | Text or dark neutral |
+| Earth brown | Can feel muddy on light backgrounds | Supporting warm neutral |
+
+<SwatchRow
+  label="The same image direction, adjusted into a UI palette"
+  colors={[
+    { name: "Background", hex: "#F8FAFC" },
+    { name: "Text", hex: "#0F172A" },
+    { name: "Primary", hex: "#2563EB" },
+    { name: "Accent", hex: "#D97706" },
+    { name: "Support", hex: "#166534" },
+  ]}
+  note="The mood is preserved, but the values are adjusted for contrast and roles."
+/>
+
+When adjusting:
+
+- Lighten or darken a color until it passes contrast for its intended role.
+- Reduce saturation for large surfaces; keep it higher for small accents.
+- Build a small scale around the primary so buttons, hover states, and links have variants.
+- Keep a neutral structure; extracted palettes often lack a usable white, gray, or near-black.
+- Do not force every extracted color into the final palette. Four good roles beat six weak ones.
+
+## From One Extracted Color to a Scale
+
+An extracted color is one value; an interface needs a family. Build a small scale around the primary:
+
+- choose a base value from the extraction;
+- create lighter tints for backgrounds and subtle surfaces;
+- create darker shades for text, pressed states, and borders;
+- check contrast at the specific steps you will use;
+- keep the hue consistent so the scale does not drift into a different color.
+
+A five-to-seven-step scale is usually enough for buttons, links, backgrounds, and states. If the image gives you a beautiful mid-blue, do not use that same mid-blue for both a button fill and body text; the two roles need different values.
+
+## Step 4: Test in Context
+
+Apply the palette to a real layout before committing. A palette that looks balanced in a swatch row can fail in a header, a form, or a card.
+
+- Check text and UI contrast. Normal text needs 4.5:1, large text and meaningful UI need 3:1.
+- Test the accent on the background where it will actually appear.
+- Check dark mode separately; extracted light-mode colors often need new dark values.
+- Simulate color vision deficiency and add non-color cues where color carries meaning.
+- Try the palette with real content, not placeholder text.
+
+For page-level testing, see [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette); for accessible combinations, see the [accessibility section](/blog/color-theory-in-design#color-theory-and-accessibility).
+
+## Common Mistakes
+
+- **Using the dominant color as the primary action.** A sky or wall may dominate the image but fail as a button.
+- **Keeping too many extracted colors.** A palette is a system, not a record of every pixel cluster.
+- **Using exact pixel values in UI.** Extracted colors are a starting point; adjust for contrast and roles.
+- **Ignoring the background.** A large neutral area can hide the colors you actually wanted.
+- **Using a low-quality image.** Compression and lighting artifacts become palette colors.
+- **Skipping the neutral structure.** Extracted palettes often need a proper background, surface, border, and text scale.
+- **Assuming the palette works in dark mode.** It usually does not without a separate mapping.
+- **Forgetting image rights.** Inspiration is not the same as permission to publish.
+
+## A Practical Workflow
+
+1. **Choose a rights-cleared image** with a clear mood.
+2. **Crop to the meaningful area** and remove unrelated backgrounds.
+3. **Extract eight to ten colors.**
+4. **Group near-duplicates** and keep four to six directions.
+5. **Assign roles:** background, text, primary, accent, support.
+6. **Adjust value and saturation** for contrast.
+7. **Build a small scale** for the primary and neutrals.
+8. **Test in a real layout**, including dark mode and color-blind simulation.
+9. **Document the final palette** and its roles.
+
+## Conclusion
+
+An image is a good source of color relationships, but it is not a finished palette. Extraction tools cluster pixels; they do not choose roles, ensure contrast, or understand your interface.
+
+Use the image to find a direction, then reduce, adjust, assign roles, and test. For the palette system behind the roles, read [How to Build a Professional UI Color System](/blog/build-ui-color-system).
+
+If you want to see an extracted palette in a realistic layout, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. The image gives you the mood; the interface tells you whether the palette actually works.

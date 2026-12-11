@@ -1,0 +1,161 @@
+import { ProportionBar, SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+“Primary, secondary, accent, neutral” sounds like a fixed recipe, but these labels describe jobs, not specific hues. The same blue can be a primary action color in one product and a neutral structural tint in another. A role is defined by what the color is asked to do.
+
+This guide explains the four core roles, how they work together, and how to assign them without turning the interface into a competition. For the token architecture behind them, see [How to Build a Professional UI Color System](/blog/build-ui-color-system); for choosing the palette itself, see [How to Create a Balanced Color Palette](/blog/create-balanced-color-palette).
+
+## Roles Are Jobs, Not Hues
+
+A color role answers a question: what is this color responsible for? Primary handles the main action. Secondary supports it. Accent draws attention outside the main action. Neutral carries structure and reading.
+
+Terminology varies between systems. Some teams call the brand accent “secondary”; others use “accent” for the main action. What matters is that the team agrees on the job behind each name. If two colors are both used for primary buttons, the system has two primaries, regardless of what the tokens are called.
+
+## The Four Core Roles
+
+| Role | Job | Typical use | Avoid |
+| --- | --- | --- | --- |
+| Primary | Main action and strongest brand cue | Primary buttons, active navigation, key links | Every button, large surfaces, decoration |
+| Secondary | Support without competing | Secondary buttons, quieter links, supporting UI | A second loud color next to primary |
+| Accent | Attention outside the main action | Badges, highlights, promotions, one metric | Large areas and repeated use |
+| Neutral | Structure and readability | Backgrounds, surfaces, borders, text | Too many near-identical values |
+
+### Primary
+
+Primary is the color of the most important action on a screen. It should be the most obvious interactive color and should remain recognizable as the brand's action color.
+
+- Use it for primary buttons, active navigation, selected states, and the most important links.
+- Do not use it for every button or decorative element. If everything is primary, nothing is.
+- Choose a shade that passes contrast against its foreground and the page background.
+- Define hover, active, focus, and disabled variants.
+
+If the exact brand color fails as a button fill, use a darker or lighter variant for the action while keeping the brand color elsewhere. The role is “primary action,” not “the logo color applied everywhere.”
+
+### Secondary
+
+Secondary supports the primary without competing with it. It can be a quieter version of the primary, a second brand hue used at lower intensity, or a neutral outline treatment.
+
+- Use it for secondary buttons, less important links, and supporting highlights.
+- Avoid a second saturated color that pulls attention away from the primary action.
+- Keep secondary actions visibly interactive; “quieter” does not mean invisible.
+- Define states, even if the treatment is mostly border and text.
+
+Secondary is a hierarchy role, not a requirement to introduce another hue. Many interfaces use a neutral outline button as the secondary treatment.
+
+### Accent
+
+Accent draws attention to something outside the main action hierarchy: a new feature, a promotion, a status badge, or a highlighted metric.
+
+- Use it sparingly and on small areas.
+- Avoid using accent for the primary action unless it becomes the primary color for that context.
+- Check contrast; bright accents often fail on white or on light surfaces.
+- Limit the accent to one clear use per view.
+
+Accent is not a second primary. If it appears on every card and every label, it stops being an accent and becomes noise.
+
+### Neutral
+
+Neutrals carry most of the interface: backgrounds, surfaces, borders, text, and disabled states. A neutral family is not necessarily gray; it can carry a slight warm or cool tint from the brand.
+
+- Use distinct steps for background, surface, raised surface, border, primary text, and muted text.
+- Avoid inventing a new gray for every component; use a scale.
+- Muted text still needs contrast. “Secondary” text is not exempt from readability.
+- In dark mode, neutrals do most of the hierarchy work; borders and surface steps matter more than shadows.
+
+Neutrals are the structure that makes the primary and accent colors readable. If the neutrals are weak, no accent color can fix the page.
+
+## Secondary vs. Accent
+
+Both roles support the primary, but they answer different questions. Secondary supports the action hierarchy: it tells users “this is another action, but less important.” Accent highlights something that is not necessarily an action: a badge, a promotion, or a metric.
+
+A secondary button is clickable; an accent badge may not be. If an accent becomes the main click target, treat it as the primary for that screen. Do not use accent to compensate for a weak primary action.
+
+<SwatchRow
+  label="Four roles, not four equal colors"
+  colors={[
+    { name: "Primary", hex: "#2563EB" },
+    { name: "Secondary", hex: "#0EA5E9" },
+    { name: "Accent", hex: "#F97316" },
+    { name: "Surface", hex: "#F8FAFC" },
+    { name: "Text", hex: "#0F172A" },
+  ]}
+  note="The roles are defined by job. The same hue could move to a different role in another system."
+/>
+
+## Semantic Colors Are Separate
+
+Success, warning, error, and information colors are not brand roles. They carry meaning and should stay consistent across the product. Do not reuse the brand accent as an error color just because it is red, and do not decorate with semantic colors.
+
+Pair semantic colors with icons, labels, or text. A red border alone does not explain what is wrong; a red border plus a message does. Check contrast for the fill and for the text placed on it.
+
+## How the Roles Work Together
+
+Hierarchy is the point of roles. A screen usually has:
+
+- one primary action;
+- a few secondary actions;
+- zero or one accent highlights;
+- a large neutral structure;
+- semantic colors only when meaning requires them.
+
+There is no universal proportion, but neutrals should dominate. A common starting point is a mostly neutral interface with a small primary share and a very small accent share. Treat any ratio as a starting point, not a law.
+
+<ProportionBar
+  label="An illustrative role balance"
+  colors={[
+    { name: "Neutrals", hex: "#F8FAFC", weight: 70 },
+    { name: "Primary", hex: "#2563EB", weight: 18 },
+    { name: "Secondary", hex: "#0EA5E9", weight: 8 },
+    { name: "Accent", hex: "#F97316", weight: 4 },
+  ]}
+  note="Illustrative only. The accent has power because it is scarce."
+/>
+
+Test the hierarchy in grayscale. If the primary action is not the most prominent element without hue, the layout is relying on color to do too much. Color should reinforce hierarchy, not create it from nothing.
+
+## A Screen Example
+
+Consider a billing screen:
+
+- **Primary:** “Pay invoice” as the only filled button.
+- **Secondary:** “Download PDF” as an outline button.
+- **Accent:** a small “Due today” badge.
+- **Neutrals:** table rows, borders, labels, totals, and secondary text.
+- **Semantic:** a red error message only if the payment fails.
+
+Notice that the accent is not a button. The primary action remains the only filled, high-emphasis control. If the “Due today” badge were orange and the “Pay invoice” button were also orange, the screen would have two competing emphases.
+
+## Role Behavior in Dark Mode
+
+Roles do not disappear in dark mode; their values change. Primary may need a lighter, slightly desaturated fill. Accents may need less saturation to avoid glare. Neutrals need distinct surface steps because shadows are weaker. Secondary outline buttons may need stronger borders to remain visible.
+
+Re-test contrast and hierarchy in the dark theme instead of reusing the light values. A role that works on white can fail on a dark surface even when the token name is unchanged.
+
+## Common Role Mistakes
+
+- **Multiple primaries.** If several colors all mean “main action,” users cannot identify the main action.
+- **Accent everywhere.** Repetition turns an accent into decoration and removes its ability to signal.
+- **A secondary color that competes.** A second saturated hue can make every screen feel unresolved.
+- **Brand color used as body text or large backgrounds without checking contrast.** Brand recognition does not excuse unreadable text.
+- **Too many neutrals.** Five near-identical grays create inconsistency without adding hierarchy.
+- **Semantic colors used as brand colors.** Error red and brand red should not be the same role.
+- **Naming roles by hue.** `blue-button` becomes wrong when the brand changes; `primary-action` stays meaningful.
+- **No states.** Hover, focus, active, and disabled are part of the role, not an afterthought.
+
+## A Practical Assignment Workflow
+
+1. **Inventory the actions.** List the primary, secondary, destructive, and informational actions on a typical screen.
+2. **Set the neutral structure.** Choose background, surface, border, text, and muted text.
+3. **Choose the primary action color.** Check it against the surfaces where it appears.
+4. **Choose a secondary treatment.** Use a quieter hue or a neutral outline; make sure it still looks interactive.
+5. **Add one accent.** Give it a specific job, such as a badge or a single highlight.
+6. **Add semantic colors.** Keep them separate from the brand roles.
+7. **Define states and tokens.** Use the system architecture from the linked guide.
+8. **Test hierarchy and accessibility.** Check grayscale, contrast, dark mode, and non-color cues.
+
+## Conclusion
+
+Primary, secondary, accent, and neutral are jobs. Primary carries the main action, secondary supports it, accent draws rare attention, and neutrals provide structure and readability. The labels matter less than the hierarchy they create.
+
+Assign one job to each color, keep the accent scarce, let neutrals dominate, and test the result in grayscale and in context. If the roles are clear, the interface can use fewer colors and still feel richer.
+
+If you want to see how role-based palettes behave across realistic screens, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. For the implementation layer, read [How to Build a Professional UI Color System](/blog/build-ui-color-system).

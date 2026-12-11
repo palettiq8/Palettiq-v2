@@ -1,0 +1,249 @@
+import { LightDarkThemeCompare } from "@/components/Blog/ArticleVisuals";
+
+A consistent light and dark theme is not two separate palettes. It is one set of roles with two mappings. The background, surface, text, primary, and semantic roles stay the same; the values change to suit the theme.
+
+When teams design the dark theme as an afterthought, the two modes drift. Surfaces stop matching, brand colors behave differently, states disappear, and components that worked in light mode break in dark. This guide covers how to build both themes together. For the dark-mode-specific decisions, see [How to Use Colors in Dark Mode](/blog/dark-mode-color-design).
+
+## Why Light and Dark Themes Drift
+
+The usual causes are predictable:
+
+- **The dark theme is an inversion.** Inverting the light palette ignores surface hierarchy and contrast.
+- **Components use hard-coded colors.** A white card and a dark text color are baked into the component, so the theme cannot change them.
+- **Brand colors are copied unchanged.** A saturated fill that works on white can glare on a dark surface.
+- **States are missing.** Hover, focus, selected, and disabled were only designed for light mode.
+- **Elevation is shadow-only.** Shadows are less visible in dark mode, so cards collapse into the page.
+- **Images and logos stay light.** White assets become the brightest element on the screen.
+
+The fix is structural: one role set, two value maps, and state definitions for both.
+
+## One Role Set, Two Mappings
+
+Start with semantic roles, not theme-specific component styles. Each role resolves to a different value in each theme.
+
+| Role | Light | Dark | Parity rule |
+| --- | --- | --- | --- |
+| Background | neutral-50 | neutral-950 | Page base |
+| Surface | white | neutral-900 | One step above the base |
+| Surface raised | white + border | neutral-800 | A distinct elevation step |
+| Border | neutral-200 | neutral-800 | Visible but quiet |
+| Text | neutral-900 | neutral-50 | High contrast |
+| Text muted | neutral-600 | neutral-300 | Still passes contrast |
+| Primary | blue-600 | blue-300 | Keep the hue, adjust the value |
+| On primary | white | neutral-950 | Contrast on the fill |
+| Accent | orange-600 | orange-300 | Lighten or desaturate |
+
+```css
+:root {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --accent: #ea580c;
+}
+
+[data-theme="dark"] {
+  --background: #0b1120;
+  --surface: #111827;
+  --surface-raised: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --primary: #60a5fa;
+  --on-primary: #0b1120;
+  --accent: #fb923c;
+}
+```
+
+The names stay stable. Components read `--color-primary` in both themes; only the value changes.
+
+## Choosing the Two Values for Each Role
+
+Do not choose dark values by eyeballing them. Start from the role and choose a value that preserves its relationships.
+
+- **Text:** aim for a similar level of contrast against the surface in both themes, then verify the actual ratio.
+- **Surfaces:** preserve the step order. Background, surface, and raised should remain distinguishable in both.
+- **Borders:** keep them visible against both the page and the card.
+- **Primary:** keep the hue and recognition, but adjust lightness and saturation.
+- **Semantic colors:** preserve meaning and foreground contrast, even if the fill changes.
+
+A useful method is to put the light and dark values side by side in a table and check each pair in context. If a dark value needs a different hue to pass, the role or the value is probably wrong.
+
+<LightDarkThemeCompare />
+
+## Surfaces and Elevation
+
+The surface hierarchy is what makes the two themes feel related. Keep the relationships, not the exact values.
+
+- **Background:** the page base.
+- **Surface:** cards and panels.
+- **Surface raised:** modals, popovers, and menus.
+- **Border:** the visible edge when shadows are weak.
+
+In light mode, elevation is often expressed with a shadow plus a white surface. In dark mode, shadows are less visible, so elevation needs a lighter surface step and a border. Do not simply make the dark surfaces darker versions of the light ones; map each role to a deliberate step.
+
+A useful parity test: look at the page in both themes and ask whether the same elements appear to be at the same elevation. If a card sits “above” the page in light mode, it should also sit above the page in dark mode.
+
+## Text and Foreground
+
+Text roles should also map, not invert.
+
+- Light mode often uses a near-black text on a near-white background.
+- Dark mode often uses off-white text on a near-black background.
+- Muted text needs to pass contrast in both themes.
+- Placeholder text is still text; check it in both.
+- Disabled text is exempt from contrast, but it should remain recognizable.
+- `on-primary`, `on-error`, and similar foreground roles need their own values for each theme.
+
+Pure black and pure white are not mandatory. Many systems use off-black and off-white to reduce harshness. The important part is contrast and consistency, not the exact endpoints.
+
+## Brand and Accent Colors
+
+The brand should remain recognizable in both themes. That usually means keeping the hue and adjusting the value or saturation.
+
+- A primary that works on white may need a lighter value on a dark surface.
+- A primary that works on dark may be too light as a large fill on white.
+- The `on-primary` foreground often flips from white to a dark neutral.
+- A saturated accent may need slight desaturation in dark mode to avoid glare.
+- Large areas of the brand color should be tested in both themes; small accents are more forgiving.
+
+Do not invent a second brand hue for dark mode. Create a value variant of the same hue. The brand recognition comes from the hue and the consistent role, not from using the identical hex value everywhere.
+
+## Semantic Colors
+
+Success, warning, error, and information colors need their own light and dark values.
+
+- Check the fill, text, and icon colors separately.
+- A green that passes on white may be too dark on a dark surface.
+- A warning amber may need a darker fill and a lighter foreground.
+- Keep the semantic meaning consistent across themes.
+- Pair states with text or icons; do not rely on color alone.
+
+## Images, Illustrations, and Charts
+
+The UI colors are only part of the theme. Assets can break parity even when the tokens are correct.
+
+- **Logos:** provide light and dark variants; do not place a dark logo on a dark surface.
+- **Product photos:** avoid pure-white frames; place images on a surface that works in both themes.
+- **Illustrations:** check transparent backgrounds and white fills that become invisible in dark mode.
+- **Charts:** define dark versions for series, gridlines, labels, and tooltips.
+- **Screenshots:** add a frame or background so they do not become bright rectangles on a dark page.
+
+A theme that ignores assets will still show bright white patches and inconsistent contrast.
+
+## Interaction States
+
+Every component state needs a value in both themes:
+
+- default;
+- hover;
+- active/pressed;
+- focus;
+- selected;
+- disabled;
+- error and success.
+
+Focus is especially important. Use a dedicated focus ring that remains visible on the page background, cards, and filled buttons. Check that the ring is not obscured by sticky headers or overlays.
+
+Selected states should use more than a background tint: a border, check, or label helps users who cannot distinguish the hue. Disabled states should use explicit tokens rather than opacity alone, because opacity behaves differently on different surfaces.
+
+## Theme Switching and System Preference
+
+Implement themes with semantic tokens and a theme attribute on the root.
+
+- Respect the operating system preference by default.
+- Provide a manual toggle that remembers the user's choice.
+- Use `color-scheme` so form controls and scrollbars match the theme.
+- Prevent a flash of the wrong theme on first load.
+- Test both the initial load and the switch between themes.
+- Avoid theme-specific selectors inside components; keep them reading semantic tokens.
+
+A user who switches themes should not see a half-updated interface or a component that kept a hard-coded light value.
+
+## Testing Theme Parity
+
+Test the two themes as a pair, not in isolation.
+
+- Check the same text/background pairs in both themes.
+- Check surfaces, borders, and elevation in both.
+- Check every state, including focus and disabled.
+- Check images, logos, and illustrations that assume a white background.
+- Check charts and data visualizations in both.
+- Review real content, not placeholders.
+- Take screenshots of the same components in both themes and compare the hierarchy.
+
+A palette can pass contrast in both themes and still fail parity: the dark theme may have no visible elevation, or the primary may dominate more than it does in light mode.
+
+## Accessibility Parity
+
+Both themes must meet the same standards. For the criteria, see [WCAG Color Contrast Explained](/blog/wcag-color-contrast-guide).
+
+- Text and UI contrast must pass in both.
+- Focus indicators need to remain visible and unobscured in both.
+- Color must not be the only signal in either theme.
+- Muted text, placeholders, and disabled controls need the same review.
+- Color-blind simulation should be run on both themes.
+
+Dark mode does not relax accessibility requirements. Do not claim it is accessible because it feels comfortable or modern.
+
+## Common Mistakes
+
+- **Inverting the light palette.** It produces different surface relationships, not a matching theme.
+- **Using the same surface values in both themes.** White cards on a white page disappear; dark cards on a dark page do the same.
+- **Relying on shadows in dark mode.** Use surface steps and borders.
+- **Copying brand colors unchanged.** Adjust value and saturation for the theme.
+- **Forgetting semantic variants.** Success and error colors need dark values too.
+- **Designing states only for light mode.** Hover, focus, selected, and disabled need both.
+- **Leaving white logos and images.** Provide dark-mode assets or containers.
+- **Ignoring system preference.** A toggle that fights the OS setting is a poor experience.
+- **Testing only one theme.** Parity requires comparing both.
+
+## Avoiding Theme Drift
+
+Theme parity decays when new components bypass the system.
+
+- Use semantic tokens instead of raw hex values.
+- Review every new component in both themes, not just the one being built.
+- Add a theme variant for every new asset, state, or surface.
+- Run screenshot comparisons when tokens change.
+- Keep one owner for theme decisions and an explicit exceptions list.
+- Add new roles to the system rather than writing theme-specific overrides inside components.
+
+A theme pair is a system. It needs the same maintenance as the rest of the design system.
+
+## A Practical Workflow
+
+1. **Define the roles once.** Background, surface, raised, border, text, primary, on-primary, accent, semantic.
+2. **Map light values.** Check contrast and elevation.
+3. **Map dark values.** Keep the same roles; adjust values, not names.
+4. **Define states in both themes.** Hover, focus, active, selected, disabled, error.
+5. **Prepare assets.** Logos, images, and charts that work in both.
+6. **Implement semantic tokens.** Use CSS variables or your platform's token system.
+7. **Test parity.** Compare screenshots, contrast, and hierarchy.
+8. **Document both mappings.** Keep the light and dark values together.
+
+## A Parity Checklist
+
+- Roles are defined once, not separately per theme.
+- Light and dark values are documented side by side.
+- Background, surface, and raised steps remain distinguishable in both.
+- Text and UI contrast pass in both.
+- Primary and on-primary pairs are checked in both.
+- Semantic colors and their foregrounds have both values.
+- Hover, focus, active, selected, disabled, and error states exist in both.
+- Focus is visible and unobscured in both.
+- Logos, images, illustrations, and charts have both variants.
+- System preference and a manual toggle both work.
+- Screenshots of the same components exist for both themes.
+
+## Conclusion
+
+A consistent theme pair is one role system with two mappings. Keep the roles stable, adjust the values, map surfaces deliberately, and test the same components in both themes.
+
+Do not invert the light palette or copy the brand color unchanged. Build the dark values with the same care as the light ones, and check states, assets, and system preference. For the dark-mode details, see [How to Use Colors in Dark Mode](/blog/dark-mode-color-design); for the token architecture, see [How to Build a Professional UI Color System](/blog/build-ui-color-system).
+
+If you want to compare the same palette in light and dark layouts, [explore palettes on Palettiq](/) and open them in the Palette Visualization experience. Parity is easier to judge when both themes are in front of you.
