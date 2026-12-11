@@ -36,13 +36,23 @@ export async function fetchPaletteById(id: number) {
 export async function fetchSimilarPalettes(paletteId: number) {
   const supabase = await createClient();
 
-  const { data: matches, error: matchError } = await supabase.rpc(
-    "get_similar_palettes",
-    {
+  const runSimilarPalettes = () =>
+    supabase.rpc("get_similar_palettes", {
       p_palette_id: paletteId,
       p_limit: 15,
-    },
-  );
+    });
+
+  let { data: matches, error: matchError } = await runSimilarPalettes();
+
+  if (
+    matchError &&
+    /fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND|network/i.test(
+      matchError.message,
+    )
+  ) {
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    ({ data: matches, error: matchError } = await runSimilarPalettes());
+  }
 
   if (matchError) {
     throw new Error(`Failed to fetch similar palettes: ${matchError.message}`);

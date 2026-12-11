@@ -61,7 +61,13 @@ async function PaletteDetailsContent({ params }: PaletteDetailsPageProps) {
     permanentRedirect(`/palettes/${id}-${canonicalSlug}`);
   }
 
-  const similarPalettes = await fetchSimilarPalettes(id);
+  const similarPalettes = await fetchSimilarPalettes(id).catch((error) => {
+    console.error(
+      `[palette-details] Failed to load similar palettes for palette ${id}`,
+      error,
+    );
+    return [];
+  });
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-12 px-4 py-8 sm:px-6 sm:py-6 lg:px-8">
