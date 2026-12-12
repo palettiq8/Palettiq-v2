@@ -115,6 +115,7 @@ async function BlogArticleContent({ params }: BlogArticlePageProps) {
           alt={`${post.title} — cover image`}
           fill
           priority
+          unoptimized
           sizes="(min-width: 768px) 768px, 100vw"
           className="object-cover"
         />
