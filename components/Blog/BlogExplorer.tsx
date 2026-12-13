@@ -45,8 +45,9 @@ export function BlogExplorer({
           type="button"
           onClick={() => setActiveCategory("all")}
           aria-pressed={activeCategory === "all"}
+          aria-controls="blog-articles"
           className={cn(
-            "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+            "rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
             activeCategory === "all"
               ? "border-border bg-muted text-foreground"
               : "border-border text-muted-foreground hover:border-transparent hover:bg-muted hover:text-foreground",
@@ -66,8 +67,9 @@ export function BlogExplorer({
                 setActiveCategory(isActive ? "all" : category.slug)
               }
               aria-pressed={isActive}
+              aria-controls="blog-articles"
               className={cn(
-                "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                "rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
                 isActive
                   ? "border-border bg-muted text-foreground"
                   : "border-border text-muted-foreground hover:border-transparent hover:bg-muted hover:text-foreground",
@@ -79,8 +81,8 @@ export function BlogExplorer({
         })}
       </div>
 
-      <div className="space-y-12">
-        {visibleCategories.map((category) => (
+      <div id="blog-articles" className="space-y-12">
+        {visibleCategories.map((category, categoryIndex) => (
           <section key={category.slug} className="space-y-4">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-lg font-semibold tracking-tight">
@@ -94,10 +96,11 @@ export function BlogExplorer({
             </div>
 
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {category.posts.map((post) => (
+              {category.posts.map((post, postIndex) => (
                 <PostCard
                   key={post.slug}
                   post={post}
+                  priority={categoryIndex === 0 && postIndex === 0}
                   href={
                     availableSlugSet.has(post.slug)
                       ? `/blog/${post.slug}`
@@ -113,14 +116,23 @@ export function BlogExplorer({
   );
 }
 
-function PostCard({ post, href }: { post: BlogPost; href?: string }) {
+function PostCard({
+  post,
+  href,
+  priority = false,
+}: {
+  post: BlogPost;
+  href?: string;
+  priority?: boolean;
+}) {
   const card = (
-    <article className="h-full overflow-hidden rounded-xl border border-border bg-card">
+    <article className="h-full overflow-hidden rounded-xl border border-border bg-card transition-colors group-hover:border-foreground/20">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         <Image
           src={post.coverImage}
           alt={post.title}
           fill
+          priority={priority}
           quality={85}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover"
@@ -164,7 +176,7 @@ function PostCard({ post, href }: { post: BlogPost; href?: string }) {
   return (
     <Link
       href={href}
-      className="block rounded-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+      className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
     >
       {card}
     </Link>

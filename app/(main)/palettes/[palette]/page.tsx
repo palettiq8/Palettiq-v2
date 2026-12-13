@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -6,6 +7,8 @@ import {
   fetchPaletteById,
   fetchSimilarPalettes,
 } from "@/lib/queries/palette-details";
+import { createPageMetadata, SITE_URL } from "@/lib/seo";
+import { parsePaletteParam } from "@/lib/utils/palette-route";
 
 import { PaletteHero } from "@/components/Palettes/Details/PaletteHero";
 import { PaletteColorBreakdown } from "@/components/Palettes/Details/PaletteColorBreakdown";
@@ -19,6 +22,39 @@ interface PaletteDetailsPageProps {
   params: Promise<{
     palette: string;
   }>;
+}
+
+export async function generateMetadata({
+  params,
+}: PaletteDetailsPageProps): Promise<Metadata> {
+  const { palette: paletteParam } = await params;
+  const parsed = parsePaletteParam(paletteParam);
+
+  if (!parsed) {
+    return {};
+  }
+
+  const palette = await fetchPaletteById(parsed.id);
+
+  if (!palette?.identity) {
+    return {};
+  }
+
+  const hexValues = palette.colors
+    .map((color) => color.hex?.toUpperCase())
+    .filter((hex): hex is string => Boolean(hex));
+
+  const description =
+    palette.identity.short_description ??
+    `${palette.identity.name} is a ${hexValues.length}-color palette: ${hexValues.join(", ")}. Explore its colors, contrast, and similar palettes on Palettiq.`;
+
+  return createPageMetadata({
+    title: `${palette.identity.name} Color Palette`,
+    description,
+    path: `/palettes/${palette.id}-${palette.identity.slug}`,
+    image: `/palettes/${palette.id}-${palette.identity.slug}/og-image`,
+    imageAlt: `${palette.identity.name} color palette — Palettiq`,
+  });
 }
 
 export default function PaletteDetailsPage({
@@ -69,8 +105,37 @@ async function PaletteDetailsContent({ params }: PaletteDetailsPageProps) {
     return [];
   });
 
+  const paletteUrl = `${SITE_URL}/palettes/${id}-${canonicalSlug}`;
+  const paletteDescription =
+    paletteData.identity.short_description ??
+    `${paletteData.identity.name} is a color palette on Palettiq.`;
+
+  const paletteStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${paletteData.identity.name} Color Palette`,
+    description: paletteDescription,
+    url: paletteUrl,
+    image: `${SITE_URL}/og-image.webp`,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Palettiq",
+      url: SITE_URL,
+    },
+    inLanguage: "en",
+  };
+
   return (
     <main className="mx-auto w-full max-w-7xl space-y-12 px-4 py-8 sm:px-6 sm:py-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(paletteStructuredData).replace(
+            /</g,
+            "\\u003c",
+          ),
+        }}
+      />
       <PaletteHero palette={paletteData} />
       <PaletteColorBreakdown colors={paletteData.colors} />
       <PaletteAbout identity={paletteData.identity} />

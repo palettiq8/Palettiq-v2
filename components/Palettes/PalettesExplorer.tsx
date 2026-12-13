@@ -85,7 +85,7 @@ export default function PalettesExplorer() {
       <div className="w-full p-4 pt-0">
         <div className="mb-4 flex items-center justify-between gap-3 sm:items-start sm:gap-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <h2 className="truncate text-base font-medium tracking-tight">
+            <h2 className="truncate text-sm font-medium tracking-tight">
               Similar palettes
             </h2>
 

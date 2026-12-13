@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
-
 import { blogPosts, type BlogPost } from "@/lib/blog";
 import { getAvailableBlogSlugs } from "@/lib/blog-content";
+import { createPageMetadata } from "@/lib/seo";
 import { BlogExplorer } from "@/components/Blog/BlogExplorer";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Blog",
   description:
     "Guides and articles about color theory, color psychology, UI/UX color design, accessibility, and practical color tutorials from Palettiq.",
-  alternates: {
-    canonical: "https://www.palettiq.net/blog",
-  },
-};
+  path: "/blog",
+});
 
 function toCategorySlug(category: string) {
   return category
@@ -58,10 +55,7 @@ export default function BlogPage() {
           </p>
         </header>
 
-        <BlogExplorer
-          categories={categories}
-          availableSlugs={availableSlugs}
-        />
+        <BlogExplorer categories={categories} availableSlugs={availableSlugs} />
       </div>
     </div>
   );

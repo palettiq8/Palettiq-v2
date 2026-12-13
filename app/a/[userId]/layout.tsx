@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -6,6 +7,15 @@ import { connection } from "next/server";
 import { AccountSidebar } from "@/components/Account/AccountSidebar";
 import { AccountContent } from "@/components/Account/AccountContent";
 import { createClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Account",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
+};
 
 interface AccountLayoutProps {
   children: ReactNode;

@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { fetchPaletteById } from "@/lib/queries/palette-details";
+import { createPageMetadata } from "@/lib/seo";
 import {
   getPaletteVisualizeHref,
   parsePaletteParam,
@@ -11,14 +12,33 @@ import {
 import { PaletteVisualizer } from "@/components/Visualizer/PaletteVisualizer";
 import { VisualizerSkeleton } from "@/components/Visualizer/VisualizerSkeleton";
 
-export const metadata: Metadata = {
-  title: "Palette Visualizer",
-  description:
-    "Preview a color palette in a realistic, live website interface.",
-};
-
 interface VisualizerPageProps {
   params: Promise<{ palette: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: VisualizerPageProps): Promise<Metadata> {
+  const { palette: paletteParam } = await params;
+  const parsed = parsePaletteParam(paletteParam);
+
+  if (!parsed) {
+    return {};
+  }
+
+  const palette = await fetchPaletteById(parsed.id);
+
+  if (!palette?.identity) {
+    return {};
+  }
+
+  return createPageMetadata({
+    title: `${palette.identity.name} Palette Visualizer`,
+    description: `Preview the ${palette.identity.name} color palette in a realistic website or interface layout.`,
+    path: `/palettes/${palette.id}-${palette.identity.slug}`,
+    imageAlt: `${palette.identity.name} color palette — Palettiq`,
+    noIndex: true,
+  });
 }
 
 export default function VisualizerPage({ params }: VisualizerPageProps) {

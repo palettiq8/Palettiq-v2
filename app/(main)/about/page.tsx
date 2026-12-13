@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Globe } from "lucide-react";
 import { SiGithub, SiProducthunt, SiX } from "@icons-pack/react-simple-icons";
 
 import { Button } from "@/components/ui/button";
+import { createPageMetadata } from "@/lib/seo";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -19,14 +19,13 @@ function LinkedinIcon({ className }: { className?: string }) {
   );
 }
 
-export const metadata: Metadata = {
-  title: { absolute: "About Palettiq" },
+export const metadata = createPageMetadata({
+  title: "About Palettiq",
   description:
     "Palettiq is a platform for exploring color palettes and seeing how they work in real website and UI layouts, built by Ahnaf Shahriar Muiz. Preview palettes before choosing them and organize the colors you use.",
-  alternates: {
-    canonical: "https://www.palettiq.net/about",
-  },
-};
+  path: "/about",
+  absoluteTitle: true,
+});
 
 const socialLinks = [
   {

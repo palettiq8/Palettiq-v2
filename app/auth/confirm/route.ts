@@ -13,10 +13,7 @@ const ALLOWED_OTP_TYPES: readonly EmailOtpType[] = [
 ];
 
 function isEmailOtpType(value: string | null): value is EmailOtpType {
-  return (
-    value !== null &&
-    ALLOWED_OTP_TYPES.includes(value as EmailOtpType)
-  );
+  return value !== null && ALLOWED_OTP_TYPES.includes(value as EmailOtpType);
 }
 
 export async function GET(request: NextRequest) {
@@ -31,9 +28,7 @@ export async function GET(request: NextRequest) {
   // Preferred flow: token hash works across devices/browsers (the magic link can
   // be opened on a different device from the one that requested it).
   if (tokenHash) {
-    const type: EmailOtpType = isEmailOtpType(typeParam)
-      ? typeParam
-      : "email";
+    const type: EmailOtpType = isEmailOtpType(typeParam) ? typeParam : "email";
 
     const { error } = await supabase.auth.verifyOtp({
       type,

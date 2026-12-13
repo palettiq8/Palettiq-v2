@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { FeedbackClient } from "@/components/Feedback/FeedbackClient";
 import { Skeleton } from "@/components/ui/skeleton";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Feedback",
   description:
     "Share your thoughts, report a bug, or request a feature to help us improve Palettiq.",
-  alternates: {
-    canonical: "https://www.palettiq.net/feedback",
-  },
-};
+  path: "/feedback",
+  noIndex: true,
+});
 
 export default function FeedbackPage() {
   return (

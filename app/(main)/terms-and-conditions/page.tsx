@@ -1,19 +1,16 @@
-import type { Metadata } from "next";
-
 import {
   LegalList,
   LegalPage,
   LegalSection,
 } from "@/components/Legal/LegalPage";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Terms and Conditions",
   description:
     "Read the terms and conditions governing your use of Palettiq, including platform features, user responsibilities, and content usage.",
-  alternates: {
-    canonical: "https://www.palettiq.net/terms-and-conditions",
-  },
-};
+  path: "/terms-and-conditions",
+});
 
 export default function TermsAndConditionsPage() {
   return (
@@ -37,19 +34,19 @@ export default function TermsAndConditionsPage() {
 
       <LegalSection title="2. Acceptance of Terms">
         <p>
-          By accessing or using any part of Palettiq, including browsing palettes
-          or using the palette visualizer, you confirm that you have read,
-          understood, and agree to be bound by these Terms. If you create an
-          account, you agree to these Terms on behalf of yourself.
+          By accessing or using any part of Palettiq, including browsing
+          palettes or using the palette visualizer, you confirm that you have
+          read, understood, and agree to be bound by these Terms. If you create
+          an account, you agree to these Terms on behalf of yourself.
         </p>
       </LegalSection>
 
       <LegalSection title="3. About Palettiq">
         <p>
           Palettiq is a palette exploration and visualization platform. It is
-          designed to help you discover and examine color palettes, and to see how
-          a palette may look within a realistic interface preview. Palettiq is not
-          a palette-generation or color-generation tool.
+          designed to help you discover and examine color palettes, and to see
+          how a palette may look within a realistic interface preview. Palettiq
+          is not a palette-generation or color-generation tool.
         </p>
         <p>
           The platform also provides account features such as saved palettes,
@@ -77,9 +74,9 @@ export default function TermsAndConditionsPage() {
         <p>
           You are responsible for keeping access to your email account secure,
           because access to that email allows sign-in to your Palettiq account.
-          You are responsible for activity that occurs under your account. If you
-          believe your account has been accessed without authorization, contact us
-          at hello@palettiq.net.
+          You are responsible for activity that occurs under your account. If
+          you believe your account has been accessed without authorization,
+          contact us at hello@palettiq.net.
         </p>
       </LegalSection>
 
@@ -102,7 +99,8 @@ export default function TermsAndConditionsPage() {
             <span className="font-medium text-foreground">
               Account features
             </span>{" "}
-            including saved palettes, favorites, projects, profiles, and feedback.
+            including saved palettes, favorites, projects, profiles, and
+            feedback.
           </li>
         </LegalList>
         <p>
@@ -113,24 +111,24 @@ export default function TermsAndConditionsPage() {
 
       <LegalSection title="7. Palette Exploration and Discovery">
         <p>
-          Palettiq lets you browse and discover color palettes. You can search by
-          palette or color name, filter palettes across available discovery
+          Palettiq lets you browse and discover color palettes. You can search
+          by palette or color name, filter palettes across available discovery
           categories (such as color families, moods, styles, industries, and use
           cases), and sort results. Individual palettes display their colors and
           related details, and you can explore similar palettes.
         </p>
         <p>
-          Exploration results may include palette content and descriptive details
-          originating from Palettiq or from other sources. Availability, ordering,
-          and composition of results may change.
+          Exploration results may include palette content and descriptive
+          details originating from Palettiq or from other sources. Availability,
+          ordering, and composition of results may change.
         </p>
       </LegalSection>
 
       <LegalSection title="8. Palette Visualization and Preview">
         <p>
           The visualizer lets you preview a palette within interface templates,
-          with the palette colors mapped to interface roles. Where available, you
-          can adjust color-role mappings, switch between light and dark
+          with the palette colors mapped to interface roles. Where available,
+          you can adjust color-role mappings, switch between light and dark
           appearance, change preview sizes, and use undo, redo, and reset
           controls.
         </p>
@@ -144,15 +142,15 @@ export default function TermsAndConditionsPage() {
       <LegalSection title="9. Saved Palettes, Favorites, and Projects">
         <p>
           When signed in, you can save palettes, mark palettes as favorites, and
-          organize saved palettes into projects. You can create, edit, and delete
-          projects, and add or remove palettes from them. Saved items are
-          associated with your account and are visible to you within your account
-          area.
+          organize saved palettes into projects. You can create, edit, and
+          delete projects, and add or remove palettes from them. Saved items are
+          associated with your account and are visible to you within your
+          account area.
         </p>
         <p>
-          You are responsible for managing your saved content. Deleting a project
-          removes palettes from that project, and deleting your account is handled
-          as described in our Privacy Policy.
+          You are responsible for managing your saved content. Deleting a
+          project removes palettes from that project, and deleting your account
+          is handled as described in our Privacy Policy.
         </p>
       </LegalSection>
 
@@ -195,17 +193,18 @@ export default function TermsAndConditionsPage() {
 
       <LegalSection title="13. Palette Content and Usage Rights">
         <p>
-          Color palettes and their descriptive details may originate from Palettiq
-          or from other sources, and we do not claim that every palette on the
-          platform is exclusively owned by Palettiq. You may use individual color
-          values from palettes for your own design and development work. However,
-          we do not grant you exclusive rights to any palette, and third parties
-          may use similar colors.
+          Color palettes and their descriptive details may originate from
+          Palettiq or from other sources, and we do not claim that every palette
+          on the platform is exclusively owned by Palettiq. You may use
+          individual color values from palettes for your own design and
+          development work. However, we do not grant you exclusive rights to any
+          palette, and third parties may use similar colors.
         </p>
         <p>
           Where a palette or its descriptive content belongs to a third party,
-          your use may be subject to that party&apos;s rights. You are responsible
-          for ensuring your use of any content complies with applicable rights.
+          your use may be subject to that party&apos;s rights. You are
+          responsible for ensuring your use of any content complies with
+          applicable rights.
         </p>
       </LegalSection>
 
@@ -249,11 +248,11 @@ export default function TermsAndConditionsPage() {
       <LegalSection title="16. Third-Party Services and External Links">
         <p>
           Palettiq relies on third-party infrastructure providers, including
-          Supabase for authentication and data storage, and hosting providers for
-          serving the application. These providers process information as
-          described in our Privacy Policy. The platform may also contain links to
-          external sites or services, which are governed by their own terms and
-          policies.
+          Supabase for authentication and data storage, and hosting providers
+          for serving the application. These providers process information as
+          described in our Privacy Policy. The platform may also contain links
+          to external sites or services, which are governed by their own terms
+          and policies.
         </p>
       </LegalSection>
 
@@ -271,9 +270,9 @@ export default function TermsAndConditionsPage() {
         <p>
           Palettiq is provided &quot;as is&quot; and &quot;as available&quot;
           without warranties of any kind, whether express or implied, to the
-          fullest extent permitted by law. We do not warrant that the platform will
-          be uninterrupted, error-free, or that palette previews will match your
-          final implementation.
+          fullest extent permitted by law. We do not warrant that the platform
+          will be uninterrupted, error-free, or that palette previews will match
+          your final implementation.
         </p>
       </LegalSection>
 
@@ -290,18 +289,19 @@ export default function TermsAndConditionsPage() {
 
       <LegalSection title="20. Account Suspension and Termination">
         <p>
-          You may stop using Palettiq at any time, and you can delete your account
-          from your account settings. We may suspend or terminate access if we
-          reasonably believe these Terms have been violated, or where necessary to
-          protect the platform, its users, or comply with the law.
+          You may stop using Palettiq at any time, and you can delete your
+          account from your account settings. We may suspend or terminate access
+          if we reasonably believe these Terms have been violated, or where
+          necessary to protect the platform, its users, or comply with the law.
         </p>
       </LegalSection>
 
       <LegalSection title="21. Changes to These Terms">
         <p>
-          We may update these Terms from time to time. When we do, we will update
-          the effective date at the top of this page. Your continued use of
-          Palettiq after changes take effect means you accept the updated Terms.
+          We may update these Terms from time to time. When we do, we will
+          update the effective date at the top of this page. Your continued use
+          of Palettiq after changes take effect means you accept the updated
+          Terms.
         </p>
       </LegalSection>
 
@@ -309,8 +309,8 @@ export default function TermsAndConditionsPage() {
         <p>
           These Terms are governed by the laws applicable in the jurisdiction
           where Palettiq operates, without regard to conflict-of-law principles.
-          If you need details about the specific jurisdiction that applies, please
-          contact us.
+          If you need details about the specific jurisdiction that applies,
+          please contact us.
         </p>
       </LegalSection>
 

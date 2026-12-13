@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
-
 import { HelpCenter } from "@/components/Help/HelpCenter";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Help Center",
   description:
     "Find answers and helpful guides about exploring color palettes, visualizing designs, managing your account, and using Palettiq.",
-  alternates: {
-    canonical: "https://www.palettiq.net/help-center",
-  },
-};
+  path: "/help-center",
+});
 
 export default function HelpCenterPage() {
   return <HelpCenter />;

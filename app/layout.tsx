@@ -8,6 +8,14 @@ import { Toaster } from "@/components/ui/sonner";
 import Header from "@/components/Home/Header";
 import { HideOnVisualizer } from "@/components/HideOnVisualizer";
 import { AuthSessionHandler } from "@/components/Auth/AuthSessionHandler";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_WIDTH,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,14 +23,44 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://palettiq.net";
-
 const siteTitle = "Explore Color Palettes | Palettiq";
 const siteDescription =
   "Discover and explore beautiful color palettes by color, mood, style, and industry. Find color inspiration for your next creative project.";
 
+const siteStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.svg`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: siteDescription,
+      inLanguage: "en",
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_URL}/?search={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
 
   title: {
     default: siteTitle,
@@ -31,20 +69,21 @@ export const metadata: Metadata = {
 
   description: siteDescription,
 
-  applicationName: "Palettiq",
+  applicationName: SITE_NAME,
 
   openGraph: {
     type: "website",
-    siteName: "Palettiq",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     title: siteTitle,
     description: siteDescription,
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Palettiq — Explore Color Palettes",
+        url: DEFAULT_OG_IMAGE,
+        width: DEFAULT_OG_IMAGE_WIDTH,
+        height: DEFAULT_OG_IMAGE_HEIGHT,
+        alt: DEFAULT_OG_IMAGE_ALT,
       },
     ],
   },
@@ -53,7 +92,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.png"],
+    images: [DEFAULT_OG_IMAGE],
   },
 
   robots: {
@@ -77,6 +116,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteStructuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <QueryProvider>
           <ThemeProvider
             attribute="class"
