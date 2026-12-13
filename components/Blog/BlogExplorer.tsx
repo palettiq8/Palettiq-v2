@@ -115,13 +115,13 @@ export function BlogExplorer({
 
 function PostCard({ post, href }: { post: BlogPost; href?: string }) {
   const card = (
-    <article className="group h-full overflow-hidden rounded-2xl border border-border bg-card backdrop-blur-xl shadow-sm transition-colors hover:bg-background">
+    <article className="h-full overflow-hidden rounded-xl border border-border bg-card">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         <Image
           src={post.coverImage}
           alt={post.title}
           fill
-          unoptimized
+          quality={85}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover"
         />

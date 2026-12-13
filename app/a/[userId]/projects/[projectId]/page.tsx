@@ -179,7 +179,7 @@ export default function ProjectPage() {
 
       setDeleteProjectOpen(false);
 
-     router.replace(`/a/${params.userId}`);
+      router.replace(`/a/${params.userId}`);
     } catch (error) {
       console.error("Failed to delete project:", error);
 

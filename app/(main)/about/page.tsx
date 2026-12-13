@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Globe, LayoutTemplate, Smartphone, Boxes } from "lucide-react";
+import Link from "next/link";
+import { Globe } from "lucide-react";
 import { SiGithub, SiProducthunt, SiX } from "@icons-pack/react-simple-icons";
 
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -20,9 +20,9 @@ function LinkedinIcon({ className }: { className?: string }) {
 }
 
 export const metadata: Metadata = {
-  title: "About Ahnaf Shahriar Muiz",
+  title: { absolute: "About Palettiq" },
   description:
-    "Meet Ahnaf Shahriar Muiz, an independent self-taught software developer from Bangladesh with six years of experience in web development, UI design, and mobile app development, and the creator of Palettiq.",
+    "Palettiq is a platform for exploring color palettes and seeing how they work in real website and UI layouts, built by Ahnaf Shahriar Muiz. Preview palettes before choosing them and organize the colors you use.",
   alternates: {
     canonical: "https://www.palettiq.net/about",
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const socialLinks = [
   {
     label: "GitHub",
-    href: "https://github.com/ahanafshahariarmuiz",
+    href: "https://github.com/ahnafshahriarmuiz",
     icon: SiGithub,
   },
   {
@@ -56,186 +56,224 @@ const socialLinks = [
   },
 ];
 
-const focusAreas = [
+const capabilities = [
   {
-    icon: Globe,
-    title: "Web Development",
+    title: "Explore",
+    accent: "#0B5CD5",
     description:
-      "Building and maintaining web applications, from interface to the parts that make them work.",
+      "Browse by color family, mood, industry, style, season, or era. Search, filter, and sort to narrow the list.",
   },
   {
-    icon: LayoutTemplate,
-    title: "User Interface Design",
+    title: "Understand",
+    accent: "#8E4EC6",
     description:
-      "Designing clear, usable interfaces with attention to layout, typography, and detail.",
+      "Open a palette to see its colors, harmonies, tints and shades, contrast checks, and color-vision simulations.",
   },
   {
-    icon: Smartphone,
-    title: "Mobile App Development",
+    title: "Test",
+    accent: "#46A758",
     description:
-      "Developing mobile applications with a focus on practical, consistent experiences.",
+      "Use the visualizer to try a palette in a website, dashboard, e-commerce page, or mobile app. Switch between light and dark previews and different screen widths.",
   },
   {
-    icon: Boxes,
-    title: "Software & Product Development",
+    title: "Keep",
+    accent: "#F59E0B",
     description:
-      "Turning ideas into software products and improving them through real use.",
+      "Save palettes, add them to favorites, and organize them into projects. You can also copy or download colors when you are ready to use them.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-12 px-4 py-8 sm:px-6 sm:py-10">
-      <section className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
-        <div className="relative size-28 shrink-0 overflow-hidden rounded-full ring-1 ring-border sm:size-36">
-          <Image
-            src="/me.webp"
-            alt="Ahnaf Shahriar Muiz"
-            width={1254}
-            height={1254}
-            priority
-            sizes="(max-width: 640px) 112px, 144px"
-            className="size-full object-cover"
-          />
+    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <section className="space-y-7">
+        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          Independent product · Built in Bangladesh
+        </p>
+
+        <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+          <div className="space-y-4">
+            <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              About Palettiq
+            </h1>
+
+            <p className="max-w-xl text-base leading-7 text-muted-foreground">
+              Palettiq is a platform for color palettes and design color
+              systems, built mainly for websites, interfaces, and digital
+              design. I&apos;m Ahnaf, and I designed and built the whole platform
+              myself.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:gap-3">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-full ring-1 ring-border sm:size-28">
+              <Image
+                src="/me.webp"
+                alt="Ahnaf Shahriar Muiz"
+                width={1254}
+                height={1254}
+                priority
+                sizes="(max-width: 640px) 80px, 112px"
+                className="size-full object-cover"
+              />
+            </div>
+
+            <p className="text-xs leading-5 text-muted-foreground sm:text-right">
+              Ahnaf Shahriar Muiz
+              <br />
+              Creator of Palettiq
+            </p>
+          </div>
         </div>
 
-        <div className="min-w-0 space-y-3">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Independent Software Developer
-          </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {socialLinks.map((link) => {
+            const Icon = link.icon;
 
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Ahnaf Shahriar Muiz
-          </h1>
-
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            I&apos;m an independent software developer based in Bangladesh. Over
-            the past six years I&apos;ve worked across web development, web UI
-            design, and mobile app development, and I&apos;m the creator of
-            Palettiq.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {socialLinks.map((link) => {
-              const Icon = link.icon;
-
-              return (
-                <Button
-                  key={link.label}
-                  variant="outline"
-                  size="icon"
-                  nativeButton={false}
-                  aria-label={link.label}
-                  title={link.label}
-                  render={
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
-                >
-                  <Icon className="size-4" />
-                </Button>
-              );
-            })}
-          </div>
+            return (
+              <Button
+                key={link.label}
+                variant="outline"
+                size="icon-sm"
+                nativeButton={false}
+                aria-label={link.label}
+                title={link.label}
+                render={
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+              >
+                <Icon className="size-4" />
+              </Button>
+            );
+          })}
         </div>
       </section>
 
-      <Separator />
+      <div className="mt-12 space-y-14 border-t border-border pt-12 sm:mt-16 sm:space-y-16 sm:pt-14">
+        <Section index="01" title="The story behind Palettiq">
+          <p>
+            I built Palettiq to solve a common problem: a palette can look great
+            as a set of five swatches, but not work as well in a real design, UI,
+            or website.
+          </p>
+          <p>
+            With Palettiq, you can explore palettes based on what you are looking
+            for and preview them in realistic website layouts and UI designs
+            before choosing one. The goal is not just to find colors you like,
+            but to see how those colors actually work together in a design.
+          </p>
+          <p>
+            I&apos;m self-taught, and I&apos;ve spent six years working in web
+            development, interface design, and mobile apps.
+          </p>
+        </Section>
 
-      <Section title="My background">
-        <p>
-          I&apos;m a self-taught software developer. My interest in software
-          development grew from an admiration for the software engineering
-          industry and the way modern technology turns ideas into useful
-          products.
-        </p>
-        <p>
-          I&apos;ve learned by building, experimenting, and revisiting what
-          I&apos;ve made. That process of continuous improvement, both in
-          development and in design, is what keeps me engaged with the craft.
-        </p>
-      </Section>
+        <Section index="02" title="What I'm building">
+          <p>
+            Palettiq is a palette exploration and visualization platform for
+            websites, interfaces, and digital design. It is built around browsing
+            palettes, not generating them. The aim is to make color decisions
+            easier to test in the kind of layout you are actually designing.
+          </p>
+          <p>
+            It is for designers, developers, and anyone working on a website,
+            app, or interface who wants to see color choices in context.
+          </p>
 
-      <Section title="What I do">
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {focusAreas.map((area) => {
-            const Icon = area.icon;
-
-            return (
-              <li key={area.title} className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
-                  <Icon className="size-4 text-muted-foreground" />
-                </span>
-
-                <div className="space-y-1">
-                  <p className="text-sm font-medium text-foreground">
-                    {area.title}
-                  </p>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {area.description}
-                  </p>
+          <ul className="grid gap-x-8 gap-y-7 pt-2 sm:grid-cols-2">
+            {capabilities.map((item) => (
+              <li key={item.title} className="border-t border-border pt-4">
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden
+                    className="size-2 rounded-full"
+                    style={{ backgroundColor: item.accent }}
+                  />
+                  <h3 className="text-sm font-medium text-foreground">
+                    {item.title}
+                  </h3>
                 </div>
+
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                  {item.description}
+                </p>
               </li>
-            );
-          })}
-        </ul>
-      </Section>
+            ))}
+          </ul>
 
-      <Section title="Building Palettiq">
-        <p>
-          Palettiq is an independent product that I&apos;m building and
-          developing myself. I work on it on my own, from the interface and
-          experience to the functionality behind it.
-        </p>
-        <p>Its primary focus is:</p>
-        <ul className="list-disc space-y-1.5 pl-5">
-          <li>
-            <span className="font-medium text-foreground">
-              Palette exploration
-            </span>{" "}
-            — helping people discover, browse, and explore color palettes.
-          </li>
-          <li>
-            <span className="font-medium text-foreground">
-              Palette visualization
-            </span>{" "}
-            — helping people visualize and test palettes in realistic website UI
-            contexts.
-          </li>
-        </ul>
-        <p>
-          It also includes supporting features such as saved palettes,
-          favorites, projects, and the account features needed to use them.
-        </p>
-      </Section>
+          <p>
+            Browsing, palette details, the visualizer, and downloads work
+            without an account. You only need an account to save palettes, keep
+            favorites, or organize them into projects. Visualizer changes are
+            temporary and do not change the original palette.
+          </p>
+          <p>
+            <Link
+              href="/help-center"
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              The Help Center
+            </Link>{" "}
+            explains the current tools in more detail.
+          </p>
+        </Section>
 
-      <Section title="A note on building">
-        <p>
-          I care about software engineering as a discipline and about building
-          things that are genuinely useful. Palettiq is my way of turning
-          interest into practice: a product I keep developing, refining, and
-          learning from through real-world use.
-        </p>
-      </Section>
+        <Section index="03" title="The vision">
+          <p>
+            Palettiq already helps with two parts of the job: finding a palette
+            and seeing it in a realistic website or interface. The bigger goal is
+            to make sure those colors still work once they leave the preview and
+            go into a real design.
+          </p>
+          <p>
+            That means helping people move from a single palette to a system
+            they can use. Explore a palette, test it, adjust it, check its
+            contrast and accessibility, and leave with something that holds up
+            across a website or interface. The current tools are available now;
+            the full system is still being built.
+          </p>
+          <p>
+            The work will continue one piece at a time. If you want to see where
+            it stands today, start with the{" "}
+            <Link
+              href="/"
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              palette library
+            </Link>
+            .
+          </p>
+        </Section>
+      </div>
     </div>
   );
 }
 
 interface SectionProps {
+  index: string;
   title: string;
   children: React.ReactNode;
 }
 
-function Section({ title, children }: SectionProps) {
+function Section({ index, title, children }: SectionProps) {
   return (
-    <section className="space-y-3">
-      <h2 className="text-base font-semibold tracking-tight">{title}</h2>
+    <section className="grid gap-4 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-8">
+      <p className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase sm:pt-1.5">
+        {index}
+      </p>
 
-      <div className="space-y-3 text-sm leading-7 text-muted-foreground">
-        {children}
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+          {title}
+        </h2>
+
+        <div className="space-y-4 text-sm leading-7 text-muted-foreground">
+          {children}
+        </div>
       </div>
     </section>
   );

@@ -112,7 +112,7 @@ export default function AddToProjectsDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className="grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden sm:max-w-md max-h-[calc(100dvh-2rem)]">
+        <DialogContent className="grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden max-sm:top-0 max-sm:left-0 max-sm:h-[100dvh] max-sm:max-h-[100dvh] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none max-sm:ring-0 sm:max-w-md max-h-[calc(100dvh-2rem)]">
           <DialogHeader className="flex flex-row items-start justify-between">
             <div className="space-y-1.5">
               <DialogTitle>Add to projects</DialogTitle>

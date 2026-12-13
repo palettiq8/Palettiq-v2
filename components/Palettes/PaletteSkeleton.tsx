@@ -11,6 +11,7 @@ export default function PaletteSkeleton() {
             <Skeleton className="size-8 rounded-full" />
             <Skeleton className="size-8 rounded-full" />
             <Skeleton className="size-8 rounded-full" />
+            <Skeleton className="size-8 rounded-full" />
           </div>
         </div>
         <Skeleton className="mt-2 h-4 w-full rounded-full" />

@@ -16,7 +16,7 @@ import { PaletteGrid } from "@/components/Palettes/PaletteGrid";
 import { PalettePagination } from "@/components/Palettes/PalettePagination";
 import PaletteSkeleton from "./PaletteSkeleton";
 
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 99;
 
 export default function PalettesExplorer() {
   const { page, debouncedSearch, appliedFilters, sortBy, handlePageChange } =

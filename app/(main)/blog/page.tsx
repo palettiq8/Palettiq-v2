@@ -45,16 +45,7 @@ export default function BlogPage() {
   const availableSlugs = getAvailableBlogSlugs();
 
   return (
-    <div className="relative isolate mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -top-32 right-0 size-80 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute top-1/3 -left-32 size-80 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 size-80 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
-      </div>
-
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="space-y-10">
         <header className="space-y-3">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">

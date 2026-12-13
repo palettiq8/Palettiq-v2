@@ -99,9 +99,9 @@ export function PalettePagination({
         </PaginationContent>
       </Pagination>
 
-      <p className="text-xs text-muted-foreground" aria-live="polite">
+      {/* <p className="text-xs text-muted-foreground" aria-live="polite">
         Showing {startItem}–{endItem} of {totalCount} palettes
-      </p>
+      </p> */}
     </div>
   );
 }
