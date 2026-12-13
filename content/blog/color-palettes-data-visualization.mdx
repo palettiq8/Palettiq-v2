@@ -1,0 +1,193 @@
+import {
+  CategoricalBarExample,
+  ChartPaletteTable,
+  ChartScaleComparison,
+  DivergingBarExample,
+  SequentialHeatmapExample,
+} from "@/components/Blog/DataVizVisuals";
+
+A dashboard with twelve colors is not more informative than a dashboard with five. It is usually harder to read. When every product line, region, and metric gets its own hue, the colors stop explaining the data and start competing with it.
+
+Color in data visualization has a job: it should show a relationship that is already in the data. Categories need to look different. Ordered values need to look ordered. Values above and below a meaningful midpoint need to show direction. If the palette does not match the data relationship, the chart becomes slower to read, and it can even suggest a pattern that is not there.
+
+This guide covers the three main color palette types for charts, how to choose colors for common chart forms, and how to make the result more accessible. The examples use simple illustrative data; the goal is the color logic, not a claim about any real dataset.
+
+## The Three Main Types of Color Palettes for Data Visualization
+
+Most chart palettes fall into one of three groups: categorical, sequential, and diverging. ColorBrewer labels these as qualitative, sequential, and diverging palettes; the same distinction appears in the Royal Statistical Society's data visualization guidance. The names are less important than the data relationship each one represents.
+
+### 1. Categorical Color Palettes
+
+Categorical data is made of groups that do not have a meaningful numerical order. Product categories, marketing channels, teams, regions, and survey responses are common examples. A categorical palette gives each group a distinct hue so the reader can follow it across a chart or a set of related charts.
+
+The number of groups should stay small. Five or six categories are usually manageable; twelve colors in one legend are not. If a categorical chart needs too many colors, consider grouping the small categories into an “Other” group, using small multiples, or highlighting a few categories instead of coloring all of them.
+
+Consistency matters as much as distinction. If “Direct” is blue in one chart, it should stay blue in the next chart on the same dashboard. A changing category color forces the reader to relearn the chart.
+
+<CategoricalBarExample />
+
+A practical categorical palette for a small chart might use `#1F5AA6`, `#D97706`, `#7E57C2`, `#0F766E`, and `#C2415A`. The hues are distinct, but the bars are also directly labeled, so color is not the only way to identify a category. The values are visible without a legend lookup.
+
+For another approach to related colors, see [Color Harmony in Design](/blog/color-harmony-guide). Harmony is useful for a brand system, but a categorical chart still needs enough difference between series to be readable.
+
+### 2. Sequential Color Palettes
+
+Sequential data has an order: low to high, cold to hot, few to many. A sequential palette uses changes in lightness and saturation to show that progression. Datawrapper's color palette guidance describes sequential scales as appropriate when values go from low to high, with one end representing lower values and the other representing higher values.
+
+The progression should be consistent. A sequential scale should not jump from dark to light and back again, because the reader will lose the sense of direction. A single-hue scale, or a closely related hue range, is usually easier to rank than a rainbow.
+
+<SequentialHeatmapExample />
+
+The example above uses `#F0F7F6`, `#D5EAE7`, `#A9D4CE`, `#76B8B1`, `#3E8E8A`, and `#155E63`. The values increase as the cells become darker. The numbers are still present, but the color gives the eye a quick first pass over the pattern.
+
+Sequential palettes suit heatmaps, choropleth maps, density maps, and any chart where the reader needs to compare magnitude. They are not the right choice for categories that have no order.
+
+### 3. Diverging Color Palettes
+
+Diverging data has an ordered range with a meaningful midpoint. Values on one side of the midpoint go in one direction; values on the other side go in the opposite direction. A diverging palette uses two color directions with a neutral or light center.
+
+The midpoint has to mean something. Zero is not always the right center. A target, a budget, a historical average, or a freezing point can be the reference. Datawrapper describes diverging palettes as useful when both extremes and the middle are interesting, such as values above and below an average.
+
+<DivergingBarExample />
+
+The example uses a warm negative direction (`#B2472F` to `#D98263`), a neutral midpoint (`#F6F3EC`), and a cool positive direction (`#BFD9D6` to `#2F6F73`). The center line is the target. The labels carry the exact percentage-point difference, so the colors support the comparison rather than replace it.
+
+Do not use a diverging palette simply because it looks more interesting than a sequential one. If the data has no meaningful center, the two directions imply a reference point that the data does not have.
+
+## How to Choose the Right Colors for Different Chart Types
+
+The chart type does not have a single required palette. The data relationship decides the palette type; the chart form decides how many colors and labels the reader can handle.
+
+### Bar Charts
+
+Bar charts work well with categorical color when each bar is a separate group. If the bars are one series ordered by value, a single color is often better; the length already encodes the value. Use direct labels and a consistent sort order.
+
+In the categorical example, color identifies the channel and the length shows the share. In a ranked bar chart, coloring every bar differently would duplicate information and make the chart noisier.
+
+### Line Charts
+
+Line charts usually compare a small number of series over time. Use categorical colors for the series, but keep the count low and add direct end labels or a clear legend. If two lines can cross or sit close together, use different markers or line styles as well as color.
+
+A sequential palette can work on a line chart when the lines represent ordered levels, such as percentiles. A diverging palette is usually unnecessary unless the lines represent positive and negative deviations from a reference.
+
+### Pie and Donut Charts
+
+Use color for the slices, but keep the number of slices small. A pie chart with eight similarly sized slices is difficult to compare even with a good palette. Direct labels and values around the chart are more useful than a separate color legend.
+
+If the chart is part-to-whole and the categories have no order, a categorical palette is appropriate. Do not use a sequential palette unless the slices represent ordered ranges.
+
+### Heatmaps
+
+Heatmaps are the natural home of sequential and diverging palettes. Use a sequential scale for a single ordered variable and a diverging scale when values fall above and below a meaningful midpoint.
+
+Provide a legend with labeled values, and make sure the cell labels or tooltips can be read. The [ColorBrewer](https://colorbrewer2.org/) tool is designed for maps, but its categorical, sequential, and diverging scheme types apply directly to heatmaps and other chart forms.
+
+### Area Charts
+
+Area charts often show volume over time. A single filled area can use one color; stacked areas need categorical colors and careful ordering. Transparency can help overlapping areas, but it also changes the apparent color, so check the result rather than assuming the original palette still reads correctly.
+
+### Geographic Data Visualizations
+
+Maps usually need sequential or diverging scales because the data is ordered. A categorical map is appropriate for regions with no order, such as a map of sales territories. ColorBrewer's sequential and diverging schemes are a useful starting point, especially when the colorblind-safe filter is enabled.
+
+## 7 Best Practices for Choosing Chart Colors
+
+**1. Use color with a clear purpose.** Decide what the color is explaining: category, magnitude, direction, or emphasis. If the color is only decoration, remove it or use one neutral color.
+
+**2. Limit the number of distinct colors.** A small categorical palette is easier to read than a long legend. If you need more categories than the palette can support, change the chart structure or group the small categories.
+
+**3. Keep colors consistent across related charts.** A category should have one color across the dashboard. Consistency lets the reader carry knowledge from one chart to the next.
+
+**4. Use sufficient visual distinction between series.** Two colors can be different in hue and still be hard to tell apart at small sizes or for a reader with color vision deficiency. Vary lightness as well as hue, and add labels, markers, or patterns.
+
+**5. Avoid misleading rainbow scales for ordered data.** A rainbow scale changes hue without a reliable light-to-dark progression. The reader can see that the colors are different, but not necessarily which value is larger.
+
+<ChartScaleComparison />
+
+**6. Highlight important information selectively.** The Royal Statistical Society's data visualization guide points out that using color to highlight one bar can be more effective than giving every bar a different color. Use the accent to direct attention to the point you want the reader to notice.
+
+**7. Consider the background and surrounding interface.** A chart is not read in isolation. A pale yellow series on a white card, a saturated line on a dark dashboard, and a chart beside a bright brand banner all behave differently. Check the chart against its actual surface.
+
+## How to Make Data Visualization Color Palettes Accessible
+
+WCAG's [Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) criterion says that color should not be the only visual means of conveying information, indicating an action, or distinguishing a visual element. In a chart, that means color cannot be the only difference between categories or the only way to read a value.
+
+Color vision deficiencies affect how some readers distinguish certain hues. Red and green are a common example, but the problem is not limited to that pair. A categorical palette that looks distinct to one reader can collapse into similar tones for another. Test the chart with a color-blind simulator and in grayscale.
+
+Color alone is also a problem for readers using monochrome displays or printing a report. Add one or more of these cues:
+
+- direct labels on bars, lines, or data points;
+- different markers for scatter or line series;
+- patterns or hatching for filled areas;
+- a text legend that names each category;
+- a data table or a text summary;
+- annotations that explain the important comparison.
+
+Direct labeling is often the most useful. The Royal Statistical Society's guide recommends labeling values at the end of bars and lines where it reduces eye movement and makes comparisons easier. Good annotations can do more for comprehension than an extra hue.
+
+Text contrast and series distinguishability are different problems. A chart label can pass the normal-text contrast requirement and still sit next to a line that is hard to distinguish from another line. Conversely, two series can be visually distinct while their labels fail against the background. Check both.
+
+For text, WCAG AA requires 4.5:1 for normal text and 3:1 for large text. For non-text components and meaningful graphics, the requirement is 3:1 where the visual is needed to understand the content. The W3C's Use of Color guidance also notes that a significant lightness difference of at least 3:1 can count as an additional visual distinction, but that does not replace a non-color cue when the reader needs to identify a specific category.
+
+Test the final chart, not just the palette:
+
+- view it in grayscale;
+- simulate common color vision deficiencies;
+- check it at the size it will appear on mobile;
+- read the labels against the chart background;
+- check hover, focus, and selected states in an interactive chart;
+- provide a text alternative that summarizes the chart's takeaway.
+
+For contrast mechanics, see [How to Use Color Contrast to Make Your Designs More Readable](/blog/color-contrast-for-readability) and [WCAG Color Contrast Explained](/blog/wcag-color-contrast-guide).
+
+## 5 Ready-to-Use Color Palettes for Data Visualization
+
+The table below gives five original starting points: two categorical, two sequential, and one diverging. They are not automatically accessible, and they are not a substitute for testing with your labels and data. They are designed to give each palette type a clear visual direction.
+
+<ChartPaletteTable />
+
+The categorical palettes are best when the groups have no order. The sequential palettes are best when the values run from low to high. The diverging palette needs a meaningful center before it belongs in a chart.
+
+## Common Data Visualization Color Mistakes to Avoid
+
+- **Using too many unrelated colors.** A long categorical palette turns a chart into a legend exercise. Better: reduce the number of categories, group small ones, or highlight the few that matter.
+- **Using a rainbow scale for ordered numerical data.** Hue changes do not communicate magnitude. Better: use a sequential scale with a consistent light-to-dark progression.
+- **Using similar colors for separate categories.** Two blues that are close in value can be nearly impossible to distinguish. Better: vary lightness and hue, then add labels or markers.
+- **Using red and green as the only indicators.** Some readers cannot reliably distinguish them. Better: pair color with text, icons, patterns, or direct labels.
+- **Changing category colors between charts.** The reader has to relearn the chart each time. Better: define a stable category order and reuse the same colors across the dashboard.
+- **Using low-contrast colors for thin lines or small marks.** A color that works in a large filled area may disappear as a 1px line. Better: increase contrast, thicken the mark, or add a second cue.
+
+## How to Find the Right Color Palette for Your Data
+
+Start with the data relationship, not a favorite palette. If the data is categorical, begin with a small qualitative palette. If it is ordered, begin with a sequential scale. If it has a meaningful midpoint, consider diverging. Then adjust the palette to the brand and the interface.
+
+[Palettiq](/) is useful for the exploration stage. You can browse palettes by color, mood, style, and other filters, and open a palette in the visualizer to see how its colors behave in a website or app layout. That can help you find a direction or compare combinations before you build a chart palette.
+
+Palettiq does not generate charts or validate whether a palette is suitable for a specific chart type. Use it for palette exploration and visual context, then test the chart colors in the charting tool or design system you actually use. The [Help Center](/help-center) explains the current palette and visualizer features.
+
+A useful workflow is:
+
+1. Define the data relationship.
+2. Choose the palette type.
+3. Pick a small set of colors with enough lightness and hue variation.
+4. Add direct labels and non-color cues.
+5. Test in grayscale and color vision simulation.
+6. Check the chart in its real dashboard or report context.
+
+## Conclusion: Make Your Data Easier to Understand With Better Colors
+
+The right chart palette is the one that matches the data. Categorical palettes separate unordered groups. Sequential palettes show low-to-high magnitude. Diverging palettes show two directions around a meaningful midpoint. The colors should make those relationships easier to see, not add a decorative layer on top.
+
+Keep the palette small, keep category colors consistent, use lightness as well as hue, and do not rely on color alone. A chart with a modest palette and direct labels is usually easier to understand than a chart with twelve beautiful colors and no clear reading order.
+
+If you want to explore a direction before committing, browse the [Palettiq palette library](/) and preview a candidate in the visualizer. Then take the palette back to your chart and test it with real data.
+
+## Sources
+
+- [W3C — WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color)
+- [ColorBrewer — Color Advice for Maps](https://colorbrewer2.org/)
+- [Datawrapper — How to Use the Color Palette Tool](https://www.datawrapper.de/docs/how-to-use-the-color-palette-tool)
+- [UK Government Analysis Function — Data Visualisation: Colours in Charts](https://gss.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/)
+- [Royal Statistical Society — Styling Charts for Accessibility](https://royal-statistical-society.github.io/datavisguide/docs/styling.html)
+- [W3C — WCAG 2.2 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- [W3C — WCAG 2.2 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)

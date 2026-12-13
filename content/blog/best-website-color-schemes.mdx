@@ -1,0 +1,311 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+The best website color schemes are not the ones with the most interesting swatches. They are the ones that keep a real interface readable: headings, body text, navigation, buttons, forms, cards, and feedback states all have to work together. A palette can look balanced as five rectangles and still make a page feel noisy once it is full of content.
+
+This guide looks at nine website color schemes from Palettiq's published palette library. Each one includes its real HEX values, a practical assignment for the main UI roles, and a link to the palette and visualizer. The contrast numbers below were calculated from the exact color pairs named using WCAG relative luminance. They describe those pairs only, not the whole palette or every possible combination.
+
+If you are still deciding how many colors you need, start with [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette). The schemes here are starting points, not finished themes.
+
+## What Makes a Website Color Scheme Work
+
+A website color scheme has to survive context. Five colors may look harmonious beside each other, but on a page they have to answer different questions:
+
+- Which color is the page background?
+- Which color is safe for long body text?
+- Which color tells users what to click?
+- Which color is allowed to attract attention?
+- Which colors are only surfaces, borders, or decoration?
+
+That is why a website usually needs roles rather than a collection of favorite hues. A primary color can carry the main action, a secondary color can support it, and an accent can mark one small thing at a time. The background and text colors do most of the work, even when they are the least exciting colors in the palette. For a deeper explanation, see [Primary, Secondary, Accent & Neutral Colors](/blog/ui-color-roles-explained).
+
+The other constraint is contrast. Normal text needs at least 4.5:1 against its background; large text needs 3:1; meaningful interface components need 3:1. Those are minimums, not targets. They also apply to button labels, form borders, focus rings, and muted text, not just paragraphs.
+
+The palettes below are published as five-color sets. Some of those colors will work as text; many will not. Where a color is better used as a surface, the notes say so. If you need a lighter card or a darker hover state, derive it from the palette rather than adding a new brand color.
+
+## Nine Website Color Schemes for Modern Websites
+
+These nine directions are deliberately different: a calm blue interface, a deep emerald wellness palette, a rose e-commerce palette, a dark gold scheme, a formal navy, an earthy food palette, a playful studio palette, a muted bridal palette, and a regal violet. All are real, published palettes in Palettiq.
+
+### 1. Soft Blue UI
+
+Soft Blue UI feels calm, orderly, and trustworthy. The deep navy ink gives it the clarity of a well-organized dashboard, while the pale aqua steps keep it from feeling cold.
+
+<SwatchRow
+  label="Soft Blue UI"
+  colors={[
+    { name: "Harbor Ink", hex: "#1D3557" },
+    { name: "Glacier Steel", hex: "#457B9D" },
+    { name: "Sea Glass", hex: "#A8DADC" },
+    { name: "Powder Sky", hex: "#D6EAF8" },
+    { name: "Celadon Cream", hex: "#F1FAEE" },
+  ]}
+/>
+
+**Roles:** Background `#F1FAEE`; text `#1D3557`; primary `#457B9D`; secondary `#A8DADC`; accent `#D6EAF8`.
+
+**Where it works:** SaaS dashboards, healthcare and wellness websites, education platforms, and service businesses that need to feel competent rather than loud. It is a strong choice when the product interface, not the marketing, is the main event.
+
+**In the page:** Keep headings, body copy, and navigation in the navy. Use the mid blue for one primary action or the active navigation state, and use the aqua tints for selected rows, empty states, information panels, and quiet section backgrounds. Cards can stay the same off-white as the page with a thin aqua border.
+
+**Watch:** The ink on the page measures 11.6:1, and white on the blue button measures 4.59:1, so those pairs pass AA normal text. The aqua tints are only 1.2–1.4:1 against the page; use them behind navy text, not as text colors. The off-white label on the blue button is 4.30:1, which misses normal-text AA, so use white for small button labels.
+
+[View Soft Blue UI](/palettes/2-soft-blue-ui) · [Open it in the visualizer](/palettes/2-soft-blue-ui/visualize)
+
+### 2. Luxury Emerald Green
+
+Luxury Emerald Green is polished and restorative, with one blue-leaning green family running from a near-black spruce to a pale aqua. It feels more like a boutique hotel than a startup dashboard.
+
+<SwatchRow
+  label="Luxury Emerald Green"
+  colors={[
+    { name: "Spruce Lacquer", hex: "#004D40" },
+    { name: "Jade Pool", hex: "#00796B" },
+    { name: "Lagoon Teal", hex: "#009688" },
+    { name: "Verdigris Glint", hex: "#26A69A" },
+    { name: "Aqua Porcelain", hex: "#B2DFDB" },
+  ]}
+/>
+
+**Roles:** Background `#B2DFDB`; text `#004D40`; primary `#00796B`; secondary `#009688`; accent `#26A69A`.
+
+**Where it works:** Spa and wellness brands, boutique hotels, skincare and cosmetics, healthcare websites, and premium services that want to feel clean and considered. It can also work in a fintech dashboard, where the teal reads as steady rather than playful.
+
+**In the page:** Use the pale aqua as the page and card surface, and the deep spruce for headings and body copy. The jade green is the strongest button fill; white labels on it measure 5.32:1. Keep the two brighter teals for illustrations, large panels, dividers, and small decorative accents rather than paragraph text.
+
+**Watch:** Spruce on the pale aqua is 6.78:1, which is comfortable for body copy. The mid-teals are much weaker against the page: Lagoon Teal is 2.53:1 and Verdigris Glint is 2.07:1. White on Verdigris Glint is exactly 3.00:1, so it is only suitable for large text or interface graphics, not normal labels.
+
+[View Luxury Emerald Green](/palettes/10-luxury-emerald-green) · [Open it in the visualizer](/palettes/10-luxury-emerald-green/visualize)
+
+### 3. Soft Red / Rose
+
+Soft Red / Rose is romantic without being fragile. The deep oxblood gives the palette weight, and the bright coral pink keeps it from turning into a pastel greeting card.
+
+<SwatchRow
+  label="Soft Red / Rose"
+  colors={[
+    { name: "Oxblood Velvet", hex: "#590D22" },
+    { name: "Pomegranate Lacquer", hex: "#A4133C" },
+    { name: "Hibiscus Flush", hex: "#FF4D6D" },
+    { name: "Peony Blush", hex: "#FF8FA3" },
+    { name: "Rosewater Milk", hex: "#FFF0F3" },
+  ]}
+/>
+
+**Roles:** Background `#FFF0F3`; text `#590D22`; primary `#A4133C`; secondary `#FF8FA3`; accent `#FF4D6D`.
+
+**Where it works:** Beauty and cosmetics, fashion e-commerce, wedding stationery, jewelry, floral studios, and gifting campaigns. It suits brands that want warmth and intimacy without looking childish.
+
+**In the page:** Use the rosewater background for pages and cards, oxblood for headings and body text, and pomegranate for the main button with a white label. Peony Blush is useful as a tag or panel background because oxblood text on it measures 6.45:1. Save Hibiscus Flush for large promotional messages, image overlays, or decorative shapes.
+
+**Watch:** Oxblood on Rosewater Milk is 12.63:1, and white on Pomegranate Lacquer is 7.67:1. Hibiscus Flush is only 2.91:1 against the page. Oxblood text on Hibiscus Flush is 4.34:1, just below the normal-text threshold, so do not use that pair for small copy. White on Hibiscus Flush is 3.21:1, which is also limited to large text or graphics.
+
+[View Soft Red / Rose](/palettes/4-soft-red-rose) · [Open it in the visualizer](/palettes/4-soft-red-rose/visualize)
+
+### 4. Golden Yellow
+
+Golden Yellow is a dark, warm palette built around gold leaf, dark roast, and a bright sunflower accent. It feels premium without relying on the usual navy-and-white luxury formula.
+
+<SwatchRow
+  label="Golden Yellow"
+  colors={[
+    { name: "Dark Roast Umber", hex: "#3A2F1B" },
+    { name: "Antique Bronze", hex: "#7A5C00" },
+    { name: "Gilt Leaf", hex: "#D4AF37" },
+    { name: "Sunflower Burst", hex: "#FFD60A" },
+    { name: "Lemon Custard", hex: "#FFF3B0" },
+  ]}
+/>
+
+**Roles:** Background `#3A2F1B`; text `#FFF3B0`; primary `#D4AF37`; secondary `#7A5C00`; accent `#FFD60A`.
+
+**Where it works:** Jewelry and luxury branding, premium food and beverage, hospitality menus, event sites, and restaurants that want a rich evening atmosphere. It is less suitable for dense reading apps; the dark background and warm text are better for focused marketing pages.
+
+**In the page:** Use the dark roast as the page and header background, lemon custard for headings and body copy, and Gilt Leaf for the primary button with a dark label. Antique Bronze works for borders, secondary buttons, and fine rules. Sunflower Burst should stay scarce: a “New” badge, a small highlight, or one line of emphasis.
+
+**Watch:** Lemon Custard on Dark Roast Umber is 11.67:1, and the dark label on Gilt Leaf is 6.23:1. White on Gilt Leaf is only 2.10:1, so never use a white button label on the gold. Antique Bronze is also 2.10:1 against the page; use it as a border or large decorative fill, not as body text.
+
+[View Golden Yellow](/palettes/6-golden-yellow) · [Open it in the visualizer](/palettes/6-golden-yellow/visualize)
+
+### 5. Midnight Sovereign
+
+Midnight Sovereign is formal, quiet, and expensive. Three stepped navies carry the structure, while antique gold and ivory provide the contrast.
+
+<SwatchRow
+  label="Midnight Sovereign"
+  colors={[
+    { name: "Regent Night", hex: "#0D1B2A" },
+    { name: "Admiralty Navy", hex: "#1B2A4A" },
+    { name: "Chancery Blue", hex: "#2E4A7A" },
+    { name: "Gilded Seal", hex: "#C9A84C" },
+    { name: "Vellum Ivory", hex: "#F5F0E8" },
+  ]}
+/>
+
+**Roles:** Background `#0D1B2A`; text `#F5F0E8`; primary `#2E4A7A`; secondary `#1B2A4A`; accent `#C9A84C`.
+
+**Where it works:** Private banking, law firms, luxury real estate, annual reports, and advisory sites where authority matters more than energy. It is a good example of a dark website scheme that does not need a neon accent.
+
+**In the page:** Regent Night is the page, Vellum Ivory is the text, and Chancery Blue is the main button with an ivory label. Admiralty Navy is a card or secondary-button surface; it is close to the page, so use a border or a small elevation change to keep those surfaces visible. Gilded Seal works for active navigation, small rules, icons, and one high-value call to action.
+
+**Watch:** Ivory on Regent Night is 15.33:1, and ivory on Chancery Blue is 7.79:1. Admiralty Navy is only 1.22:1 against the page, which is fine for a large surface but not enough to distinguish a card on its own. Gold on the page is 7.61:1, so it can carry small text as well as decoration.
+
+[View Midnight Sovereign](/palettes/263-midnight-sovereign) · [Open it in the visualizer](/palettes/263-midnight-sovereign/visualize)
+
+### 6. Harvest & Hearth
+
+Harvest & Hearth is earthy, generous, and handmade. Olive, deep leaf green, cream, honey, and caramel feel like a farm table rather than a tech product.
+
+<SwatchRow
+  label="Harvest & Hearth"
+  colors={[
+    { name: "Olive Orchard", hex: "#606C38" },
+    { name: "Bay Leaf Depths", hex: "#283618" },
+    { name: "Buttermilk", hex: "#FEFAE0" },
+    { name: "Honey Crust", hex: "#DDA15E" },
+    { name: "Toasted Caramel", hex: "#BC6C25" },
+  ]}
+/>
+
+**Roles:** Background `#FEFAE0`; text `#283618`; primary `#606C38`; secondary `#BC6C25`; accent `#DDA15E`.
+
+**Where it works:** Bakeries, farm-to-table restaurants, grocery brands, recipe blogs, and small producers with a craft story. It also suits brands that want to feel local and human rather than sleek.
+
+**In the page:** Use Buttermilk as the page and card surface, Bay Leaf Depths for body copy and headings, and Olive Orchard for primary buttons with white or cream labels. Honey Crust and Toasted Caramel are warmer secondary tones: use them for borders, icons, large labels, and section bands rather than small body copy.
+
+**Watch:** Bay Leaf on Buttermilk is 12.24:1, and white on Olive Orchard is 5.68:1. Toasted Caramel is 3.76:1 against the page, which is enough for large text and UI shapes but not normal paragraphs. Honey Crust is only 2.14:1 against the page, but Bay Leaf text on Honey Crust is 5.72:1, so use it as a tinted surface rather than a text color.
+
+[View Harvest & Hearth](/palettes/324-harvest-and-hearth) · [Open it in the visualizer](/palettes/324-harvest-and-hearth/visualize)
+
+### 7. Studio Palette
+
+Studio Palette is playful but grounded: a charcoal mauve, mint white, seafoam, raspberry, and soft ochre. The colors feel like a working studio table, not a children’s brand.
+
+<SwatchRow
+  label="Studio Palette"
+  colors={[
+    { name: "Charcoal Mauve", hex: "#54494B" },
+    { name: "Mintwash White", hex: "#F1F7ED" },
+    { name: "Seafoam Jar", hex: "#91C7B1" },
+    { name: "Raspberry Sketch", hex: "#B33951" },
+    { name: "Ochre Dust Gold", hex: "#E3D081" },
+  ]}
+/>
+
+**Roles:** Background `#F1F7ED`; text `#54494B`; primary `#B33951`; secondary `#91C7B1`; accent `#E3D081`.
+
+**Where it works:** Creative portfolios, design agencies, art courses, stationery shops, and small studios that want a distinctive but usable site. It is a strong option when the work itself is colorful and the interface needs to stay out of the way.
+
+**In the page:** Mintwash White is the page, Charcoal Mauve is the text, and Raspberry Sketch is the primary action with a white label. Seafoam Jar can hold project tags or secondary panels with charcoal text; Ochre Dust Gold works for small highlights, category labels, and gentle dividers.
+
+**Watch:** Charcoal Mauve on Mintwash White is 7.92:1, and white on Raspberry Sketch is 5.80:1. Seafoam and ochre are only 1.75:1 and 1.42:1 against the page, so they are surface colors, not text colors. Charcoal on Seafoam is 4.53:1 and charcoal on ochre is 5.60:1, which makes both usable as backgrounds behind text.
+
+[View Studio Palette](/palettes/326-studio-palette) · [Open it in the visualizer](/palettes/326-studio-palette/visualize)
+
+### 8. Antique Blush
+
+Antique Blush is muted, vintage, and refined. Powder rose and rosy taupe sit next to walnut and near-black espresso, so the palette feels soft without disappearing.
+
+<SwatchRow
+  label="Antique Blush"
+  colors={[
+    { name: "Powder Rose", hex: "#F4DBD8" },
+    { name: "Rosewood Ash", hex: "#BEA8A7" },
+    { name: "Clay Petal", hex: "#C09891" },
+    { name: "Antique Walnut", hex: "#775144" },
+    { name: "Burnt Espresso", hex: "#2A0800" },
+  ]}
+/>
+
+**Roles:** Background `#F4DBD8`; text `#2A0800`; primary `#775144`; secondary `#BEA8A7`; accent `#C09891`.
+
+**Where it works:** Jewelry, wedding invitations, boutique fashion, cosmetic branding, and editorial sites with a quiet, old-world feel. It is less suited to a high-energy product page; the palette’s strength is restraint.
+
+**In the page:** Powder Rose is the page and card surface, Burnt Espresso is the text, and Antique Walnut is the primary button with a white label. Rosewood Ash and Clay Petal are quiet surfaces for tags, dividers, and panels; pair them with espresso text rather than trying to use them as attention colors.
+
+**Watch:** Espresso on Powder Rose is 14.09:1, and white on Antique Walnut is 6.90:1. Rosewood Ash and Clay Petal are only 1.71:1 and 1.96:1 against the page, so they cannot separate a card by themselves. With espresso text they are strong: 8.25:1 and 7.18:1 respectively.
+
+[View Antique Blush](/palettes/305-antique-blush) · [Open it in the visualizer](/palettes/305-antique-blush/visualize)
+
+### 9. Royal Violet
+
+Royal Violet is regal, nocturnal, and a little theatrical. It uses one violet hue from deep ultraviolet ink to pale lavender, with the saturated mid-tones doing the work.
+
+<SwatchRow
+  label="Royal Violet"
+  colors={[
+    { name: "Ultraviolet Ink", hex: "#3D0075" },
+    { name: "Imperial Amethyst", hex: "#5A0FAF" },
+    { name: "Velvet Orchid", hex: "#7B3FC0" },
+    { name: "Wisteria Glow", hex: "#9B7FD8" },
+    { name: "Lilac Vapor", hex: "#D1C4E9" },
+  ]}
+/>
+
+**Roles:** Background `#3D0075`; text `#D1C4E9`; primary `#5A0FAF`; secondary `#7B3FC0`; accent `#9B7FD8`.
+
+**Where it works:** Luxury fragrance and beauty, creative studios, game interfaces, event sites, and premium products with a dramatic point of view. It is not a neutral backdrop; the brand has to be comfortable taking up space.
+
+**In the page:** Ultraviolet Ink is the page, Lilac Vapor is the text, and Imperial Amethyst is the primary button with lilac or white labels. Velvet Orchid is a secondary surface for cards and selected states, while Wisteria Glow should stay on large text, icons, and small decorative marks.
+
+**Watch:** Lilac on the page is 8.78:1, and lilac on the primary button is 6.02:1; white on the primary is 9.90:1 if you want a cleaner label. Velvet Orchid is only 2.28:1 against the page, so it needs a border or a lighter panel to read as a separate card. Wisteria Glow is 4.41:1 against the page, just under the normal-text threshold; use it for large text or UI details.
+
+[View Royal Violet](/palettes/11-royal-violet) · [Open it in the visualizer](/palettes/11-royal-violet/visualize)
+
+## How to Choose the Right Website Color Scheme
+
+Start with the job of the page, not the color you like most.
+
+**Purpose.** A content site needs a quiet background and strong text. A dashboard needs clear surfaces and one obvious action. An e-commerce site needs product photography to lead, with the interface staying out of the way. A portfolio can take more expressive color because the work is the content.
+
+**Brand personality.** Calm, technical, luxurious, playful, and handmade are different briefs. Soft Blue UI and Midnight Sovereign can both look professional, but one feels open and the other feels formal. Choose the one that matches how the brand wants to be spoken to, not just how it wants to look.
+
+**Audience and context.** A healthcare booking flow and a festival site do not need the same energy. Consider where people will use the site, how much text they will read, and whether they need to trust it quickly. A dramatic palette can be right for a launch page and wrong for a billing dashboard.
+
+**Industry conventions.** Some categories have strong color expectations: finance often leans navy, wellness leans green, beauty leans rose or neutrals. You can follow the convention or deliberately break it, but do it for a reason. Breaking it accidentally usually looks like a mistake.
+
+**Readability before refinement.** Check the exact text and background pairs you plan to use. Then check button labels, placeholders, borders, focus rings, and disabled states. A palette with a beautiful accent that cannot carry a label is not finished.
+
+**Light or dark first.** Decide whether the product is primarily light or dark before assigning colors. A dark scheme is not an inverted light scheme; surfaces, borders, and accents need separate values. The [dark mode guide](/blog/dark-mode-color-design) covers the surface hierarchy in more detail.
+
+## How to Apply the Colors Across a Website
+
+| Area | Practical rule |
+| --- | --- |
+| Hierarchy | Let the background and text do most of the work. Keep saturated colors for actions and small highlights. |
+| Primary | Use it for the main action, active navigation, and key links. Do not use it for every button or decorative shape. |
+| Accent | Give it one job, such as a badge, a promotion, or a selected state. Check it against the surface where it will actually appear. |
+| Background and surfaces | Separate cards with a border or a small tint change. If the palette has no light surface, do not force a white card into it. |
+| CTA buttons | Check the label against the fill, not just the fill against the page. A gold or yellow button usually needs a dark label. |
+| Text | Use the strongest text color for body copy. Muted text is still text; check it at the size it will appear. |
+| Consistency | Define color roles as tokens and reuse them. Several “close enough” blues create a palette nobody can maintain. |
+| Light and dark themes | Map the same roles to new values. Do not reuse the light palette unchanged in dark mode. |
+
+For a complete contrast workflow, see [WCAG Color Contrast Explained](/blog/wcag-color-contrast-guide). For a practical pre-launch pass, see [How to Test a Color Palette in a Real Website](/blog/test-color-palette-in-website).
+
+## Common Mistakes to Avoid
+
+- **Choosing from swatches only.** A color that looks balanced in a row can fail behind a headline or inside a form.
+- **Using every color at full strength.** If the primary, secondary, and accent are all loud, none of them can establish hierarchy.
+- **Using a light accent for text.** Pale aqua, blush, and gold often work as surfaces but fail as body copy.
+- **Putting white text on gold or yellow.** The contrast is usually poor; dark labels are often the better choice.
+- **Forgetting button states.** Hover, focus, active, and disabled values are part of the scheme, not an afterthought.
+- **Letting surfaces disappear.** If cards, menus, and the page share the same value, add a border or a deliberate surface step.
+- **Relying on color alone.** Pair errors, success states, chart series, and selected items with text, icons, or patterns.
+- **Skipping dark mode.** A palette that works on white does not automatically work on a dark surface.
+- **Adding another color instead of fixing hierarchy.** If the page feels unclear, the problem is often role assignment, not a missing hue.
+
+## Conclusion
+
+A good website color scheme is a working system, not a swatch collection. Pick a direction that fits the site’s job, assign the five colors clear roles, and check the exact pairs that carry text and actions. Then test the result in a real layout, including the states and themes the site actually uses.
+
+The nine palettes above are different starting points: Soft Blue UI for calm product interfaces, Luxury Emerald Green for wellness, Soft Red / Rose for beauty, Golden Yellow for premium hospitality, Midnight Sovereign for formal finance, Harvest & Hearth for food and craft, Studio Palette for creative work, Antique Blush for quiet luxury, and Royal Violet for a dramatic brand.
+
+Palettiq lets you open each palette and preview it in a website, dashboard, e-commerce, or mobile layout before you commit. If you want to compare these schemes in context, start with the [palette library](/) or use the visualizer link under any palette. For the broader selection process, read [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+## Sources and Further Reading
+
+- W3C, [WCAG 2.2 — Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- W3C, [WCAG 2.2 — Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- W3C, [WCAG 2.2 — Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+- Palettiq, [Primary, Secondary, Accent & Neutral Colors](/blog/ui-color-roles-explained)
+- Palettiq, [How to Build a Professional UI Color System](/blog/build-ui-color-system)

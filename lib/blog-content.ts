@@ -25,7 +25,7 @@ function toHeadingId(text: string) {
     .toLowerCase()
     .trim()
     .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .replace(/\s+/g, "-");
+    .replace(/\s/g, "-");
 }
 
 export function getBlogHeadings(slug: string): BlogHeading[] {

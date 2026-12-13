@@ -1,0 +1,330 @@
+import { SwatchRow } from "@/components/Blog/ArticleVisuals";
+
+A common reaction to a weak layout is to add another color. If the page feels flat, add a bright accent. If the sections blur together, give each one a tint. If the call to action is easy to miss, make it louder. The page gets busier, but it does not necessarily get clearer.
+
+A limited palette forces a different set of decisions. Which color carries the page? Which one marks an action? Which one is only a surface? Where should the eye go first? Those questions are easier to answer when there are fewer possible answers.
+
+That does not make a palette minimalist by itself. A site can use three colors and still feel cluttered, and a site can use six quiet neutrals and still feel calm. Minimalist color design is about purpose, hierarchy, and contrast — not simply deleting color until the page looks empty.
+
+## What Makes a Color Palette Minimalist?
+
+A minimalist website palette usually has a few shared traits:
+
+- **A neutral foundation.** Most of the page is carried by a background, a surface, and a text color rather than by several saturated hues.
+- **One or two accents.** Color is used to mark actions, state, or a small point of emphasis, not to decorate every component.
+- **Controlled saturation.** The palette can include color, but the most saturated value is usually reserved for a specific job.
+- **Clear text contrast.** Quiet colors still have to be readable. A soft gray can be elegant and still fail as body text.
+- **Stable roles.** The same color does the same job across pages, so users can learn the visual language.
+- **Less competition.** Fewer competing colors make it easier for layout, typography, and spacing to establish hierarchy.
+
+The University of Washington's [Solstice design system](https://depts.washington.edu/ux/solstice/foundations/color) puts the principle plainly: use color sparingly and intentionally, and use it to communicate meaning, hierarchy, and emphasis. Its neutral palette is reserved for surfaces, text, borders, and dividers, while action colors are kept for buttons and links. That is a useful model whether or not you follow the rest of the system.
+
+Minimalist does not mean black and white. A warm cream page, a muted green button, a dusty blue link, and a near-black text color can all be part of a restrained palette. The limitation is in the number of competing ideas, not in the presence of hue.
+
+## Why Use Fewer Colors in Website Design?
+
+A smaller palette can make a site easier to maintain and easier to understand. It is not a guarantee, but there are practical reasons to start there.
+
+**A more consistent identity.** When the same charcoal, cream, and muted blue appear across the homepage, article pages, forms, and account screens, the site feels like one place. More colors create more opportunities for near-duplicates: three blues that are almost the same, four grays that do not quite match.
+
+**A clearer hierarchy.** If the primary action is the only saturated element on the page, it is easier to find. When every section has its own accent, the user has to work out which color is supposed to matter.
+
+**Less competition between components.** A card, a badge, a link, and a button do not need four different colors to be distinct. Borders, spacing, type weight, and position can do some of that work without adding another hue.
+
+**More predictable interaction.** Users learn that the dark button is the main action, the underlined text is a link, and the pale panel is a surface. A limited palette makes those associations easier to repeat.
+
+**More flexibility across pages.** A small set of neutrals and one accent can stretch across a landing page, a documentation page, and a settings screen. A larger palette often needs a new combination for every new context.
+
+None of this means fewer colors automatically improve usability or conversion. A sparse palette can still have poor hierarchy, low contrast, and confusing navigation. The benefit comes from using the reduced palette well.
+
+## Eight Minimalist Color Palettes for Modern Websites
+
+The eight palettes below are real, published Palettiq palettes. The role assignments are suggestions for website use. They are not claims that every color was originally catalogued for that role.
+
+Every contrast figure below refers to the exact pair named. A palette can contain a color that works as a large surface and fails as small text; the notes call that out.
+
+### 1. Ash & Ivory
+
+Ash & Ivory is the closest thing here to a classic black-and-white system. It uses plum-charcoal rather than pure black and gallery cream rather than pure white, which makes the contrast feel slightly softer without losing strength.
+
+<SwatchRow
+  label="Ash & Ivory"
+  colors={[
+    { name: "Charred Oak", hex: "#474448" },
+    { name: "Plum Soot", hex: "#2D232E" },
+    { name: "Deckled Ivory", hex: "#E0DDCF" },
+    { name: "Violet Smoke", hex: "#534B52" },
+    { name: "Gallery Cream", hex: "#F1F0EA" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#474448`; secondary `#534B52`; accent `#E0DDCF`; background `#F1F0EA`; text `#2D232E`.
+
+**Best for:** Fashion lookbooks, gallery sites, architect portfolios, editorial pages, and brands that want contrast without hue.
+
+**In the interface:** Use the cream page and plum-soot text for most content. Charred Oak is the primary button, Violet Smoke can be a secondary surface or footer band, and Deckled Ivory is an alternate panel color behind dark text. There is no bright accent here; hierarchy comes from value, type, and spacing.
+
+**Contrast check:** Plum Soot on Gallery Cream is 13.22:1. Gallery Cream on the Charred Oak primary is 8.40:1, and Gallery Cream on the Violet Smoke secondary is 7.37:1. Deckled Ivory is only 1.19:1 against the page, so it is a surface, not a text color; Plum Soot on it measures 11.08:1.
+
+[View Ash & Ivory](/palettes/349-ash-ivory) · [Open it in the visualizer](/palettes/349-ash-ivory/visualize)
+
+### 2. Mortar & Linen
+
+Mortar & Linen is warmer and more architectural: linen white, parchment, taupe, charcoal, and one slate-blue accent. It feels like a material board rather than a color scheme.
+
+<SwatchRow
+  label="Mortar & Linen"
+  colors={[
+    { name: "Basalt Charcoal", hex: "#252323" },
+    { name: "Slate Blueprint", hex: "#70798C" },
+    { name: "Washed Linen", hex: "#F5F1ED" },
+    { name: "Old Parchment", hex: "#DAD2BC" },
+    { name: "Mortar Taupe", hex: "#A99985" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#252323`; secondary `#DAD2BC`; accent `#70798C`; background `#F5F1ED`; text `#252323`.
+
+**Best for:** Architecture studios, writer portfolios, consultancies, stationery brands, and editorial sites that want warmth without obvious color.
+
+**In the interface:** Linen is the page, charcoal is both body text and the primary button, and parchment is a natural card or section surface. Mortar Taupe can support quieter borders or labels. Slate Blueprint is the only cool accent; use it for a selected line, an icon, or a large secondary element, not for small text.
+
+**Contrast check:** Charcoal on linen is 13.91:1, and linen on the charcoal primary is also 13.91:1. Charcoal on parchment is 10.37:1. The slate accent is 3.89:1 against the page and 3.58:1 with charcoal text, so it is better for borders, icons, or large text than for body copy.
+
+[View Mortar & Linen](/palettes/290-mortar-linen) · [Open it in the visualizer](/palettes/290-mortar-linen/visualize)
+
+### 3. Gunmetal Serenity
+
+Gunmetal Serenity is a cool, low-noise system for dark interfaces: gunmetal night, steel blue, vapor blue, and a muted asphalt tone. It is restrained, but it is not colorless.
+
+<SwatchRow
+  label="Gunmetal Serenity"
+  colors={[
+    { name: "Rainpane Steel", hex: "#8693AB" },
+    { name: "Vapor Blue", hex: "#BDD4E7" },
+    { name: "Gunmetal Night", hex: "#212227" },
+    { name: "Wet Asphalt", hex: "#637074" },
+    { name: "Cloudsteel", hex: "#AAB9CF" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#AAB9CF`; secondary `#8693AB`; accent `#637074`; background `#212227`; text `#BDD4E7`.
+
+**Best for:** Enterprise dashboards, cybersecurity products, engineering portfolios, admin tools, and corporate sites that want a calm dark mode.
+
+**In the interface:** The gunmetal background and vapor-blue text create the base. Cloudsteel is the primary button with a dark label; Rainpane Steel can carry secondary panels; Wet Asphalt is a quiet border or raised surface. This palette is a good demonstration of how a dark interface can feel minimal without becoming a wall of black.
+
+**Contrast check:** Vapor Blue on Gunmetal Night is 10.38:1. The dark label on Cloudsteel is 7.98:1, and the dark label on Rainpane Steel is 5.12:1. Wet Asphalt is only 3.10:1 against the background, so use it for borders or large UI shapes, not small text.
+
+[View Gunmetal Serenity](/palettes/319-gunmetal-serenity) · [Open it in the visualizer](/palettes/319-gunmetal-serenity/visualize)
+
+### 4. Coastal Stoneware
+
+Coastal Stoneware is a warm neutral system with a faded clay accent. Oat cream, storm slate, sandstone, mushroom, and terracotta feel tactile without becoming a full earth-tone palette.
+
+<SwatchRow
+  label="Coastal Stoneware"
+  colors={[
+    { name: "Mushroom Speckle", hex: "#7A6C5D" },
+    { name: "Storm Slate", hex: "#2A3D45" },
+    { name: "Oat Glaze", hex: "#DDC9B4" },
+    { name: "Shingle Sand", hex: "#BCAC9B" },
+    { name: "Faded Flowerpot", hex: "#C17C74" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#2A3D45`; secondary `#BCAC9B`; accent `#C17C74`; background `#DDC9B4`; text `#2A3D45`.
+
+**Best for:** Homeware stores, coastal rentals, café branding, slow-living blogs, and interior studios.
+
+**In the interface:** Oat Glaze is the page and card surface, Storm Slate is the text and primary action, Shingle Sand is a quiet secondary panel, and Faded Flowerpot is the clay accent. Mushroom Speckle can be a border or secondary label. Use the clay color for a small marker, not for every button; it is warmer and softer than the primary.
+
+**Contrast check:** Storm Slate on Oat Glaze is 7.07:1, and Oat Glaze on the Storm Slate primary is also 7.07:1. Storm Slate on Shingle Sand is 5.14:1. Faded Flowerpot is only 2.04:1 against the page and 3.46:1 with Storm Slate text, so keep it to decorative fills, large marks, or non-essential accents.
+
+[View Coastal Stoneware](/palettes/288-coastal-stoneware) · [Open it in the visualizer](/palettes/288-coastal-stoneware/visualize)
+
+### 5. Stonefield Quiet
+
+Stonefield Quiet is a muted green system: deep hedge, wet slate, boulder gray, chalk lichen, and dry stone beige. It feels grounded and outdoor-oriented rather than “eco” in a loud way.
+
+<SwatchRow
+  label="Stonefield Quiet"
+  colors={[
+    { name: "Hedge Shadow", hex: "#36453B" },
+    { name: "Wet Slate", hex: "#596869" },
+    { name: "Boulder Olive Gray", hex: "#515751" },
+    { name: "Chalk Lichen", hex: "#F5F9E9" },
+    { name: "Dry Stone Beige", hex: "#C2C1A5" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#36453B`; secondary `#596869`; accent `#C2C1A5`; background `#F5F9E9`; text `#36453B`.
+
+**Best for:** Landscape architecture, workwear brands, rural guesthouses, environmental research, and garden studios.
+
+**In the interface:** Chalk Lichen is the page, Hedge Shadow is the text and primary action, Wet Slate can be a secondary button or a dark panel, and Dry Stone Beige is a quiet surface behind dark text. Boulder Olive Gray can carry borders or secondary labels. The palette feels minimal because the hues are close, not because there is only one color.
+
+**Contrast check:** Hedge Shadow on Chalk Lichen is 9.47:1. Chalk Lichen on the Hedge Shadow primary is also 9.47:1, and Chalk Lichen on Wet Slate is 5.43:1. Dry Stone Beige is only 1.71:1 against the page, but Hedge Shadow on it is 5.54:1, so it works as a tinted surface rather than a text color.
+
+[View Stonefield Quiet](/palettes/359-stonefield-quiet) · [Open it in the visualizer](/palettes/359-stonefield-quiet/visualize)
+
+### 6. Ashfall Consensus
+
+Ashfall Consensus is the most restrained palette in this set: charred umber, basalt slate, sifted ash, smoked heather, and pumice mist. It is almost a grayscale system, with just enough warmth and violet to keep it from feeling mechanical.
+
+<SwatchRow
+  label="Ashfall Consensus"
+  colors={[
+    { name: "Charred Umber", hex: "#45423D" },
+    { name: "Basalt Slate", hex: "#636463" },
+    { name: "Sifted Ash", hex: "#A7A8A8" },
+    { name: "Smoked Heather", hex: "#787488" },
+    { name: "Pumice Mist", hex: "#CED5D2" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#636463`; secondary `#787488`; accent `#A7A8A8`; background `#CED5D2`; text `#45423D`.
+
+**Best for:** Architecture portfolios, legal consultancies, editorial layouts, annual reports, and admin dashboards.
+
+**In the interface:** Pumice Mist is the page, Charred Umber is the text, Basalt Slate is the primary button, and Smoked Heather can be a secondary action or a selected state. Sifted Ash is a quiet surface and border tone, not an attention color. This is the kind of palette that depends on layout and typography; color alone will not create hierarchy.
+
+**Contrast check:** Charred Umber on Pumice Mist is 6.70:1. White on the Basalt Slate primary is 5.94:1, and white on the Smoked Heather secondary is 4.51:1. Sifted Ash is only 1.60:1 against the page, and Charred Umber on it is 4.20:1, so treat it as a surface for large content rather than a body-text background.
+
+[View Ashfall Consensus](/palettes/257-ashfall-consensus) · [Open it in the visualizer](/palettes/257-ashfall-consensus/visualize)
+
+### 7. Midnight Slate
+
+Midnight Slate is a minimal dark-mode palette built from five blue-tinted grays. It is less about a brand color and more about creating a calm surface hierarchy after dark.
+
+<SwatchRow
+  label="Midnight Slate"
+  colors={[
+    { name: "Void Carbon", hex: "#050708" },
+    { name: "Wet Slate", hex: "#1C2225" },
+    { name: "Storm Iron", hex: "#363E43" },
+    { name: "Harbor Steel", hex: "#535D64" },
+    { name: "Dusk Zinc", hex: "#737F88" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#535D64`; secondary `#363E43`; accent `#1C2225`; background `#050708`; text `#737F88`.
+
+**Best for:** Dark-mode dashboards, SaaS and cybersecurity interfaces, developer tools, photography portfolios, and design-system surface scales.
+
+**In the interface:** Void Carbon is the base, Dusk Zinc is the text, Harbor Steel is the primary action, and Storm Iron and Wet Slate are raised surfaces. The palette works when the surfaces are separated by borders or slight elevation, not when every dark gray is expected to look distinct on its own. It is a useful reminder that dark mode needs its own hierarchy, not just an inverted light theme.
+
+**Contrast check:** Dusk Zinc on Void Carbon is 4.92:1, which is enough for normal text but close to the minimum. White on the Harbor Steel primary is 6.74:1, and white on Storm Iron is 10.90:1. Wet Slate is only 1.25:1 against the base, so it needs a border or elevation to read as a separate surface.
+
+[View Midnight Slate](/palettes/14-midnight-slate) · [Open it in the visualizer](/palettes/14-midnight-slate/visualize)
+
+### 8. Dusk Reverie
+
+Dusk Reverie is the “neutral with a restrained accent” option. Ink indigo, slate, heather smoke, rose limestone, and linen afterglow create a soft twilight palette with a muted lavender-pink accent.
+
+<SwatchRow
+  label="Dusk Reverie"
+  colors={[
+    { name: "Curfew Indigo", hex: "#2B2D42" },
+    { name: "Slate Hour", hex: "#4A4E69" },
+    { name: "Heather Smoke", hex: "#9A8C98" },
+    { name: "Rose Limestone", hex: "#C9ADA7" },
+    { name: "Linen Afterglow", hex: "#F2E9E4" },
+  ]}
+  note="Published palette; role assignments are editorial suggestions."
+/>
+
+**Roles:** Primary `#4A4E69`; secondary `#9A8C98`; accent `#C9ADA7`; background `#F2E9E4`; text `#2B2D42`.
+
+**Best for:** Journaling apps, lifestyle blogs, boutique hotels, author portfolios, and calm editorial sites.
+
+**In the interface:** Linen Afterglow is the page, Curfew Indigo is the text, and Slate Hour is the primary action. Heather Smoke and Rose Limestone are quiet surfaces or secondary panels; the rose tone can become the one accent on a feature card or selected state. It is a good example of a palette that feels softer than gray without using a saturated color.
+
+**Contrast check:** Curfew Indigo on Linen Afterglow is 11.27:1, and the linen label on the Slate Hour primary is 6.79:1. Curfew Indigo on Heather Smoke is 4.23:1, which is not enough for normal body text, and Curfew Indigo on Rose Limestone is 6.44:1. Use Heather Smoke as a surface, not body copy; Rose Limestone is 1.75:1 against the page, so it also belongs on surfaces or large shapes.
+
+[View Dusk Reverie](/palettes/264-dusk-reverie) · [Open it in the visualizer](/palettes/264-dusk-reverie/visualize)
+
+## How to Design With Fewer Colors
+
+A minimalist palette is built through a sequence of decisions, not by opening a color picker and choosing three swatches.
+
+**Start with background and text.** These two colors carry most of the reading experience. Pick them first and check the contrast before adding anything else. A palette like Dusk Reverie starts with Linen Afterglow and Curfew Indigo; the other colors support that pair rather than replace it.
+
+**Choose one main accent.** The accent should have a job: primary action, selected state, or one editorial highlight. If you cannot describe its job in a sentence, it is probably decoration. In Ashfall Consensus, Smoked Heather works as a secondary action; in Coastal Stoneware, Faded Flowerpot is a quieter accent for small marks.
+
+**Assign a role to every color.** Write down the roles: background, surface, text, primary, secondary, accent. If a color has no role, remove it. This is the simplest way to keep a palette from growing every time a new page is added.
+
+**Use tonal steps instead of new hues.** Ash & Ivory and Midnight Slate show how much hierarchy comes from lightness alone. A darker surface, a lighter border, and a near-black text color can distinguish sections without introducing a second brand hue.
+
+**Let typography do some of the work.** Size, weight, line length, and case can separate a heading from body copy, a label from a value, or a primary action from a secondary one. If every hierarchy change requires a color change, the palette is carrying too much responsibility.
+
+**Use spacing and layout as separators.** Whitespace, alignment, and section boundaries can replace colored blocks. This is especially useful when the palette is limited: a well-spaced page can feel more organized than a page divided into five tinted cards.
+
+**Use subtle surfaces carefully.** A light panel can distinguish a card without becoming a new accent. The important word is subtle: if the surface is too close to the page, add a border; if it is too strong, it becomes a second background. Ash & Ivory's Deckled Ivory and Stonefield Quiet's Dry Stone Beige are good examples of surfaces that work because they are paired with a strong text color.
+
+**Keep interactive states consistent.** The primary button, its hover state, the focus ring, and the active navigation should all feel related. Do not use a new hue for each state. A single accent can carry several states if the changes in lightness and border are deliberate.
+
+## Minimalist Does Not Mean Black and White
+
+A limited palette can still have a point of view. The color choice changes the mood, even when the number of colors stays small.
+
+- **Warm neutrals** such as Mortar & Linen and Coastal Stoneware feel tactile, calm, and slightly residential. They suit architecture, editorial, food, and lifestyle brands.
+- **Muted greens** such as Stonefield Quiet feel grounded and outdoor-oriented. The palette is still restrained, but it is clearly not a gray system.
+- **Soft blues** such as Gunmetal Serenity feel technical and cool. They are useful for dashboards and professional products that want a dark surface without neon.
+- **Earthy browns and clay** such as Coastal Stoneware add warmth without becoming a full earth-tone palette. The clay accent can be the only warm note on the page.
+- **Subtle accent colors** such as the heather in Ashfall Consensus or the rose in Dusk Reverie add character while keeping most of the interface neutral.
+- **Dark backgrounds** such as Midnight Slate create a different kind of minimalism: fewer visible hues, but a more pronounced surface hierarchy.
+
+The common thread is not the absence of color. It is the absence of unnecessary color.
+
+## Common Mistakes to Avoid
+
+- **Using too many similar light grays.** Three barely different surfaces create maintenance problems. Choose a page, a card, and a border tone with clear steps.
+- **Making body text too faint.** A muted gray can look sophisticated in a mockup and become difficult to read on a real screen. Check the exact text/background pair.
+- **Removing every accent.** A page with no emphasis leaves users unsure where to look or click. Minimalism still needs an action color.
+- **Creating weak hierarchy.** If the heading, body, card, and button all have the same visual weight, the palette is not the only problem; the layout and type scale need work too.
+- **Using barely visible borders.** A border that disappears is not a subtle divider; it is a missing one. Interface boundaries need enough contrast to be perceived.
+- **Applying the same surface to everything.** If the page, cards, header, and footer share one value, users cannot tell where one region ends and another begins.
+- **Confusing empty space with minimalism.** A page can be sparse and still have no clear reading order. Minimalism is selective, not unfinished.
+- **Forgetting focus states and interactive elements.** A minimal palette still needs visible focus rings, button states, input borders, and error messages. These are part of the color system, not an afterthought.
+
+## Accessibility in Minimalist Color Design
+
+A restrained palette does not remove the need for contrast. It makes contrast more important, because there are fewer visual cues to fall back on.
+
+WCAG 2.1 AA sets these minimums:
+
+- **Normal text:** at least 4.5:1 against its background.
+- **Large text:** at least 3:1.
+- **Active UI components and meaningful graphics:** at least 3:1 non-text contrast.
+
+These are requirements, not stylistic suggestions. The [MDN color contrast guide](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast) explains the thresholds and notes that they apply to more than paragraphs. The [Chrome modern web guidance](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/visual-design/color.md) adds a useful caveat for minimal design: subtle borders and low-contrast accents can make a layout look clean while failing the non-text contrast requirement. Borders, focus indicators, and component states need to be visible.
+
+Pale gray text on a white or cream background is the most common failure. It looks quiet in a design file and becomes unreadable on a phone in daylight. In Dusk Reverie, Curfew Indigo on Heather Smoke is 4.23:1; that is close, but it still misses the normal-text threshold, so Heather Smoke should be a surface rather than a body-text background. In Ashfall Consensus, Sifted Ash is only 1.60:1 against the page; it is a surface, not a text color.
+
+The practical rule is to check the pair you are actually using, at the size it will appear. A palette can be minimal and still have strong contrast. Minimalism is about reducing the number of colors, not reducing the legibility of the page.
+
+## Conclusion
+
+Minimalist color design is not a competition to use the fewest colors. It is a way to make every color earn its place. Start with a readable background and text pair, choose one primary action color, add a restrained secondary or accent only when it has a job, and use tone, type, spacing, and surfaces to create the rest of the hierarchy.
+
+The eight palettes above show that “minimal” can mean charcoal and ivory, warm linen, cool gunmetal, clay and stone, muted green, dark slate, or a soft neutral with a quiet accent. The mood changes; the discipline stays the same.
+
+Palettiq lets you open any of these palettes and preview it in a website, dashboard, e-commerce, or mobile layout. If you want to test a limited palette in context, start with the [palette library](/) or use the visualizer link under any palette. For the broader selection process, read [How to Choose a Color Palette for Your Website](/blog/choose-website-color-palette).
+
+## Sources and Further Reading
+
+- [University of Washington Solstice Design System — Color](https://depts.washington.edu/ux/solstice/foundations/color)
+- [MDN — Understanding WCAG Color Contrast](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast)
+- [Google Chrome Modern Web Guidance — Color](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/visual-design/color.md)
+- [Utah Design System — Color](https://designsystem.utah.gov/guidelinesStandards/color)
+- [U.S. Web Design System — Using Color](https://designsystem.digital.gov/design-tokens/color/)
+- [W3C — WCAG 2.1 Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
+- [W3C — WCAG 2.1 Non-text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)

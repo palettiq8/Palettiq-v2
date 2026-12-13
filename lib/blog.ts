@@ -142,12 +142,12 @@ export const blogPosts: BlogPost[] = [
     slug: "best-website-color-schemes",
     title: "Best Website Color Schemes for Modern Web Design",
     description:
-      "Explore effective website color scheme ideas and learn how to apply different color combinations to modern web interfaces.",
+      "Explore nine real website color schemes with exact HEX values, UI role assignments, practical use cases, and contrast checks for modern web design.",
     category: "UI/UX Design",
     publishedAt: "2026-12-10",
     coverImage: "/blog/best-website-color-schemes.webp",
-    readingTime: 8,
-    tags: ["Website Colors", "Color Schemes", "Web Design"],
+    readingTime: 14,
+    tags: ["Website Color Schemes", "Web Design", "UI Design"],
   },
   {
     slug: "build-ui-color-system",
@@ -205,64 +205,6 @@ export const blogPosts: BlogPost[] = [
     tags: ["Accessibility", "UX Design", "Color Contrast"],
   },
 
-  // Color Trends & Inspiration
-  {
-    slug: "2026-color-trends",
-    title: "2026 Color Trends: The Colors Shaping Modern Web Design",
-    description:
-      "Explore emerging color directions in digital design and discover ways to use contemporary color trends in modern web interfaces.",
-    category: "Color Trends",
-    publishedAt: "2026-12-10",
-    coverImage: "/blog/2026-color-trends.webp",
-    readingTime: 8,
-    tags: ["2026 Trends", "Color Inspiration", "Web Design"],
-  },
-  {
-    slug: "bold-color-trends",
-    title:
-      "The Return of Bold Colors: How Vibrant Palettes Are Changing Web Design",
-    description:
-      "Discover how bold color combinations and vibrant palettes can create expressive, distinctive, and engaging website designs.",
-    category: "Color Trends",
-    publishedAt: "2026-12-10",
-    coverImage: "/blog/bold-color-trends.webp",
-    readingTime: 7,
-    tags: ["Bold Colors", "Vibrant Palettes", "Design Trends"],
-  },
-  {
-    slug: "minimalist-color-palettes",
-    title: "Minimalist Color Palettes: How to Design With Fewer Colors",
-    description:
-      "Learn how to create clean, balanced designs with a limited color palette while maintaining contrast, hierarchy, and visual interest.",
-    category: "Color Trends",
-    publishedAt: "2026-12-10",
-    coverImage: "/blog/minimalist-color-palettes.webp",
-    readingTime: 7,
-    tags: ["Minimalism", "Minimalist Colors", "Design Inspiration"],
-  },
-  {
-    slug: "earthy-color-palettes",
-    title: "Earthy Color Palettes: How to Use Natural Tones in Modern Design",
-    description:
-      "Explore earthy tones, natural color combinations, and practical ways to use organic palettes in websites and brand identities.",
-    category: "Color Trends",
-    publishedAt: "2026-12-10",
-    coverImage: "/blog/earthy-color-palettes.webp",
-    readingTime: 7,
-    tags: ["Earthy Colors", "Natural Palettes", "Color Inspiration"],
-  },
-  {
-    slug: "gradient-color-trends",
-    title: "Gradient Color Trends: How to Use Gradients Without Overdesigning",
-    description:
-      "Learn how to create balanced gradients, combine colors smoothly, and use gradient effects without overwhelming your interface.",
-    category: "Color Trends",
-    publishedAt: "2026-12-10",
-    coverImage: "/blog/gradient-color-trends.webp",
-    readingTime: 8,
-    tags: ["Gradients", "Color Trends", "Web Design"],
-  },
-
   // Practical Color Guides & Tutorials
   {
     slug: "create-color-palette-from-image",
@@ -318,6 +260,90 @@ export const blogPosts: BlogPost[] = [
     coverImage: "/blog/test-color-palette-in-website.webp",
     readingTime: 8,
     tags: ["Palette Testing", "Website Visualization", "UI Design"],
+  },
+  {
+    slug: "color-palettes-data-visualization",
+    title:
+      "Color Palettes for Data Visualization: How to Choose Colors for Charts and Graphs",
+    description:
+      "Learn how to choose effective color palettes for data visualization, distinguish categories, represent numerical values, highlight important insights, and make charts and graphs easier to understand.",
+    category: "Color Tutorials",
+    publishedAt: "2026-12-10",
+    coverImage: "/blog/color-palettes-data-visualization.webp",
+    readingTime: 11,
+    tags: [
+      "Data Visualization",
+      "Chart Colors",
+      "Color Palettes",
+      "Data Design",
+    ],
+  },
+
+  // Color Trends & Inspiration
+  {
+    slug: "2026-color-trends",
+    title: "2026 Color Trends: The Colors Shaping Modern Web Design",
+    description:
+      "Explore six 2026 color directions—soft neutrals, transformative teal, saturated color, earthy clay, calm blues, and expressive accents—with practical website palettes and contrast checks.",
+    category: "Color Trends",
+    publishedAt: "2026-12-10",
+    coverImage: "/blog/2026-color-trends.webp",
+    readingTime: 13,
+    tags: [
+      "2026 Color Trends",
+      "Web Design",
+      "Website Color Trends",
+      "UI Design",
+    ],
+  },
+  {
+    slug: "bold-color-trends",
+    title:
+      "The Return of Bold Colors: How Vibrant Palettes Are Changing Web Design",
+    description:
+      "Learn how bold colors and vibrant palettes are changing web design, with six real Palettiq palettes, practical UI roles, contrast checks, and tips for using saturated color without losing hierarchy.",
+    category: "Color Trends",
+    publishedAt: "2026-12-10",
+    coverImage: "/blog/bold-color-trends.webp",
+    readingTime: 15,
+    tags: [
+      "Bold Colors in Web Design",
+      "Vibrant Palettes",
+      "Web Design",
+      "UI Design",
+    ],
+  },
+  {
+    slug: "minimalist-color-palettes",
+    title: "Minimalist Color Palettes: How to Design With Fewer Colors",
+    description:
+      "Learn how to design with fewer colors using neutral foundations, restrained accents, eight real Palettiq palettes, practical hierarchy techniques, and contrast checks.",
+    category: "Color Trends",
+    publishedAt: "2026-12-10",
+    coverImage: "/blog/minimalist-color-palettes.webp",
+    readingTime: 15,
+    tags: [
+      "Minimalist Color Palettes",
+      "Minimalist Web Design",
+      "Neutral Colors",
+      "Web Design",
+    ],
+  },
+  {
+    slug: "earthy-color-palettes",
+    title: "Earthy Color Palettes: How to Use Natural Tones in Modern Design",
+    description:
+      "Learn how to use earthy color palettes in modern design, with eight real Palettiq palettes, practical website roles, warm and cool natural tones, and contrast checks.",
+    category: "Color Trends",
+    publishedAt: "2026-12-10",
+    coverImage: "/blog/earthy-color-palettes.webp",
+    readingTime: 17,
+    tags: [
+      "Earthy Color Palettes",
+      "Natural Color Palettes",
+      "Earth Tones",
+      "Web Design",
+    ],
   },
 
   // Accessibility & Advanced Color Design
