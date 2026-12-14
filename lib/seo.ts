@@ -5,7 +5,8 @@ export const SITE_NAME = "Palettiq";
 export const DEFAULT_OG_IMAGE = "/og-image.webp";
 export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
-export const DEFAULT_OG_IMAGE_ALT = "Palettiq — Explore Color Palettes";
+export const DEFAULT_OG_IMAGE_ALT =
+  "Palettiq — Discover inspiring color palettes through interactive visualization";
 
 export function escapeXml(value: string) {
   return value

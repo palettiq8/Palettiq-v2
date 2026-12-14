@@ -183,7 +183,7 @@ export default function PalettesExplorer() {
         <EmptyState
           icon={PaletteIcon}
           title="No palettes found"
-          description="Adjust your search or filters to find palettes that match your taste."
+          description="Adjust your search or filters to find palettes for the interface you are designing."
         />
       </div>
     );

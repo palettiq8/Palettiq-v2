@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Help Center",
   description:
-    "Find answers and helpful guides about exploring color palettes, visualizing designs, managing your account, and using Palettiq.",
+    "Learn how to discover color palettes, bring them to life through interactive visualization in real interfaces, and manage your account.",
   path: "/help-center",
 });
 

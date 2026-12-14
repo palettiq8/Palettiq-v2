@@ -34,7 +34,7 @@ export async function generateMetadata({
 
   return createPageMetadata({
     title: `${palette.identity.name} Palette Visualizer`,
-    description: `Preview the ${palette.identity.name} color palette in a realistic website or interface layout.`,
+    description: `Interactively preview the ${palette.identity.name} color palette in real website, dashboard, e-commerce, and mobile layouts, with its colors mapped to interface roles.`,
     path: `/palettes/${palette.id}-${palette.identity.slug}`,
     imageAlt: `${palette.identity.name} color palette — Palettiq`,
     noIndex: true,

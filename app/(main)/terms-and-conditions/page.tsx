@@ -22,7 +22,7 @@ export default function TermsAndConditionsPage() {
       <LegalSection title="1. Introduction">
         <p>
           These Terms and Conditions (&quot;Terms&quot;) govern your access to
-          and use of Palettiq, a platform for exploring and visualizing color
+          and use of Palettiq, a platform for discovering and visualizing color
           palettes. By using Palettiq, you agree to these Terms. If you do not
           agree, please do not use the platform.
         </p>
@@ -43,10 +43,10 @@ export default function TermsAndConditionsPage() {
 
       <LegalSection title="3. About Palettiq">
         <p>
-          Palettiq is a palette exploration and visualization platform. It is
-          designed to help you discover and examine color palettes, and to see
-          how a palette may look within a realistic interface preview. Palettiq
-          is not a palette-generation or color-generation tool.
+          Palettiq is a palette discovery and visualization platform. It helps
+          you browse published color palettes and preview how their colors work
+          in real website, dashboard, e-commerce, and mobile layouts. Palettiq is
+          not a palette-generation or color-generation tool.
         </p>
         <p>
           The platform also provides account features such as saved palettes,

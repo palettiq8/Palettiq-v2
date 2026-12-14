@@ -68,8 +68,8 @@ export function Footer() {
             </Link>
 
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              A better way to explore colors, build thoughtful color systems,
-              and bring your creative ideas to life.
+              Discover inspiring color palettes and bring them to life through
+              interactive visualization.
             </p>
           </div>
 
@@ -111,7 +111,8 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold">Follow us</h3>
             <p className="mt-5 text-sm leading-6 text-muted-foreground">
-              Color inspiration and creative ideas, wherever you create.
+              Inspiring color palettes, brought to life through interactive
+              visualization.
             </p>
 
             <div className="mt-4 flex items-center gap-1">

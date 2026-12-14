@@ -58,8 +58,9 @@ const HELP_CATEGORIES: HelpCategory[] = [
         keywords: ["about", "overview", "platform", "purpose"],
         answer: {
           paragraphs: [
-            "Palettiq is a palette exploration and visualization platform. You can discover and examine color palettes, and then preview how a palette looks inside realistic interface templates.",
-            "Palettiq is focused on exploring and visualizing palettes. It is not a palette generator.",
+            "Palettiq helps you discover inspiring color palettes and bring them to life through interactive visualization. Browse published palettes, then preview how their colors work in real website, dashboard, e-commerce, and mobile layouts before you choose one.",
+            "A palette can look balanced as a row of swatches and still feel wrong in a real interface. The visualizer maps its colors to Primary, Secondary, Accent, Background, Surface, Text, and Muted roles so you can judge hierarchy, contrast, and balance in context.",
+            "Palettiq is focused on palette discovery and interactive visualization. It is not a palette generator, and it is not a design system tool.",
           ],
           links: [{ label: "Explore palettes", href: "/" }],
         },
@@ -104,7 +105,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
           paragraphs: [
             "The home page shows palettes in a browsable grid. Scroll to see more, and use the pagination controls to move between pages.",
           ],
-          links: [{ label: "Go to Explore", href: "/" }],
+          links: [{ label: "Browse palettes", href: "/" }],
         },
       },
       {
@@ -113,7 +114,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
         keywords: ["search", "find", "name", "color name", "keyword"],
         answer: {
           paragraphs: [
-            "Use the search field in the header on the explore page to search palettes by name or color name. Results update as you type.",
+            "Use the search field in the header on the home page to search palettes by name or color name. Results update as you type.",
           ],
         },
       },
@@ -131,7 +132,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
         ],
         answer: {
           paragraphs: [
-            "Open the Filters panel from the header on the explore page. You can filter by categories such as color families, modes, harmonies, temperatures, tones, brightness, saturation, contrast, industries, use cases, moods, emotions, psychologies, styles, themes, seasons, and eras.",
+            "Open the Filters panel from the header on the home page. You can filter by categories such as color families, modes, harmonies, temperatures, tones, brightness, saturation, contrast, industries, use cases, moods, emotions, psychologies, styles, themes, seasons, and eras.",
             "Select the options you want, then apply the filters. You can clear all filters at any time.",
           ],
         },
@@ -142,7 +143,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
         keywords: ["sort", "order", "trending", "popular", "recent", "oldest"],
         answer: {
           paragraphs: [
-            "Use the sort menu on the explore page to order results. Available options include All, Trending, Most popular, Most saved, Most downloaded, Recently added, and Oldest.",
+            "Use the sort menu on the home page to order results. Available options include All, Trending, Most popular, Most saved, Most downloaded, Recently added, and Oldest.",
           ],
         },
       },
@@ -163,7 +164,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
         keywords: ["similar", "related", "explore similar", "discover"],
         answer: {
           paragraphs: [
-            "Open a palette's actions menu and choose Explore similar. The explore page will show palettes related to the selected palette. Use the Back to explore button to return to the normal results.",
+            "Open a palette's actions menu and choose Explore similar. The home page will show palettes related to the selected palette. Use the Back to explore button to return to the normal results.",
           ],
         },
       },
@@ -192,7 +193,8 @@ const HELP_CATEGORIES: HelpCategory[] = [
   {
     id: "palette-visualization",
     title: "Palette Visualization",
-    description: "Preview palettes in realistic interfaces and adjust roles.",
+    description:
+      "Preview palettes in real website, dashboard, e-commerce, and mobile layouts and adjust interface roles.",
     questions: [
       {
         id: "open-visualizer",
@@ -709,8 +711,9 @@ export function HelpCenter() {
         </h1>
 
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Find answers and helpful guides about exploring color palettes,
-          visualizing designs, managing your account, and using Palettiq.
+          Find answers and helpful guides about discovering color palettes,
+          bringing them to life through interactive visualization, managing your
+          account, and using Palettiq.
         </p>
       </header>
 

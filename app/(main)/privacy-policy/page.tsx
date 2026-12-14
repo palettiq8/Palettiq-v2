@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
       <LegalSection title="1. Introduction">
         <p>
           This Privacy Policy describes how Palettiq handles information when
-          you use our palette exploration and visualization platform. It covers
+          you use our palette discovery and visualization platform. It covers
           both the features available without an account and the account
           features that require sign-in.
         </p>

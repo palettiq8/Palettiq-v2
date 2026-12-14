@@ -23,9 +23,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteTitle = "Explore Color Palettes | Palettiq";
+const siteTitle = "Color Palette Discovery & Visualization | Palettiq";
 const siteDescription =
-  "Discover and explore beautiful color palettes by color, mood, style, and industry. Find color inspiration for your next creative project.";
+  "Explore color palettes by color, mood, style, industry, and more. Go beyond swatches with advanced, interactive visualization in real interfaces.";
 
 const siteStructuredData = {
   "@context": "https://schema.org",

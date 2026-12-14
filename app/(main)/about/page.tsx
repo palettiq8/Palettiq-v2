@@ -22,7 +22,7 @@ function LinkedinIcon({ className }: { className?: string }) {
 export const metadata = createPageMetadata({
   title: "About Palettiq",
   description:
-    "Palettiq is a platform for exploring color palettes and seeing how they work in real website and UI layouts, built by Ahnaf Shahriar Muiz. Preview palettes before choosing them and organize the colors you use.",
+    "Discover color palettes and bring them to life through interactive visualization in real website and UI layouts. Built by Ahnaf Shahriar Muiz.",
   path: "/about",
   absoluteTitle: true,
 });
@@ -72,7 +72,7 @@ const capabilities = [
     title: "Test",
     accent: "#46A758",
     description:
-      "Use the visualizer to try a palette in a website, dashboard, e-commerce page, or mobile app. Switch between light and dark previews and different screen widths.",
+      "Use the visualizer to try a palette in website, dashboard, e-commerce, or mobile templates. Map colors to UI roles, switch light and dark previews, and test different screen widths.",
   },
   {
     title: "Keep",
@@ -97,10 +97,10 @@ export default function AboutPage() {
             </h1>
 
             <p className="max-w-xl text-base leading-7 text-muted-foreground">
-              Palettiq is a platform for color palettes and design color
-              systems, built mainly for websites, interfaces, and digital
-              design. I&apos;m Ahnaf, and I designed and built the whole platform
-              myself.
+              Palettiq helps you discover inspiring color palettes and bring
+              them to life through interactive visualization in real website,
+              dashboard, e-commerce, and mobile interfaces. I&apos;m Ahnaf, and I
+              designed and built it myself.
             </p>
           </div>
 
@@ -155,15 +155,15 @@ export default function AboutPage() {
       <div className="mt-12 space-y-14 border-t border-border pt-12 sm:mt-16 sm:space-y-16 sm:pt-14">
         <Section index="01" title="The story behind Palettiq">
           <p>
-            I built Palettiq to solve a common problem: a palette can look great
-            as a set of five swatches, but not work as well in a real design, UI,
-            or website.
+            I built Palettiq around a common problem: a palette can look great as
+            a row of five swatches and still feel wrong in a real website,
+            dashboard, store, or mobile app.
           </p>
           <p>
             With Palettiq, you can explore palettes based on what you are looking
-            for and preview them in realistic website layouts and UI designs
-            before choosing one. The goal is not just to find colors you like,
-            but to see how those colors actually work together in a design.
+            for and preview their colors in those kinds of interfaces before
+            choosing one. The goal is not just to find colors you like, but to see
+            how those colors actually work together in a real design.
           </p>
           <p>
             I&apos;m self-taught, and I&apos;ve spent six years working in web
@@ -173,10 +173,11 @@ export default function AboutPage() {
 
         <Section index="02" title="What I'm building">
           <p>
-            Palettiq is a palette exploration and visualization platform for
-            websites, interfaces, and digital design. It is built around browsing
-            palettes, not generating them. The aim is to make color decisions
-            easier to test in the kind of layout you are actually designing.
+            Palettiq is a palette discovery and interactive visualization
+            platform. It is built around browsing published palettes, not
+            generating them. It takes a palette beyond swatches and maps its
+            colors to interface roles so you can judge hierarchy, contrast, and
+            balance in context.
           </p>
           <p>
             It is for designers, developers, and anyone working on a website,
@@ -224,16 +225,21 @@ export default function AboutPage() {
         <Section index="03" title="The vision">
           <p>
             Palettiq already helps with two parts of the job: finding a palette
-            and seeing it in a realistic website or interface. The bigger goal is
-            to make sure those colors still work once they leave the preview and
-            go into a real design.
+            and bringing it to life in realistic interface templates. The next
+            step is making that evaluation useful from the first look to the
+            final choice.
           </p>
           <p>
-            That means helping people move from a single palette to a system
-            they can use. Explore a palette, test it, adjust it, check its
-            contrast and accessibility, and leave with something that holds up
-            across a website or interface. The current tools are available now;
-            the full system is still being built.
+            That means helping people judge a palette the way it will actually be
+            used: which color leads, what becomes background or text, how contrast
+            holds up, and whether the same combination still works in a
+            dashboard, store, or mobile screen. The current tools are available
+            now; the evaluation experience will keep improving.
+          </p>
+          <p>
+            Palettiq is not meant to replace a design system or generate a
+            palette for you. It is a place to test the palette you already like
+            against the interfaces you actually design.
           </p>
           <p>
             The work will continue one piece at a time. If you want to see where

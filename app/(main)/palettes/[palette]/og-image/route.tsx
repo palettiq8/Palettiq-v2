@@ -128,7 +128,7 @@ export async function GET(
             fontSize: "22px",
           }}
         >
-          <span>{palette.identity.tagline ?? "Explore color palettes"}</span>
+          <span>{palette.identity.tagline ?? "Discover inspiring color palettes"}</span>
           <span>palettiq.net</span>
         </div>
       </div>,

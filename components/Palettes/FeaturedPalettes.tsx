@@ -17,14 +17,14 @@ export async function FeaturedPalettes() {
   return (
     <section
       aria-labelledby="featured-palettes"
-      className="w-full px-4 mt-2 sm:px-6"
+      className="w-full px-4 mt-4 sm:px-6"
     >
       <div className="flex flex-wrap items-center gap-2">
         <h2
           id="featured-palettes"
-          className="text-sm font-medium tracking-wide text-muted-foreground uppercase"
+          className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
         >
-          A few palettes to start with
+          Today's Palettes
         </h2>
 
         {palettes.map((palette) => (
