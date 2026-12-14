@@ -19,17 +19,17 @@ const FAQS = [
   {
     question: "Are the generated interfaces accessible?",
     answer:
-      "Text and action colors are chosen with WCAG contrast in mind, and every foreground/background pair can be reviewed in Diagnostics.",
+      "Text and action colors are chosen with WCAG contrast in mind, so interfaces stay readable by default.",
   },
   {
-    question: "Can I export the tokens?",
+    question: "Can I export the colors?",
     answer:
-      "Export your semantic tokens as CSS variables, Tailwind config, or JSON to drop straight into your codebase.",
+      "Export your palette colors as CSS variables, Tailwind config, or JSON to drop straight into your codebase.",
   },
   {
     question: "Can my whole team collaborate?",
     answer:
-      "Shared workspaces let designers and engineers review the same token library and ship a consistent system.",
+      "Shared workspaces let designers and engineers review the same palette and ship a consistent look.",
   },
 ];
 

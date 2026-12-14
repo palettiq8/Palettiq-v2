@@ -12,9 +12,8 @@ interface TemplateOption {
 }
 
 /**
- * Only implemented templates are selectable. Unimplemented templates are shown
- * as disabled "Soon" options so the roadmap is visible without pretending they
- * work.
+ * All four templates are currently implemented and selectable. An option with
+ * `available: false` renders as a disabled "Soon" entry.
  */
 const OPTIONS: TemplateOption[] = [
   { id: "website", label: "Website", available: true, type: "website" },
@@ -58,13 +57,9 @@ export function TemplateSelector({ value, onChange }: TemplateSelectorProps) {
                 </span>
 
                 {disabled ? (
-                  <Badge variant={"secondary"}>
-                    Soon
-                  </Badge>
+                  <Badge variant={"secondary"}>Soon</Badge>
                 ) : active ? (
-                  <Badge variant={"secondary"}>
-                    Active
-                  </Badge>
+                  <Badge variant={"secondary"}>Active</Badge>
                 ) : null}
               </button>
             </li>

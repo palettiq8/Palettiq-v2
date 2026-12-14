@@ -8,7 +8,7 @@ interface Activity {
 const ACTIVITY: Activity[] = [
   {
     name: "Sara",
-    action: "exported the Pro plan tokens",
+    action: "exported the Pro plan colors",
     time: "2m ago",
     tone: "primary",
   },
@@ -53,7 +53,10 @@ export function DashboardActivity() {
         borderColor: "var(--viz-border)",
       }}
     >
-      <h3 className="text-sm font-semibold" style={{ color: "var(--viz-text)" }}>
+      <h3
+        className="text-sm font-semibold"
+        style={{ color: "var(--viz-text)" }}
+      >
         Activity
       </h3>
       <p className="mt-0.5 text-[11px]" style={{ color: "var(--viz-muted)" }}>
@@ -83,7 +86,10 @@ export function DashboardActivity() {
                 <span style={{ color: "var(--viz-muted)" }}>{item.action}</span>
               </p>
 
-              <p className="mt-0.5 text-[10px]" style={{ color: "var(--viz-muted)" }}>
+              <p
+                className="mt-0.5 text-[10px]"
+                style={{ color: "var(--viz-muted)" }}
+              >
                 {item.time}
               </p>
             </div>

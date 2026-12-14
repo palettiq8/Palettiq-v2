@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import { connection } from "next/server";
 
@@ -29,9 +28,7 @@ export default function AccountOverviewPage({
   );
 }
 
-async function AccountOverviewContent({
-  params,
-}: AccountOverviewPageProps) {
+async function AccountOverviewContent({ params }: AccountOverviewPageProps) {
   await connection();
 
   const { userId } = await params;

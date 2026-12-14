@@ -10,9 +10,9 @@ interface Feature {
 const FEATURES: Feature[] = [
   {
     icon: Wand2,
-    title: "Token generation",
+    title: "Role mapping",
     description:
-      "Turn any palette into semantic tokens for every surface and state, automatically.",
+      "Turn any palette into clear colors for every surface and state, automatically.",
     tag: "Automation",
   },
   {
@@ -24,16 +24,16 @@ const FEATURES: Feature[] = [
   },
   {
     icon: Layers,
-    title: "Composable system",
+    title: "Consistent look",
     description:
-      "A coherent color, type and spacing scale that holds up across products.",
-    tag: "System",
+      "Coherent color, type and spacing that hold up across every screen.",
+    tag: "Consistency",
   },
   {
     icon: Users,
     title: "Team ready",
     description:
-      "Share, review and ship the same design language across the whole team.",
+      "Share, review and ship the same look and feel across the whole team.",
     tag: "Collaboration",
   },
 ];
@@ -51,14 +51,14 @@ export function WebsiteFeatures() {
               className="text-xs font-semibold"
               style={{ color: "var(--viz-primary)" }}
             >
-              The platform
+              Why Lumen
             </p>
 
             <h2
               className="text-2xl font-bold tracking-tight @lg:text-4xl"
               style={{ color: "var(--viz-text)" }}
             >
-              A complete system, not just swatches
+              More than just swatches
             </h2>
           </div>
 

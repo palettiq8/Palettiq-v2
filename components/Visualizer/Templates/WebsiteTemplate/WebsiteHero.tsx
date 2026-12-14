@@ -31,7 +31,7 @@ export function WebsiteHero() {
             }}
           >
             <Sparkles className="size-3.5" />
-            Design systems, simplified
+            Color, simplified
           </span>
 
           <h1
@@ -47,8 +47,8 @@ export function WebsiteHero() {
             className="max-w-md text-base leading-relaxed"
             style={{ color: "var(--viz-muted)" }}
           >
-            Lumen turns a palette into a complete, accessible design system —
-            tokens, components, and live previews — so your product looks
+            Lumen turns a palette into a consistent, accessible interface —
+            colors, components, and live previews — so your product looks
             intentional on every screen.
           </p>
 
@@ -154,7 +154,7 @@ export function WebsiteHero() {
                   color: "var(--viz-on-accent)",
                 }}
               >
-                Live token map
+                Live color map
               </span>
             </div>
 

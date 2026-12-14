@@ -58,9 +58,9 @@ const HELP_CATEGORIES: HelpCategory[] = [
         keywords: ["about", "overview", "platform", "purpose"],
         answer: {
           paragraphs: [
-            "Palettiq helps you discover inspiring color palettes and bring them to life through interactive visualization. Browse published palettes, then preview how their colors work in real website, dashboard, e-commerce, and mobile layouts before you choose one.",
+            "Palettiq helps you discover color palettes and see how they work in real designs. Browse published palettes, then preview them in website, dashboard, e-commerce, and mobile app layouts before you choose one.",
             "A palette can look balanced as a row of swatches and still feel wrong in a real interface. The visualizer maps its colors to Primary, Secondary, Accent, Background, Surface, Text, and Muted roles so you can judge hierarchy, contrast, and balance in context.",
-            "Palettiq is focused on palette discovery and interactive visualization. It is not a palette generator, and it is not a design system tool.",
+            "Palettiq is focused on palette discovery and visualization. It is not a palette generator, and it is not a design system tool.",
           ],
           links: [{ label: "Explore palettes", href: "/" }],
         },
@@ -194,7 +194,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
     id: "palette-visualization",
     title: "Palette Visualization",
     description:
-      "Preview palettes in real website, dashboard, e-commerce, and mobile layouts and adjust interface roles.",
+      "Preview palettes in website, dashboard, e-commerce, and mobile app layouts and adjust color roles.",
     questions: [
       {
         id: "open-visualizer",
@@ -712,8 +712,7 @@ export function HelpCenter() {
 
         <p className="text-sm leading-relaxed text-muted-foreground">
           Find answers and helpful guides about discovering color palettes,
-          bringing them to life through interactive visualization, managing your
-          account, and using Palettiq.
+          using the visualizer, managing your account, and using Palettiq.
         </p>
       </header>
 

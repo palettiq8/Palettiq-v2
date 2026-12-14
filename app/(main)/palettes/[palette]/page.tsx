@@ -27,6 +27,7 @@ interface PaletteDetailsPageProps {
 export async function generateMetadata({
   params,
 }: PaletteDetailsPageProps): Promise<Metadata> {
+  await connection();
   const { palette: paletteParam } = await params;
   const parsed = parsePaletteParam(paletteParam);
 

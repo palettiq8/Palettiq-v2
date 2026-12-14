@@ -52,8 +52,7 @@ export function WebsiteFooter() {
               className="max-w-xs text-xs leading-relaxed"
               style={{ color: "var(--viz-background)", opacity: 0.7 }}
             >
-              Design systems and color workflows for teams who care about the
-              details.
+              Color workflows for teams who care about the details.
             </p>
 
             <div className="flex max-w-xs items-center gap-2 pt-1">

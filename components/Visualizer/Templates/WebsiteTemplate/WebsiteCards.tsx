@@ -16,11 +16,11 @@ const CARDS: ResultCard[] = [
     visual: "bars",
   },
   {
-    tag: "Design system",
+    tag: "Consistency",
     metric: "2.4×",
     title: "Faster feature delivery",
     description:
-      "Shared tokens removed guesswork and repeated design decisions.",
+      "Shared colors removed guesswork and repeated design decisions.",
     visual: "segments",
   },
   {
@@ -131,7 +131,7 @@ export function WebsiteCards() {
             style={{ color: "var(--viz-muted)" }}
           >
             Real teams, real outcomes — measured after adopting a shared color
-            system.
+            palette.
           </p>
         </div>
 

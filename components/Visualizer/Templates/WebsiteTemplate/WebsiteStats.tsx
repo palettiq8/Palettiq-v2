@@ -33,7 +33,7 @@ export function WebsiteStats() {
             className="text-2xl font-bold tracking-tight @lg:text-3xl"
             style={{ color: "var(--viz-on-primary)" }}
           >
-            A system that pays for itself
+            Consistency that pays for itself
           </h2>
 
           <p

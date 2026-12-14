@@ -25,7 +25,7 @@ const inter = Inter({
 
 const siteTitle = "Color Palette Discovery & Visualization | Palettiq";
 const siteDescription =
-  "Explore color palettes by color, mood, style, industry, and more. Go beyond swatches with advanced, interactive visualization in real interfaces.";
+  "Palettiq lets you discover color palettes and preview them in website, dashboard, e-commerce, and mobile app layouts to see how the colors work in real designs.";
 
 const siteStructuredData = {
   "@context": "https://schema.org",

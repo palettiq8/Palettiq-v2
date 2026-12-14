@@ -10,7 +10,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "The contrast-aware tokens are the quiet hero. Accessibility stopped being a last-minute scramble.",
+      "The contrast-aware colors are the quiet hero. Accessibility stopped being a last-minute scramble.",
     name: "Michael Chen",
     role: "Frontend Lead, Vertex",
     initials: "MC",

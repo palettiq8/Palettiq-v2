@@ -29,7 +29,7 @@ export function WebsiteCta() {
           style={{ color: "var(--viz-on-primary)", opacity: 0.85 }}
         >
           Preview your colors in a real interface, tune every role, and ship a
-          design system your team can trust.
+          product your team can trust.
         </p>
 
         <span

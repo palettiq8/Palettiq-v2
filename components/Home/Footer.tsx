@@ -111,8 +111,7 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold">Follow us</h3>
             <p className="mt-5 text-sm leading-6 text-muted-foreground">
-              Inspiring color palettes, brought to life through interactive
-              visualization.
+              Find Palettiq on social.
             </p>
 
             <div className="mt-4 flex items-center gap-1">

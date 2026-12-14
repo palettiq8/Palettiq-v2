@@ -19,6 +19,7 @@ interface VisualizerPageProps {
 export async function generateMetadata({
   params,
 }: VisualizerPageProps): Promise<Metadata> {
+  await connection();
   const { palette: paletteParam } = await params;
   const parsed = parsePaletteParam(paletteParam);
 

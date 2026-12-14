@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import { ImageResponse } from "next/og";
 
 import { fetchPaletteById } from "@/lib/queries/palette-details";
@@ -7,6 +10,16 @@ export const size = {
   width: 1200,
   height: 630,
 };
+
+let logoDataUri: Promise<string> | null = null;
+
+function getLogoDataUri() {
+  logoDataUri ??= readFile(path.join(process.cwd(), "public/logo.svg")).then(
+    (file) => `data:image/svg+xml;base64,${file.toString("base64")}`,
+  );
+
+  return logoDataUri;
+}
 
 export const contentType = "image/png";
 
@@ -37,6 +50,8 @@ export async function GET(
   }
 
   try {
+    const logoSrc = await getLogoDataUri();
+
     const image = new ImageResponse(
       <div
         style={{
@@ -51,26 +66,7 @@ export async function GET(
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-          <div
-            style={{
-              width: "44px",
-              height: "44px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: "14px",
-              background: "#8200DB",
-            }}
-          >
-            <div
-              style={{
-                width: "16px",
-                height: "16px",
-                borderRadius: "999px",
-                background: "#F8F7F4",
-              }}
-            />
-          </div>
+          <img src={logoSrc} alt="" width={44} height={44} />
 
           <div
             style={{
@@ -128,7 +124,9 @@ export async function GET(
             fontSize: "22px",
           }}
         >
-          <span>{palette.identity.tagline ?? "Discover inspiring color palettes"}</span>
+          <span>
+            {palette.identity.tagline ?? "Discover inspiring color palettes"}
+          </span>
           <span>palettiq.net</span>
         </div>
       </div>,
