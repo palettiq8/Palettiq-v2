@@ -67,6 +67,39 @@ export function usePaletteVisualizer(palette: Palette) {
     return next;
   }, [autoMapping.sources, overrides]);
 
+  function shuffleColors() {
+    const pool = paletteColors
+      .map((color) => color.hex)
+      .filter((hex): hex is string => Boolean(hex));
+
+    if (pool.length < 2) return;
+
+    const shuffled = [...pool];
+
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] = [
+        shuffled[swapIndex],
+        shuffled[index],
+      ];
+    }
+
+    const roles: ColorRole[] = ["primary", "secondary", "accent"];
+    const next: Partial<ColorMapping> = {};
+
+    for (const [index, role] of roles.entries()) {
+      next[role] = shuffled[index % shuffled.length];
+    }
+
+    if (roles.every((role) => next[role] === colors[role])) {
+      next.primary = shuffled[1] ?? shuffled[0];
+      next.secondary = shuffled[2] ?? shuffled[0];
+      next.accent = shuffled[0];
+    }
+
+    dispatch({ type: "setRoleColors", colors: next });
+  }
+
   const hasManual = Object.keys(overrides).length > 0;
   const canUndo = history.past.length > 0;
   const canRedo = history.future.length > 0;
@@ -94,6 +127,7 @@ export function usePaletteVisualizer(palette: Palette) {
     setViewport,
     setRoleColor: (role: ColorRole, hex: string) =>
       dispatch({ type: "setRoleColor", role, hex }),
+    shuffleColors,
     resetRole: (role: ColorRole) => dispatch({ type: "resetRole", role }),
     resetAll: () => dispatch({ type: "resetAllOverrides" }),
     undo: () => dispatch({ type: "undo" }),

@@ -1,5 +1,6 @@
 import { normalizeHex } from "./color-utils";
 import type {
+  ColorMapping,
   ColorRole,
   TemplateType,
   ThemeMode,
@@ -14,6 +15,7 @@ const MAX_HISTORY = 50;
 
 export type VisualizerAction =
   | { type: "setRoleColor"; role: ColorRole; hex: string }
+  | { type: "setRoleColors"; colors: Partial<ColorMapping> }
   | { type: "resetRole"; role: ColorRole }
   | { type: "resetAllOverrides" }
   | { type: "setTemplate"; template: TemplateType }
@@ -72,6 +74,20 @@ export function reducer(
         ...state.present,
         overrides: { ...state.present.overrides, [action.role]: hex },
       });
+    }
+
+    case "setRoleColors": {
+      const overrides = { ...state.present.overrides };
+
+      for (const [role, value] of Object.entries(action.colors)) {
+        const hex = value ? normalizeHex(value) : null;
+
+        if (hex) {
+          overrides[role as ColorRole] = hex;
+        }
+      }
+
+      return commit(state, { ...state.present, overrides });
     }
 
     case "resetRole": {
