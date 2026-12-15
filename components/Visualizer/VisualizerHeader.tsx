@@ -101,7 +101,11 @@ export function VisualizerHeader({
           <SlidersHorizontal />
         </Button>
 
-        <span className="hidden text-sm font-semibold md:inline">Palettiq</span>
+        <Link href={"/"}>
+          <span className="hidden text-sm font-semibold md:inline">
+            Palettiq
+          </span>
+        </Link>
         <span className="hidden text-muted-foreground md:inline">/</span>
 
         <span className="truncate text-sm font-medium">

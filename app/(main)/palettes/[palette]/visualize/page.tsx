@@ -3,7 +3,10 @@ import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 
-import { fetchPaletteById } from "@/lib/queries/palette-details";
+import {
+  fetchPaletteById,
+  fetchRandomPalettePool,
+} from "@/lib/queries/palette-details";
 import { createPageMetadata } from "@/lib/seo";
 import {
   getPaletteVisualizeHref,
@@ -75,5 +78,20 @@ async function VisualizerContent({ params }: VisualizerPageProps) {
     permanentRedirect(getPaletteVisualizeHref(id, canonicalSlug));
   }
 
-  return <PaletteVisualizer palette={palette} />;
+  const randomPalettes = await fetchRandomPalettePool(8, palette.id).catch(
+    (error) => {
+      console.error(
+        `[visualizer] Failed to load random palettes for palette ${palette.id}`,
+        error,
+      );
+      return [];
+    },
+  );
+
+  return (
+    <PaletteVisualizer
+      palette={palette}
+      initialRandomPalettes={randomPalettes}
+    />
+  );
 }

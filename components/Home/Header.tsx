@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import {
   BookmarkIcon,
+  Eye,
   LogOutIcon,
   Menu,
   MessageSquareWarning,
@@ -156,6 +157,10 @@ export default function Header() {
             <Button variant={"ghost"}>Palettes</Button>
           </Link>
 
+          <Link href={"/visualizer"} className="hidden xl:inline-flex">
+            <Button variant={"ghost"}>Visualizer</Button>
+          </Link>
+
           <div className="hidden lg:inline-flex">
             <ThemeToggle />
           </div>
@@ -252,6 +257,15 @@ function MobileMenu({
             <span className="flex-1">Palettes</span>
           </Link>
 
+          <Link
+            href="/visualizer"
+            onClick={closeMenu}
+            className={menuRowClassName}
+          >
+            <Eye className="size-4 shrink-0" />
+            <span className="flex-1">Visualizer</span>
+          </Link>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -293,9 +307,7 @@ function MobileMenu({
             {isAuthenticated && user ? (
               <Button
                 nativeButton={false}
-                render={
-                  <Link href={`/a/${user.id}`} onClick={closeMenu} />
-                }
+                render={<Link href={`/a/${user.id}`} onClick={closeMenu} />}
               >
                 <User2Icon />
                 Account

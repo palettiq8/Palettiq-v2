@@ -1,13 +1,9 @@
 "use client";
 
-import { Dices, Loader2, Shuffle } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
+import { Dices, Shuffle } from "lucide-react";
 
-import { getRandomPaletteAction } from "@/app/actions/palettes";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import type { Palette } from "@/lib/types";
 import type {
   ColorMapping,
   ColorRole,
@@ -26,7 +22,6 @@ import { ViewportSelector } from "./Controls/ViewportSelector";
 
 interface VisualizerSidebarProps {
   className?: string;
-  paletteId: number;
   colors: ColorMapping;
   sources: RoleSources;
   origins: Record<ColorRole, MappedColorOrigin>;
@@ -39,7 +34,8 @@ interface VisualizerSidebarProps {
   onResetRole: (role: ColorRole) => void;
   onResetAll: () => void;
   onShuffleColors: () => void;
-  onPaletteChange: (palette: Palette) => void;
+  canRandomPalette: boolean;
+  onRandomPalette: () => void;
   onTemplateChange: (template: TemplateType) => void;
   onThemeChange: (theme: ThemeMode) => void;
   onViewportChange: (viewport: ViewportSize) => void;
@@ -47,7 +43,6 @@ interface VisualizerSidebarProps {
 
 export function VisualizerSidebar({
   className,
-  paletteId,
   colors,
   sources,
   origins,
@@ -60,40 +55,14 @@ export function VisualizerSidebar({
   onResetRole,
   onResetAll,
   onShuffleColors,
-  onPaletteChange,
+  canRandomPalette,
+  onRandomPalette,
   onTemplateChange,
   onThemeChange,
   onViewportChange,
 }: VisualizerSidebarProps) {
-  const [isLoadingRandom, setIsLoadingRandom] = useState(false);
   const canShuffle =
     paletteColors.filter((color) => Boolean(color.hex)).length > 1;
-
-  async function handleRandomPalette() {
-    if (isLoadingRandom) return;
-
-    setIsLoadingRandom(true);
-
-    try {
-      const palette = await getRandomPaletteAction(paletteId);
-
-      if (!palette) {
-        toast("No other published palette is available.");
-        return;
-      }
-
-      if (palette.id === paletteId) {
-        toast("You are viewing the only published palette.");
-        return;
-      }
-
-      onPaletteChange(palette);
-    } catch {
-      toast.error("Could not load a random palette. Try again.");
-    } finally {
-      setIsLoadingRandom(false);
-    }
-  }
 
   return (
     <aside
@@ -131,18 +100,13 @@ export function VisualizerSidebar({
             <Button
               variant="outline"
               className="w-full gap-1.5 px-2"
-              disabled={isLoadingRandom}
-              onClick={handleRandomPalette}
-              aria-busy={isLoadingRandom}
+              disabled={!canRandomPalette}
+              onClick={onRandomPalette}
               aria-label="Load a random published palette"
               title="Load a random published palette"
             >
-              {isLoadingRandom ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Dices className="size-4" />
-              )}
-              {isLoadingRandom ? "Loading" : "Random"}
+              <Dices className="size-4" />
+              Random
             </Button>
           </div>
 

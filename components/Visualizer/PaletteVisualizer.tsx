@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
+import { getRandomPalettePoolAction } from "@/app/actions/palettes";
 import type { Palette } from "@/lib/types";
 import { getPaletteVisualizeHref } from "@/lib/utils/palette-route";
 
@@ -12,17 +13,44 @@ import { VisualizerSidebar } from "./VisualizerSidebar";
 
 interface PaletteVisualizerProps {
   palette: Palette;
+  initialRandomPalettes?: Palette[];
 }
 
-export function PaletteVisualizer({ palette }: PaletteVisualizerProps) {
-  const [activePalette, setActivePalette] = useState(palette);
+interface PaletteHistory {
+  past: Palette[];
+  present: Palette;
+  future: Palette[];
+}
 
-  function handlePaletteChange(nextPalette: Palette) {
+const MAX_PALETTE_HISTORY = 30;
+const RANDOM_POOL_SIZE = 8;
+
+function isDifferentPalette(candidate: Palette, palette: Palette) {
+  return candidate.id !== palette.id;
+}
+
+export function PaletteVisualizer({
+  palette,
+  initialRandomPalettes = [],
+}: PaletteVisualizerProps) {
+  const [paletteHistory, setPaletteHistory] = useState<PaletteHistory>({
+    past: [],
+    present: palette,
+    future: [],
+  });
+  const [randomPool, setRandomPool] = useState<Palette[]>(() =>
+    initialRandomPalettes.filter((candidate) =>
+      isDifferentPalette(candidate, palette),
+    ),
+  );
+  const isRefilling = useRef(false);
+
+  const activePalette = paletteHistory.present;
+
+  function syncUrl(nextPalette: Palette) {
     const slug = nextPalette.identity?.slug;
 
     if (!slug) return;
-
-    setActivePalette(nextPalette);
 
     window.history.replaceState(
       window.history.state,
@@ -32,35 +60,144 @@ export function PaletteVisualizer({ palette }: PaletteVisualizerProps) {
     document.title = `${nextPalette.identity?.name ?? "Palette"} Palette Visualizer | Palettiq`;
   }
 
+  function refillRandomPool(excludePaletteId: number) {
+    if (isRefilling.current) return;
+
+    isRefilling.current = true;
+
+    getRandomPalettePoolAction(RANDOM_POOL_SIZE, excludePaletteId)
+      .then((palettes) => {
+        setRandomPool((current) => {
+          const ids = new Set(current.map((item) => item.id));
+
+          return [
+            ...current,
+            ...palettes.filter(
+              (item) => item.id !== excludePaletteId && !ids.has(item.id),
+            ),
+          ].slice(0, RANDOM_POOL_SIZE * 2);
+        });
+      })
+      .catch(() => {
+        // Keep the current pool; the next click can retry the refill.
+      })
+      .finally(() => {
+        isRefilling.current = false;
+      });
+  }
+
+  function handleRandomPalette() {
+    const candidates = randomPool.filter(
+      (candidate) => candidate.id !== activePalette.id,
+    );
+
+    if (candidates.length === 0) return;
+
+    const nextPalette =
+      candidates[Math.floor(Math.random() * candidates.length)];
+
+    setRandomPool((current) =>
+      current.filter((item) => item.id !== nextPalette.id),
+    );
+    setPaletteHistory((current) => ({
+      past: [...current.past, current.present].slice(-MAX_PALETTE_HISTORY),
+      present: nextPalette,
+      future: [],
+    }));
+    syncUrl(nextPalette);
+    refillRandomPool(nextPalette.id);
+  }
+
+  function undoPalette() {
+    if (paletteHistory.past.length === 0) return;
+
+    const previous = paletteHistory.past[paletteHistory.past.length - 1];
+
+    setPaletteHistory({
+      past: paletteHistory.past.slice(0, -1),
+      present: previous,
+      future: [paletteHistory.present, ...paletteHistory.future],
+    });
+    syncUrl(previous);
+  }
+
+  function redoPalette() {
+    if (paletteHistory.future.length === 0) return;
+
+    const next = paletteHistory.future[0];
+
+    setPaletteHistory({
+      past: [...paletteHistory.past, paletteHistory.present],
+      present: next,
+      future: paletteHistory.future.slice(1),
+    });
+    syncUrl(next);
+  }
+
   return (
     <PaletteVisualizerSession
       key={activePalette.id}
       palette={activePalette}
-      onPaletteChange={handlePaletteChange}
+      canRandomPalette={randomPool.some(
+        (candidate) => candidate.id !== activePalette.id,
+      )}
+      canUndoPalette={paletteHistory.past.length > 0}
+      canRedoPalette={paletteHistory.future.length > 0}
+      onRandomPalette={handleRandomPalette}
+      onUndoPalette={undoPalette}
+      onRedoPalette={redoPalette}
     />
   );
 }
 
 interface PaletteVisualizerSessionProps {
   palette: Palette;
-  onPaletteChange: (palette: Palette) => void;
+  canRandomPalette: boolean;
+  canUndoPalette: boolean;
+  canRedoPalette: boolean;
+  onRandomPalette: () => void;
+  onUndoPalette: () => void;
+  onRedoPalette: () => void;
 }
 
 function PaletteVisualizerSession({
   palette,
-  onPaletteChange,
+  canRandomPalette,
+  canUndoPalette,
+  canRedoPalette,
+  onRandomPalette,
+  onUndoPalette,
+  onRedoPalette,
 }: PaletteVisualizerSessionProps) {
   const visualizer = usePaletteVisualizer(palette);
   const [controlsOpen, setControlsOpen] = useState(false);
+
+  function handleUndo() {
+    if (visualizer.canUndo) {
+      visualizer.undo();
+      return;
+    }
+
+    onUndoPalette();
+  }
+
+  function handleRedo() {
+    if (visualizer.canRedo) {
+      visualizer.redo();
+      return;
+    }
+
+    onRedoPalette();
+  }
 
   return (
     <div className="flex h-svh flex-col overflow-hidden bg-muted/20">
       <VisualizerHeader
         palette={palette}
-        canUndo={visualizer.canUndo}
-        canRedo={visualizer.canRedo}
-        onUndo={visualizer.undo}
-        onRedo={visualizer.redo}
+        canUndo={visualizer.canUndo || canUndoPalette}
+        canRedo={visualizer.canRedo || canRedoPalette}
+        onUndo={handleUndo}
+        onRedo={handleRedo}
         canReset={visualizer.hasChanges}
         onReset={visualizer.resetVisualizer}
         controlsOpen={controlsOpen}
@@ -70,7 +207,6 @@ function PaletteVisualizerSession({
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <VisualizerSidebar
           className={`${controlsOpen ? "block" : "hidden"} lg:block`}
-          paletteId={palette.id}
           colors={visualizer.colors}
           sources={visualizer.sources}
           origins={visualizer.origins}
@@ -83,7 +219,8 @@ function PaletteVisualizerSession({
           onResetRole={visualizer.resetRole}
           onResetAll={visualizer.resetAll}
           onShuffleColors={visualizer.shuffleColors}
-          onPaletteChange={onPaletteChange}
+          canRandomPalette={canRandomPalette}
+          onRandomPalette={onRandomPalette}
           onTemplateChange={visualizer.setTemplate}
           onThemeChange={visualizer.setTheme}
           onViewportChange={visualizer.setViewport}
