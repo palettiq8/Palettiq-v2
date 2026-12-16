@@ -7,6 +7,7 @@ import {
   fetchPaletteById,
   fetchSimilarPalettes,
 } from "@/lib/queries/palette-details";
+import type { PaletteDetailData } from "@/lib/types";
 import { createPageMetadata, SITE_URL } from "@/lib/seo";
 import { parsePaletteParam } from "@/lib/utils/palette-route";
 
@@ -111,6 +112,25 @@ async function PaletteDetailsContent({ params }: PaletteDetailsPageProps) {
     paletteData.identity.short_description ??
     `${paletteData.identity.name} is a color palette on Palettiq.`;
 
+  const paletteForClient: PaletteDetailData = {
+    id: paletteData.id,
+    is_free: paletteData.is_free,
+    creation_method: paletteData.creation_method,
+    inspiration_sources: paletteData.inspiration_sources,
+    identity: paletteData.identity
+      ? {
+          name: paletteData.identity.name,
+          slug: paletteData.identity.slug,
+          short_description: paletteData.identity.short_description,
+          long_description: paletteData.identity.long_description,
+          tagline: paletteData.identity.tagline,
+          author: paletteData.identity.author,
+          best_for: paletteData.identity.best_for,
+        }
+      : null,
+    colors: paletteData.colors,
+  };
+
   const paletteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -137,7 +157,7 @@ async function PaletteDetailsContent({ params }: PaletteDetailsPageProps) {
           ),
         }}
       />
-      <PaletteHero palette={paletteData} />
+      <PaletteHero palette={paletteForClient} />
       <PaletteColorBreakdown colors={paletteData.colors} />
       <PaletteAbout identity={paletteData.identity} />
       <PaletteCharacteristics filters={paletteData.filters} />

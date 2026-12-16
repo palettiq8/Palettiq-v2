@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { Palette } from "@/lib/types";
+import type { PaletteActionData } from "@/lib/types";
 
 export type PaletteAction =
   | "quick-view"
@@ -11,7 +11,7 @@ export type PaletteAction =
   | "visualize";
 
 interface PaletteActionsContextValue {
-  palettes: Palette[];
+  palettes: PaletteActionData[];
   activePaletteId: number | null;
   activeAction: PaletteAction | null;
   openPaletteAction: (paletteId: number, action: PaletteAction) => void;

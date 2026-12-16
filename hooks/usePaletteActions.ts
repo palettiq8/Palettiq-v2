@@ -35,7 +35,7 @@ export function usePaletteActions(
     } = await supabase.auth.getSession();
 
     if (error) {
-      toast.error(error.message);
+      toast.error("Unable to verify your session. Please try again.");
       return false;
     }
 

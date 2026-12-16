@@ -2,6 +2,10 @@
 
 import { createClient as createSupabaseAdminClient } from "@supabase/supabase-js";
 
+import {
+  EnvironmentConfigError,
+} from "@/lib/config/public-env";
+import { getSupabaseAdminConfig } from "@/lib/config/server-env";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/database.types";
 
@@ -24,11 +28,17 @@ export async function deleteAccount(): Promise<DeleteAccountResult> {
     };
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const secretKey = process.env.SUPABASE_SECRET_KEY;
+  let adminConfig: { supabaseUrl: string; secretKey: string };
 
-  if (!supabaseUrl || !secretKey) {
-    console.error("Account deletion is missing Supabase admin credentials.");
+  try {
+    adminConfig = getSupabaseAdminConfig();
+  } catch (error) {
+    console.error(
+      "Account deletion configuration is unavailable:",
+      error instanceof EnvironmentConfigError
+        ? error.message
+        : "Invalid Supabase admin configuration.",
+    );
 
     return {
       success: false,
@@ -36,12 +46,16 @@ export async function deleteAccount(): Promise<DeleteAccountResult> {
     };
   }
 
-  const admin = createSupabaseAdminClient<Database>(supabaseUrl, secretKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
+  const admin = createSupabaseAdminClient<Database>(
+    adminConfig.supabaseUrl,
+    adminConfig.secretKey,
+    {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
     },
-  });
+  );
 
   const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
 

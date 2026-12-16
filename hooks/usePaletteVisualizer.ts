@@ -2,7 +2,7 @@
 
 import { useMemo, useReducer, useState } from "react";
 
-import type { Palette } from "@/lib/types";
+import type { VisualizerPalette } from "@/lib/types";
 import type {
   ColorMapping,
   ColorRole,
@@ -23,7 +23,7 @@ import {
 
 const DEFAULT_VIEWPORT: ViewportSize = "desktop";
 
-export function usePaletteVisualizer(palette: Palette) {
+export function usePaletteVisualizer(palette: VisualizerPalette) {
   const [history, dispatch] = useReducer(
     reducer,
     undefined,

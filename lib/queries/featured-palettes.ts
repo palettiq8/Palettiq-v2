@@ -3,6 +3,10 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 
 import {
+  EnvironmentConfigError,
+  getPublicSupabaseConfig,
+} from "@/lib/config/public-env";
+import {
   getUtcDateKey,
   selectDailyFeaturedPalettes,
   type FeaturedPaletteCandidate,
@@ -29,11 +33,19 @@ const CANDIDATE_SELECT =
 
 const getPublishedPaletteCandidates = unstable_cache(
   async (): Promise<FeaturedPaletteCandidate[]> => {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    let supabaseUrl: string;
+    let supabaseKey: string;
 
-    if (!supabaseUrl || !supabaseKey) {
-      console.error("[featured-palettes] Missing Supabase configuration");
+    try {
+      ({ url: supabaseUrl, publishableKey: supabaseKey } =
+        getPublicSupabaseConfig());
+    } catch (error) {
+      console.error(
+        "[featured-palettes]",
+        error instanceof EnvironmentConfigError
+          ? error.message
+          : "Supabase configuration is invalid.",
+      );
       return [];
     }
 

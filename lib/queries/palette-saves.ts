@@ -1,4 +1,11 @@
 import { createClient } from "@/lib/supabase/client";
+import {
+  PALETTE_CARD_SELECT,
+  PALETTE_CARD_SELECT_WITH_STATUS,
+  mapPaletteCardRow,
+} from "@/lib/queries/palette-selections";
+import type { PaletteCardData } from "@/lib/types";
+import { isPositiveSafeInteger } from "@/lib/utils/account-validation";
 
 interface SavePaletteToProjectsParams {
   paletteId: number;
@@ -31,16 +38,43 @@ export async function savePaletteToProjects({
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     throw new Error("You must be logged in to save palettes.");
+  }
+
+  if (!isPositiveSafeInteger(paletteId)) {
+    throw new Error("Invalid palette ID.");
+  }
+
+  if (
+    !Array.isArray(projectIds) ||
+    !projectIds.every((projectId) => isPositiveSafeInteger(projectId))
+  ) {
+    throw new Error("Invalid project selection.");
   }
 
   const uniqueProjectIds = [...new Set(projectIds)];
 
   if (uniqueProjectIds.length === 0) {
     throw new Error("Please select at least one project.");
+  }
+
+  const { data: ownedProjects, error: ownershipError } = await supabase
+    .from("projects")
+    .select("id")
+    .eq("user_id", user.id)
+    .in("id", uniqueProjectIds);
+
+  if (ownershipError) {
+    throw new Error("Unable to verify selected projects. Please try again.");
+  }
+
+  if ((ownedProjects ?? []).length !== uniqueProjectIds.length) {
+    throw new Error("One or more selected projects are not available.");
   }
 
   const { data: existingSaves, error: checkError } = await supabase
@@ -50,7 +84,9 @@ export async function savePaletteToProjects({
     .eq("palette_id", paletteId)
     .in("project_id", uniqueProjectIds);
 
-  if (checkError) throw new Error(checkError.message);
+  if (checkError) {
+    throw new Error("Unable to check saved palettes. Please try again.");
+  }
 
   const existingProjectIds = new Set(
     (existingSaves ?? [])
@@ -67,7 +103,9 @@ export async function savePaletteToProjects({
       .eq("user_id", user.id)
       .in("id", [...existingProjectIds]);
 
-    if (projectsError) throw new Error(projectsError.message);
+    if (projectsError) {
+      throw new Error("Unable to load selected projects. Please try again.");
+    }
 
     alreadyAddedProjects = projects ?? [];
   }
@@ -87,7 +125,9 @@ export async function savePaletteToProjects({
       .from("palette_saves")
       .insert(newSaves);
 
-    if (insertError) throw new Error(insertError.message);
+    if (insertError) {
+      throw new Error("Unable to save palette to projects. Please try again.");
+    }
   }
 
   return {
@@ -104,7 +144,9 @@ export async function fetchNormalSavedPaletteIds() {
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) return [];
 
@@ -114,7 +156,9 @@ export async function fetchNormalSavedPaletteIds() {
     .eq("user_id", user.id)
     .is("project_id", null);
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    throw new Error("Unable to load saved palettes. Please try again.");
+  }
 
   return (data ?? []).map((item) => item.palette_id);
 }
@@ -127,7 +171,9 @@ export async function fetchRecentNormalSavedPalettes() {
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
   if (!user) return [];
 
   const { data, error } = await supabase
@@ -135,12 +181,7 @@ export async function fetchRecentNormalSavedPalettes() {
     .select(
       `
       created_at,
-      palette:palettes(
-        *,
-        identity:palette_identities(*),
-        colors:palette_colors(*),
-        stats:palette_stats(*)
-      )
+      palette:palettes(${PALETTE_CARD_SELECT_WITH_STATUS})
     `,
     )
     .eq("user_id", user.id)
@@ -148,19 +189,14 @@ export async function fetchRecentNormalSavedPalettes() {
     .order("created_at", { ascending: false })
     .limit(4);
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    throw new Error("Unable to load saved palettes. Please try again.");
+  }
 
   return (data ?? []).flatMap(({ palette }) => {
     if (!palette || palette.status !== "published") return [];
 
-    return [
-      {
-        ...palette,
-        colors: [...(palette.colors ?? [])].sort(
-          (a, b) => (a.position ?? 0) - (b.position ?? 0),
-        ),
-      },
-    ];
+    return [mapPaletteCardRow(palette)];
   });
 }
 
@@ -168,6 +204,10 @@ export async function setNormalPaletteSave({
   paletteId,
   isSaved,
 }: SetNormalPaletteSaveParams) {
+  if (!isPositiveSafeInteger(paletteId) || typeof isSaved !== "boolean") {
+    throw new Error("Invalid palette save request.");
+  }
+
   const supabase = createClient();
 
   const {
@@ -175,7 +215,9 @@ export async function setNormalPaletteSave({
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     throw new Error("You must be logged in to save palettes.");
@@ -189,7 +231,7 @@ export async function setNormalPaletteSave({
     });
 
     if (error && error.code !== "23505") {
-      throw new Error(error.message);
+      throw new Error("Unable to save palette. Please try again.");
     }
   } else {
     const { error } = await supabase
@@ -199,7 +241,9 @@ export async function setNormalPaletteSave({
       .eq("palette_id", paletteId)
       .is("project_id", null);
 
-    if (error) throw new Error(error.message);
+    if (error) {
+      throw new Error("Unable to remove saved palette. Please try again.");
+    }
   }
 
   return { paletteId, isSaved };
@@ -221,7 +265,9 @@ export async function fetchNormalSavedPalettes({
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     return { palettes: [], totalCount: 0 };
@@ -243,7 +289,9 @@ export async function fetchNormalSavedPalettes({
     .order("palette_id", { ascending: false })
     .range(from, to);
 
-  if (savesError) throw new Error(savesError.message);
+  if (savesError) {
+    throw new Error("Unable to load saved palettes. Please try again.");
+  }
 
   const totalCount = count ?? 0;
   const paletteIds = (savedItems ?? []).map((item) => item.palette_id);
@@ -254,31 +302,16 @@ export async function fetchNormalSavedPalettes({
 
   const { data, error } = await supabase
     .from("palettes")
-    .select(
-      `
-      *,
-      identity:palette_identities(*),
-      colors:palette_colors(*),
-      stats:palette_stats(*)
-    `,
-    )
+    .select(PALETTE_CARD_SELECT)
     .in("id", paletteIds)
     .eq("status", "published");
 
   if (error) {
-    throw new Error(`Failed to fetch saved palettes: ${error.message}`);
+    throw new Error("Unable to load saved palettes. Please try again.");
   }
 
-  const paletteMap = new Map(
-    (data ?? []).map((palette) => [
-      palette.id,
-      {
-        ...palette,
-        colors: [...(palette.colors ?? [])].sort(
-          (a, b) => (a.position ?? 0) - (b.position ?? 0),
-        ),
-      },
-    ]),
+  const paletteMap = new Map<number, PaletteCardData>(
+    (data ?? []).map((palette) => [palette.id, mapPaletteCardRow(palette)]),
   );
 
   const palettes = paletteIds
@@ -306,7 +339,9 @@ export async function fetchProjectPalettes({
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     return { palettes: [], totalCount: 0 };
@@ -328,7 +363,9 @@ export async function fetchProjectPalettes({
     .order("palette_id", { ascending: false })
     .range(from, to);
 
-  if (savesError) throw new Error(savesError.message);
+  if (savesError) {
+    throw new Error("Unable to load saved palettes. Please try again.");
+  }
 
   const totalCount = count ?? 0;
   const paletteIds = (savedItems ?? []).map((item) => item.palette_id);
@@ -339,31 +376,16 @@ export async function fetchProjectPalettes({
 
   const { data, error } = await supabase
     .from("palettes")
-    .select(
-      `
-      *,
-      identity:palette_identities(*),
-      colors:palette_colors(*),
-      stats:palette_stats(*)
-    `,
-    )
+    .select(PALETTE_CARD_SELECT)
     .in("id", paletteIds)
     .eq("status", "published");
 
   if (error) {
-    throw new Error(`Failed to fetch project palettes: ${error.message}`);
+    throw new Error("Unable to load project palettes. Please try again.");
   }
 
-  const paletteMap = new Map(
-    (data ?? []).map((palette) => [
-      palette.id,
-      {
-        ...palette,
-        colors: [...(palette.colors ?? [])].sort(
-          (a, b) => (a.position ?? 0) - (b.position ?? 0),
-        ),
-      },
-    ]),
+  const paletteMap = new Map<number, PaletteCardData>(
+    (data ?? []).map((palette) => [palette.id, mapPaletteCardRow(palette)]),
   );
 
   const palettes = paletteIds
@@ -382,6 +404,13 @@ export async function removePaletteFromProject({
   paletteId,
   projectId,
 }: RemovePaletteFromProjectParams) {
+  if (
+    !isPositiveSafeInteger(paletteId) ||
+    !isPositiveSafeInteger(projectId)
+  ) {
+    throw new Error("Invalid project palette request.");
+  }
+
   const supabase = createClient();
 
   const {
@@ -389,7 +418,9 @@ export async function removePaletteFromProject({
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     throw new Error("You must be logged in to remove palettes.");
@@ -403,7 +434,7 @@ export async function removePaletteFromProject({
     .eq("project_id", projectId);
 
   if (error) {
-    throw new Error(`Failed to remove palette from project: ${error.message}`);
+    throw new Error("Unable to remove palette from project. Please try again.");
   }
 
   return { paletteId, projectId };
@@ -411,6 +442,10 @@ export async function removePaletteFromProject({
 
 
 export async function deleteAllPalettesFromProject(projectId: number) {
+  if (!isPositiveSafeInteger(projectId)) {
+    throw new Error("Invalid project ID.");
+  }
+
   const supabase = createClient();
 
   const {
@@ -418,7 +453,9 @@ export async function deleteAllPalettesFromProject(projectId: number) {
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     throw new Error("You must be logged in to delete project palettes.");
@@ -431,7 +468,7 @@ export async function deleteAllPalettesFromProject(projectId: number) {
     .eq("project_id", projectId);
 
   if (error) {
-    throw new Error(`Failed to delete project palettes: ${error.message}`);
+    throw new Error("Unable to remove project palettes. Please try again.");
   }
 
   return { projectId };

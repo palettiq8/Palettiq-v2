@@ -36,7 +36,7 @@ export default function Page() {
         <MetadataRuntime />
       </Suspense>
 
-      <header className="w-full px-4 pt-6 sm:px-6">
+      <header className="w-full px-4 pt-6">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-4xl leading-11">
           Discover color palettes
         </h1>

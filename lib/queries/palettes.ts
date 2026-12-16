@@ -1,4 +1,9 @@
 import { createClient } from "@/lib/supabase/client";
+import {
+  PALETTE_CARD_SELECT,
+  mapPaletteCardRow,
+} from "@/lib/queries/palette-selections";
+import type { PaletteCardData } from "@/lib/types";
 import type { SortValue } from "@/store/usePalettesExploreStore";
 
 type PaletteQueryFilters = Record<string, string[]>;
@@ -47,14 +52,7 @@ export async function fetchPalettes({
 
   const { data, error } = await supabase
     .from("palettes")
-    .select(
-      `
-      *,
-      identity:palette_identities(*),
-      colors:palette_colors(*),
-      stats:palette_stats(*)
-    `,
-    )
+    .select(PALETTE_CARD_SELECT)
     .in("id", paletteIds)
     .eq("status", "published");
 
@@ -62,16 +60,8 @@ export async function fetchPalettes({
     throw new Error(`Failed to fetch palette details: ${error.message}`);
   }
 
-  const paletteMap = new Map(
-    (data ?? []).map((palette) => [
-      palette.id,
-      {
-        ...palette,
-        colors: [...(palette.colors ?? [])].sort(
-          (a, b) => (a.position ?? 0) - (b.position ?? 0),
-        ),
-      },
-    ]),
+  const paletteMap = new Map<number, PaletteCardData>(
+    (data ?? []).map((palette) => [palette.id, mapPaletteCardRow(palette)]),
   );
 
   const palettes = paletteIds

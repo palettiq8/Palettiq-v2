@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { AccountSidebar } from "@/components/Account/AccountSidebar";
 import { AccountContent } from "@/components/Account/AccountContent";
-import { createClient } from "@/lib/supabase/server";
+import { requireAccountUser } from "@/lib/auth/account";
 
 export const metadata: Metadata = {
   title: "Account",
@@ -46,20 +45,7 @@ async function AccountLayoutContent({ children, params }: AccountLayoutProps) {
   await connection();
 
   const { userId } = await params;
-
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/");
-  }
-
-  if (user.id !== userId) {
-    redirect(`/a/${user.id}`);
-  }
+  const user = await requireAccountUser(userId);
 
   return (
     <div className="fixed inset-x-0 bottom-0 top-14 flex min-h-0 flex-col overflow-hidden lg:flex-row">
@@ -68,7 +54,7 @@ async function AccountLayoutContent({ children, params }: AccountLayoutProps) {
           <aside className="hidden h-full w-64 shrink-0 border-r bg-background lg:block" />
         }
       >
-        <AccountSidebar userId={userId} />
+        <AccountSidebar userId={user.id} />
       </Suspense>
 
       <AccountContent>{children}</AccountContent>

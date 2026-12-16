@@ -27,7 +27,7 @@ import TEMPERATURES from "@/lib/filters/temperatures";
 import THEMES from "@/lib/filters/themes";
 import TONES from "@/lib/filters/tones";
 import USE_CASES from "@/lib/filters/use_cases";
-import type { Palette } from "@/lib/types";
+import type { PaletteActionData } from "@/lib/types";
 
 export const PALETTE_FILTER_GROUPS = [
   {
@@ -139,8 +139,8 @@ interface PalettesExploreState {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
 
-  similarPalette: Palette | null;
-  setSimilarPalette: (palette: Palette | null) => void;
+  similarPalette: PaletteActionData | null;
+  setSimilarPalette: (palette: PaletteActionData | null) => void;
 
   toggleAndApplyFilter: (key: PaletteFilterKey, value: string) => void;
 

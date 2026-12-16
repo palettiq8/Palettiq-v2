@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-import type { Palette } from "@/lib/types";
+import type { PaletteDetailData } from "@/lib/types";
 import { useNormalSavedPalettes } from "@/hooks/queries/usePaletteSaves";
 import { useFavoritePalettes } from "@/hooks/queries/usePaletteFavorites";
 import { usePaletteActions } from "@/hooks/usePaletteActions";
@@ -16,7 +16,7 @@ import {
 import { PaletteActionsProvider } from "../PaletteActionsProvider";
 
 interface PaletteDetailsActionsProps {
-  palette: Palette;
+  palette: PaletteDetailData;
 }
 
 export function PaletteDetailsActions({ palette }: PaletteDetailsActionsProps) {

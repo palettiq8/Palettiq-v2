@@ -10,7 +10,7 @@ import {
   Send,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { submitFeedback } from "@/app/actions/feedback";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -60,9 +60,7 @@ interface FeedbackFormProps {
 
 export function FeedbackForm({ initialType }: FeedbackFormProps) {
   const [selectedType, setSelectedType] = useState<string>(() => {
-    const match = CATEGORIES.find(
-      (category) => category.type === initialType,
-    );
+    const match = CATEGORIES.find((category) => category.type === initialType);
 
     return match ? match.type : CATEGORIES[0].type;
   });
@@ -112,15 +110,14 @@ export function FeedbackForm({ initialType }: FeedbackFormProps) {
     setIsSubmitting(true);
 
     try {
-      const supabase = createClient();
-
-      const { error: insertError } = await supabase.from("feedbacks").insert({
+      const result = await submitFeedback({
         type: selectedCategory.type,
         message: trimmedMessage,
       });
 
-      if (insertError) {
-        throw insertError;
+      if (!result.success) {
+        setError(result.error);
+        return;
       }
 
       setIsSubmitted(true);

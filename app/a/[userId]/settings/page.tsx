@@ -1,11 +1,17 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import { requireAccountUser } from "@/lib/auth/account";
 import { AccountSettings } from "@/components/Account/AccountSettings";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function SettingsPage() {
+interface AccountSettingsPageProps {
+  params: Promise<{
+    userId: string;
+  }>;
+}
+
+export default function SettingsPage({ params }: AccountSettingsPageProps) {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6 sm:space-y-8">
       <div>
@@ -17,25 +23,22 @@ export default function SettingsPage() {
       </div>
 
       <Suspense fallback={<SettingsSkeleton />}>
-        <SettingsContent />
+        <SettingsContent params={params} />
       </Suspense>
     </div>
   );
 }
 
-async function SettingsContent() {
+async function SettingsContent({ params }: AccountSettingsPageProps) {
   await connection();
 
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { userId } = await params;
+  const user = await requireAccountUser(userId);
 
   return (
     <AccountSettings
-      email={user?.email ?? null}
-      emailVerified={Boolean(user?.email_confirmed_at)}
+      email={user.email ?? null}
+      emailVerified={Boolean(user.email_confirmed_at)}
     />
   );
 }

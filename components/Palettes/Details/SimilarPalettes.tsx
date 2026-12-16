@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 
-import type { Palette } from "@/lib/types";
+import type { PaletteCardData } from "@/lib/types";
 
 import { Button } from "@/components/ui/button";
 import { PaletteGrid } from "@/components/Palettes/PaletteGrid";
@@ -16,7 +16,7 @@ import { usePaletteActions } from "@/hooks/usePaletteActions";
 import { ArrowRight } from "lucide-react";
 
 interface SimilarPalettesProps {
-  palettes: Palette[];
+  palettes: PaletteCardData[];
 }
 
 export function SimilarPalettes({ palettes }: SimilarPalettesProps) {

@@ -27,7 +27,7 @@ export function AccountFavoritePalettes() {
 
   const { data: favoritePaletteIds = [] } = useFavoritePalettes();
 
-  const { data, isPending, isError, error } = usePaginatedFavoritePalettes(
+  const { data, isPending, isError } = usePaginatedFavoritePalettes(
     page,
     PAGE_SIZE,
   );
@@ -80,7 +80,7 @@ export function AccountFavoritePalettes() {
   if (isError && !data) {
     return (
       <p className="text-sm text-destructive">
-        Failed to load favorite palettes: {error.message}
+        Failed to load favorite palettes. Please try again.
       </p>
     );
   }

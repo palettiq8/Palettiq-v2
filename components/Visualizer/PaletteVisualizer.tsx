@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 import { getRandomPalettePoolAction } from "@/app/actions/palettes";
-import type { Palette } from "@/lib/types";
+import type { VisualizerPalette } from "@/lib/types";
 import { getPaletteVisualizeHref } from "@/lib/utils/palette-route";
 
 import { usePaletteVisualizer } from "@/hooks/usePaletteVisualizer";
@@ -12,20 +12,23 @@ import { VisualizerPreview } from "./VisualizerPreview";
 import { VisualizerSidebar } from "./VisualizerSidebar";
 
 interface PaletteVisualizerProps {
-  palette: Palette;
-  initialRandomPalettes?: Palette[];
+  palette: VisualizerPalette;
+  initialRandomPalettes?: VisualizerPalette[];
 }
 
 interface PaletteHistory {
-  past: Palette[];
-  present: Palette;
-  future: Palette[];
+  past: VisualizerPalette[];
+  present: VisualizerPalette;
+  future: VisualizerPalette[];
 }
 
 const MAX_PALETTE_HISTORY = 30;
 const RANDOM_POOL_SIZE = 8;
 
-function isDifferentPalette(candidate: Palette, palette: Palette) {
+function isDifferentPalette(
+  candidate: VisualizerPalette,
+  palette: VisualizerPalette,
+) {
   return candidate.id !== palette.id;
 }
 
@@ -38,7 +41,7 @@ export function PaletteVisualizer({
     present: palette,
     future: [],
   });
-  const [randomPool, setRandomPool] = useState<Palette[]>(() =>
+  const [randomPool, setRandomPool] = useState<VisualizerPalette[]>(() =>
     initialRandomPalettes.filter((candidate) =>
       isDifferentPalette(candidate, palette),
     ),
@@ -47,7 +50,7 @@ export function PaletteVisualizer({
 
   const activePalette = paletteHistory.present;
 
-  function syncUrl(nextPalette: Palette) {
+  function syncUrl(nextPalette: VisualizerPalette) {
     const slug = nextPalette.identity?.slug;
 
     if (!slug) return;
@@ -151,7 +154,7 @@ export function PaletteVisualizer({
 }
 
 interface PaletteVisualizerSessionProps {
-  palette: Palette;
+  palette: VisualizerPalette;
   canRandomPalette: boolean;
   canUndoPalette: boolean;
   canRedoPalette: boolean;

@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import {
+  ProjectActionError,
   useCreateProject,
   useUpdateProject,
 } from "@/hooks/queries/useProjects";
@@ -103,9 +104,11 @@ export default function CreateProjectDialog({
       onOpenChange(false);
     } catch (error) {
       toast.error(
-        error instanceof Error
+        error instanceof ProjectActionError
           ? error.message
-          : `Failed to ${isEditing ? "update" : "create"} project.`,
+          : isEditing
+            ? "Unable to update project. Please try again."
+            : "Unable to create project. Please try again.",
       );
     }
   }

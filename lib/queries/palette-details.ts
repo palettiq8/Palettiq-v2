@@ -1,29 +1,29 @@
 import "server-only";
 
-import type { Palette } from "@/lib/types";
+import type {
+  PaletteCardData,
+  PaletteDetailServerData,
+  VisualizerPalette,
+} from "@/lib/types";
 
+import {
+  PALETTE_CARD_SELECT,
+  PALETTE_DETAIL_SELECT,
+  VISUALIZER_PALETTE_SELECT,
+  mapPaletteCardRow,
+  mapVisualizerPaletteRow,
+} from "@/lib/queries/palette-selections";
 import { createClient } from "@/lib/supabase/server";
+import { parseRandomPalettePoolInput } from "@/lib/utils/random-palette-pool";
 
-const RANDOM_PALETTE_SELECT = `
-  *,
-  identity:palette_identities(*),
-  colors:palette_colors(*),
-  stats:palette_stats(*)
-`;
-
-export async function fetchPaletteById(id: number) {
+export async function fetchPaletteById(
+  id: number,
+): Promise<PaletteDetailServerData | null> {
   const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("palettes")
-    .select(
-      `
-      *,
-      identity:palette_identities(*),
-      colors:palette_colors(*),
-      stats:palette_stats(*)
-    `,
-    )
+    .select(PALETTE_DETAIL_SELECT)
     .eq("id", id)
     .eq("status", "published")
     .maybeSingle();
@@ -35,14 +35,59 @@ export async function fetchPaletteById(id: number) {
   if (!data) return null;
 
   return {
-    ...data,
-    colors: [...(data.colors ?? [])].sort(
-      (a, b) => (a.position ?? 0) - (b.position ?? 0),
-    ),
+    id: data.id,
+    is_free: data.is_free,
+    creation_method: data.creation_method,
+    inspiration_sources: data.inspiration_sources,
+    filters: data.filters,
+    identity: data.identity
+      ? {
+          name: data.identity.name,
+          slug: data.identity.slug,
+          short_description: data.identity.short_description,
+          long_description: data.identity.long_description,
+          story: data.identity.story,
+          tagline: data.identity.tagline,
+          author: data.identity.author,
+          best_for: data.identity.best_for,
+        }
+      : null,
+    colors: [...(data.colors ?? [])]
+      .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+      .map((color) => ({
+        id: color.id,
+        hex: color.hex,
+        name: color.name,
+        role: color.role,
+        position: color.position,
+      })),
   };
 }
 
-export async function fetchSimilarPalettes(paletteId: number) {
+export async function fetchVisualizerPaletteById(
+  id: number,
+): Promise<VisualizerPalette | null> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("palettes")
+    .select(VISUALIZER_PALETTE_SELECT)
+    .eq("id", id)
+    .eq("status", "published")
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Failed to fetch palette: ${error.message}`);
+  }
+
+  if (!data?.identity?.slug) return null;
+
+  return mapVisualizerPaletteRow(data);
+}
+
+export async function fetchSimilarPalettes(
+  paletteId: number,
+): Promise<PaletteCardData[]> {
   const supabase = await createClient();
 
   const runSimilarPalettes = () =>
@@ -73,14 +118,7 @@ export async function fetchSimilarPalettes(paletteId: number) {
 
   const { data, error } = await supabase
     .from("palettes")
-    .select(
-      `
-      *,
-      identity:palette_identities(*),
-      colors:palette_colors(*),
-      stats:palette_stats(*)
-    `,
-    )
+    .select(PALETTE_CARD_SELECT)
     .in("id", rankedIds)
     .eq("status", "published");
 
@@ -90,34 +128,25 @@ export async function fetchSimilarPalettes(paletteId: number) {
     );
   }
 
-  const paletteMap = new Map(
-    (data ?? []).map((palette) => [
-      palette.id,
-      {
-        ...palette,
-        colors: [...(palette.colors ?? [])].sort(
-          (a, b) => (a.position ?? 0) - (b.position ?? 0),
-        ),
-      },
-    ]),
+  const paletteMap = new Map<number, PaletteCardData>(
+    (data ?? []).map((palette) => [palette.id, mapPaletteCardRow(palette)]),
   );
 
   return rankedIds
     .map((id) => paletteMap.get(id))
-    .filter((palette) => palette !== undefined);
+    .filter((palette): palette is PaletteCardData => palette !== undefined);
 }
 
 export async function fetchRandomPalettePool(
   limit = 8,
   excludePaletteId?: number,
-): Promise<Palette[]> {
+): Promise<VisualizerPalette[]> {
+  const input = parseRandomPalettePoolInput(limit, excludePaletteId);
+
+  if (!input) return [];
+
   const supabase = await createClient();
-  const excludedId =
-    typeof excludePaletteId === "number" &&
-    Number.isSafeInteger(excludePaletteId) &&
-    excludePaletteId > 0
-      ? excludePaletteId
-      : null;
+  const excludedId = input.excludePaletteId;
 
   const countPublished = async (excludeId: number | null) => {
     let query = supabase
@@ -148,12 +177,12 @@ export async function fetchRandomPalettePool(
 
   if (total === 0) return [];
 
-  const size = Math.min(Math.max(limit, 1), total);
+  const size = Math.min(input.limit, total);
   const offset = Math.floor(Math.random() * Math.max(1, total - size + 1));
 
   let query = supabase
     .from("palettes")
-    .select(RANDOM_PALETTE_SELECT)
+    .select(VISUALIZER_PALETTE_SELECT)
     .eq("status", "published");
 
   if (excludeCurrent && excludedId !== null) {
@@ -169,21 +198,8 @@ export async function fetchRandomPalettePool(
   }
 
   return (data ?? [])
-    .filter(
-      (
-        palette,
-      ): palette is typeof palette & {
-        identity: NonNullable<typeof palette.identity>;
-      } => Boolean(palette.identity?.slug),
-    )
-    .map((palette) => ({
-      ...palette,
-      colors: [...(palette.colors ?? [])].sort(
-        (first, second) => (first.position ?? 0) - (second.position ?? 0),
-      ),
-    }));
+    .filter((palette) => Boolean(palette.identity?.slug))
+    .map((palette) => mapVisualizerPaletteRow(palette));
 }
 
-export type PaletteDetails = NonNullable<
-  Awaited<ReturnType<typeof fetchPaletteById>>
->;
+export type PaletteDetails = PaletteDetailServerData;

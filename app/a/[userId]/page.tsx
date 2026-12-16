@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 
+import { requireAccountUser } from "@/lib/auth/account";
 import { createClient } from "@/lib/supabase/server";
 import { ProfileInfoCard } from "@/components/Account/ProfileInfoCard";
 import { AccountRecentPalettes } from "@/components/Account/AccountRecentPalettes";
@@ -32,13 +33,14 @@ async function AccountOverviewContent({ params }: AccountOverviewPageProps) {
   await connection();
 
   const { userId } = await params;
+  const user = await requireAccountUser(userId);
 
   const supabase = await createClient();
 
   const { data: profile, error } = await supabase
     .from("profiles")
     .select("display_name, username, bio, website")
-    .eq("id", userId)
+    .eq("id", user.id)
     .maybeSingle();
 
   if (error) {

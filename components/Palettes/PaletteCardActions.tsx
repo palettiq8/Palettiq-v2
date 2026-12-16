@@ -33,7 +33,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Palette } from "@/lib/types";
+import type { PaletteActionData } from "@/lib/types";
 import { copyPalette, type PaletteCopyFormat } from "@/lib/utils/copy-palette";
 import { getPaletteVisualizeHref } from "@/lib/utils/palette-route";
 
@@ -52,14 +52,14 @@ import {
 import { useState } from "react";
 
 interface PaletteCardActionsProps {
-  palette: Palette;
+  palette: PaletteActionData;
   isFavorite: boolean;
   isSaved: boolean;
   isSaving: boolean;
   isFavoriting: boolean;
   onToggleFavorite: (paletteId: number) => void;
   onToggleSave: (paletteId: number) => void;
-  onDownload: (palette: Palette, format: "png" | "svg") => void;
+  onDownload: (palette: PaletteActionData, format: "png" | "svg") => void;
   onAddToProjects: (paletteId: number) => void;
   hideViewDetails?: boolean;
   hideExploreSimilar?: boolean;

@@ -27,7 +27,7 @@ export function AccountSavedPalettes() {
 
   const { data: favoritePaletteIds = [] } = useFavoritePalettes();
 
-  const { data, isPending, isError, error } = useSavedPalettes(page, PAGE_SIZE);
+  const { data, isPending, isError } = useSavedPalettes(page, PAGE_SIZE);
 
   const savedPalettes = data?.palettes ?? [];
   const totalCount = data?.totalCount ?? 0;
@@ -77,7 +77,7 @@ export function AccountSavedPalettes() {
   if (isError && !data) {
     return (
       <p className="text-sm text-destructive">
-        Failed to load saved palettes: {error.message}
+        Failed to load saved palettes. Please try again.
       </p>
     );
   }

@@ -17,7 +17,7 @@ export async function FeaturedPalettes() {
   return (
     <section
       aria-labelledby="featured-palettes"
-      className="w-full px-4 mt-4 sm:px-6"
+      className="w-full px-4 mt-4"
     >
       <div className="flex flex-wrap items-center gap-2">
         <h2

@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { Palette } from "@/lib/types";
+import type { PaletteActionData } from "@/lib/types";
 
 import {
   PaletteActionsContext,
@@ -12,7 +12,7 @@ import {
 import { PaletteQuickViewDialog } from "./PaletteQuickViewDialog";
 
 interface PaletteActionsProviderProps {
-  palettes: Palette[];
+  palettes: PaletteActionData[];
   children: ReactNode;
 }
 

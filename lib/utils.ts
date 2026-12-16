@@ -1,5 +1,5 @@
 import { converter, parse } from "culori";
-import { Palette } from "./types";
+import type { PaletteColorSummary } from "./types";
 
 export function formatRelativeTime(dateString: string) {
   const date = new Date(dateString);
@@ -61,7 +61,7 @@ function linearize(value: number) {
     : Math.pow((value + 0.055) / 1.055, 2.4);
 }
 
-export function getShowcaseBackground(colors: Palette["colors"]) {
+export function getShowcaseBackground(colors: PaletteColorSummary[]) {
   const validColors = colors
     .map((color) => color.hex)
     .filter((hex): hex is string => Boolean(hex))

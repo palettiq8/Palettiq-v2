@@ -1,16 +1,16 @@
-import type { Palette } from "@/lib/types";
+import type { PaletteActionData, PaletteCardData } from "@/lib/types";
 import { PaletteCard } from "./PaletteCard";
 import { PaletteActionsProvider } from "./PaletteActionsProvider";
 
 interface PaletteGridProps {
-  palettes: Palette[];
+  palettes: PaletteCardData[];
   favoritePaletteIds: number[];
   normalSavedPaletteIds: number[];
   savingPaletteId: number | null;
   favoritingPaletteId: number | null;
   onToggleFavorite: (paletteId: number) => void;
   onToggleSave: (paletteId: number) => void;
-  onDownload: (palette: Palette, format: "png" | "svg") => void;
+  onDownload: (palette: PaletteActionData, format: "png" | "svg") => void;
   onAddToProjects: (paletteId: number) => void;
   className?: string;
   hideViewDetails?: boolean;

@@ -220,7 +220,8 @@ export default function AddToProjectsDialog({
 
             {saveMutation.error && (
               <p className="text-sm text-destructive" role="alert">
-                {saveMutation.error.message}
+                Unable to add this palette to the selected projects. Please try
+                again.
               </p>
             )}
           </div>

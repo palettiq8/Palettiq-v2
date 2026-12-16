@@ -37,11 +37,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import type { Palette } from "@/lib/types";
+import type { VisualizerPalette } from "@/lib/types";
 import { getPaletteHref } from "@/lib/utils/palette-route";
 
 interface VisualizerHeaderProps {
-  palette: Palette;
+  palette: VisualizerPalette;
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;

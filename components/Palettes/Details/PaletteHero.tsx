@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
-import type { PaletteDetails } from "@/lib/queries/palette-details";
+import type { PaletteDetailData } from "@/lib/types";
 import { PaletteBackButton } from "./PaletteBackButton";
 import { Crown, WandSparkles } from "lucide-react";
 import { PaletteDetailsActions } from "./PaletteDetailsActions";
@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { capitalizeFirst, getContrastTextColor } from "@/lib/utils";
 
 interface PaletteHeroProps {
-  palette: PaletteDetails;
+  palette: PaletteDetailData;
 }
 
 export function PaletteHero({ palette }: PaletteHeroProps) {

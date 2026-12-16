@@ -10,7 +10,7 @@ import { PaletteContrastOverview } from "./PaletteContrastOverview";
 
 import { generateColorVariations } from "@/lib/utils/color-variations";
 import { calculatePaletteUsage } from "@/lib/utils/palette-usage";
-import type { PaletteDetails } from "@/lib/queries/palette-details";
+import type { PaletteColorSummary } from "@/lib/types";
 import { Separator } from "@/components/ui/separator";
 import { getContrastTextColor } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -21,7 +21,7 @@ import {
 } from "@/lib/utils/color-blindness";
 
 interface PaletteColorBreakdownProps {
-  colors: PaletteDetails["colors"];
+  colors: PaletteColorSummary[];
 }
 
 type ColorHarmony = {

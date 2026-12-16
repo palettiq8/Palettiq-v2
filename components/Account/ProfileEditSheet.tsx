@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
-import { createClient } from "@/lib/supabase/client";
+import { updateProfileAction } from "@/app/actions/profile";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -60,46 +60,27 @@ export function ProfileEditSheet({
 
     if (isSaving) return;
 
-    const supabase = createClient();
-
     setIsSaving(true);
 
     try {
-      const updatedProfile = {
+      const result = await updateProfileAction({
         username: username.trim() || null,
         display_name: displayName.trim() || null,
         bio: bio.trim() || null,
         website: website.trim() || null,
-      };
+      });
 
-      const {
-        data: { user },
-        error: authError,
-      } = await supabase.auth.getUser();
-
-      if (authError || !user) {
-        throw new Error("You must be logged in to update your profile.");
+      if (!result.success) {
+        toast.error(result.error);
+        return;
       }
 
-      const { data, error } = await supabase
-        .from("profiles")
-        .update(updatedProfile)
-        .eq("id", user.id)
-        .select("display_name, username, bio, website")
-        .single();
-
-      if (error) {
-        throw error;
-      }
-
-      onProfileUpdated(data);
+      onProfileUpdated(result.profile);
       toast.success("Profile updated successfully.");
       onOpenChange(false);
-    } catch (error) {
+    } catch {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to update your profile.",
+        "Something went wrong while updating your profile. Please try again.",
       );
     } finally {
       setIsSaving(false);

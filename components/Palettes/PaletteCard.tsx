@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatRelativeTime, getContrastTextColor } from "@/lib/utils";
-import type { Palette } from "@/lib/types";
+import type { PaletteActionData, PaletteCardData } from "@/lib/types";
 import { PaletteCardActions } from "./PaletteCardActions";
 import {
   PaletteFullscreenViewer,
@@ -14,14 +14,14 @@ import {
 import Link from "next/link";
 
 interface PaletteCardProps {
-  palette: Palette;
+  palette: PaletteCardData;
   isFavorite: boolean;
   isSaved: boolean;
   isSaving: boolean;
   isFavoriting: boolean;
   onToggleFavorite: (paletteId: number) => void;
   onToggleSave: (paletteId: number) => void;
-  onDownload: (palette: Palette, format: "png" | "svg") => void;
+  onDownload: (palette: PaletteActionData, format: "png" | "svg") => void;
   onAddToProjects: (paletteId: number) => void;
   hideViewDetails?: boolean;
   hideExploreSimilar?: boolean;

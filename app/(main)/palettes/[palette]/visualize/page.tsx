@@ -4,8 +4,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 
 import {
-  fetchPaletteById,
   fetchRandomPalettePool,
+  fetchVisualizerPaletteById,
 } from "@/lib/queries/palette-details";
 import { createPageMetadata } from "@/lib/seo";
 import {
@@ -30,7 +30,7 @@ export async function generateMetadata({
     return {};
   }
 
-  const palette = await fetchPaletteById(parsed.id);
+  const palette = await fetchVisualizerPaletteById(parsed.id);
 
   if (!palette?.identity) {
     return {};
@@ -66,7 +66,7 @@ async function VisualizerContent({ params }: VisualizerPageProps) {
 
   const { id, slug } = parsed;
 
-  const palette = await fetchPaletteById(id);
+  const palette = await fetchVisualizerPaletteById(id);
 
   if (!palette?.identity?.slug) {
     notFound();

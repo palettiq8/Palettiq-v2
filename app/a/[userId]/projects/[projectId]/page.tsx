@@ -76,7 +76,6 @@ export default function ProjectPage() {
     data: projects = [],
     isPending: isProjectsPending,
     isError: isProjectsError,
-    error: projectsError,
   } = useProjects();
 
   const project = projects.find((item) => item.id === projectId);
@@ -86,7 +85,7 @@ export default function ProjectPage() {
 
   const { data: favoritePaletteIds = [] } = useFavoritePalettes();
 
-  const { data, isPending, isError, error } = useProjectPalettes(
+  const { data, isPending, isError } = useProjectPalettes(
     projectId,
     page,
     PAGE_SIZE,
@@ -137,14 +136,10 @@ export default function ProjectPage() {
       });
 
       toast.success("Palette removed from project");
-    } catch (error) {
-      console.error("Failed to remove palette:", error);
+    } catch {
+      toast.error("Unable to remove palette. Please try again.");
 
-      toast.error(
-        error instanceof Error ? error.message : "Failed to remove palette",
-      );
-
-      throw error;
+      throw new Error("Unable to remove palette.");
     }
   };
 
@@ -158,14 +153,8 @@ export default function ProjectPage() {
       setPage(1);
 
       toast.success("All palettes removed from project");
-    } catch (error) {
-      console.error("Failed to delete project palettes:", error);
-
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to delete project palettes",
-      );
+    } catch {
+      toast.error("Unable to remove project palettes. Please try again.");
     }
   };
 
@@ -180,12 +169,8 @@ export default function ProjectPage() {
       setDeleteProjectOpen(false);
 
       router.replace(`/a/${params.userId}`);
-    } catch (error) {
-      console.error("Failed to delete project:", error);
-
-      toast.error(
-        error instanceof Error ? error.message : "Failed to delete project",
-      );
+    } catch {
+      toast.error("Unable to delete project. Please try again.");
     }
   };
 
@@ -206,7 +191,7 @@ export default function ProjectPage() {
   if (isProjectsError) {
     return (
       <p className="text-sm text-destructive">
-        Failed to load project: {projectsError.message}
+        Failed to load project. Please try again.
       </p>
     );
   }
@@ -218,7 +203,7 @@ export default function ProjectPage() {
   if (isError && !data) {
     return (
       <p className="text-sm text-destructive">
-        Failed to load project palettes: {error.message}
+        Failed to load project palettes. Please try again.
       </p>
     );
   }

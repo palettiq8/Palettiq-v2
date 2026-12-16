@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getContrastTextColor, getShowcaseBackground } from "@/lib/utils";
-import type { Palette } from "@/lib/types";
+import type { PaletteActionData } from "@/lib/types";
 
 const SHOWCASE_OFFSETS = [
   { x: -60, y: -60 },
@@ -29,7 +29,7 @@ export interface PaletteFullscreenViewerHandle {
 }
 
 interface PaletteFullscreenViewerProps {
-  palette: Palette;
+  palette: PaletteActionData;
   ref?: Ref<PaletteFullscreenViewerHandle>;
 }
 

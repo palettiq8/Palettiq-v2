@@ -1,18 +1,8 @@
 import { createClient } from "@/lib/supabase/client";
+import { isPositiveSafeInteger } from "@/lib/utils/account-validation";
 
 interface FetchProjectsParams {
   search?: string;
-}
-
-interface CreateProjectParams {
-  name: string;
-  description?: string;
-}
-
-interface UpdateProjectParams {
-  projectId: number;
-  name: string;
-  description?: string;
 }
 
 function escapeLikePattern(value: string) {
@@ -27,7 +17,9 @@ export async function fetchProjects({ search = "" }: FetchProjectsParams = {}) {
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     throw new Error("You must be logged in to view projects.");
@@ -39,7 +31,10 @@ export async function fetchProjects({ search = "" }: FetchProjectsParams = {}) {
     .from("projects")
     .select(
       `
-      *,
+      id,
+      name,
+      description,
+      updated_at,
       palette_saves(count)
     `,
     )
@@ -52,53 +47,19 @@ export async function fetchProjects({ search = "" }: FetchProjectsParams = {}) {
 
   const { data, error } = await query;
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load projects. Please try again.");
 
   return (data ?? []).map((project) => ({
-  ...project,
-  paletteCount: project.palette_saves?.[0]?.count ?? 0,
-}));
-}
-
-export async function createProject({
-  name,
-  description,
-}: CreateProjectParams) {
-  const supabase = createClient();
-
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError) throw new Error(authError.message);
-
-  if (!user) {
-    throw new Error("You must be logged in to create a project.");
-  }
-
-  const trimmedName = name.trim();
-
-  if (!trimmedName) {
-    throw new Error("Project name is required.");
-  }
-
-  const { data, error } = await supabase
-    .from("projects")
-    .insert({
-      user_id: user.id,
-      name: trimmedName,
-      description: description?.trim() || null,
-    })
-    .select()
-    .single();
-
-  if (error) throw new Error(error.message);
-
-  return data;
+    ...project,
+    paletteCount: project.palette_saves?.[0]?.count ?? 0,
+  }));
 }
 
 export async function deleteProject(projectId: number) {
+  if (!isPositiveSafeInteger(projectId)) {
+    throw new Error("Invalid project ID.");
+  }
+
   const supabase = createClient();
 
   const {
@@ -106,7 +67,9 @@ export async function deleteProject(projectId: number) {
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError) throw new Error(authError.message);
+  if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
 
   if (!user) {
     throw new Error("You must be logged in to delete a project.");
@@ -118,45 +81,7 @@ export async function deleteProject(projectId: number) {
     .eq("id", projectId)
     .eq("user_id", user.id);
 
-  if (error) throw new Error(error.message);
-}
-
-export async function updateProject({
-  projectId,
-  name,
-  description,
-}: UpdateProjectParams) {
-  const supabase = createClient();
-
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError) throw new Error(authError.message);
-
-  if (!user) {
-    throw new Error("You must be logged in to update a project.");
+  if (error) {
+    throw new Error("Unable to delete project. Please try again.");
   }
-
-  const trimmedName = name.trim();
-
-  if (!trimmedName) {
-    throw new Error("Project name is required.");
-  }
-
-  const { data, error } = await supabase
-    .from("projects")
-    .update({
-      name: trimmedName,
-      description: description?.trim() || null,
-    })
-    .eq("id", projectId)
-    .eq("user_id", user.id)
-    .select()
-    .single();
-
-  if (error) throw new Error(error.message);
-
-  return data;
 }
