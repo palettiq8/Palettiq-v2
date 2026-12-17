@@ -114,6 +114,12 @@ export default function CookiePolicyPage() {
           is not used for tracking.
         </p>
         <p>
+          Palette exploration state, such as active filters, sorting, search
+          terms, and pagination, is kept in the page URL where applicable and in
+          memory during the visit. Palettiq does not store this exploration
+          state in cookies or localStorage.
+        </p>
+        <p>
           Palettiq does not currently use sessionStorage in the application.
         </p>
       </LegalSection>

@@ -60,7 +60,7 @@ const capabilities = [
     title: "Explore",
     accent: "#0B5CD5",
     description:
-      "Browse by color family, mood, industry, style, season, or era. Search, filter, and sort to narrow the list.",
+      "Browse by color family, harmony, mood, style, temperature, industry, use case, or mode from the main Explore view or focused topic pages. Search, filter, sort, and paginate the results.",
   },
   {
     title: "Understand",
@@ -160,10 +160,11 @@ export default function AboutPage() {
           </p>
           <p>
             Most palette websites stop at the swatches. With Palettiq, you can
-            explore palettes based on what you are looking for and preview their
-            colors in those kinds of interfaces before choosing one. The goal is
-            not just to find colors you like, but to see how those colors
-            actually work together in a real design.
+            explore palettes based on what you are looking for—through the main
+            Explore page or focused palette topic pages—and preview their colors
+            in those kinds of interfaces before choosing one. The goal is not
+            just to find colors you like, but to see how those colors actually
+            work together in a real design.
           </p>
           <p>
             I&apos;m self-taught, and I&apos;ve spent six years working in web
@@ -181,7 +182,9 @@ export default function AboutPage() {
           </p>
           <p>
             It is for designers, developers, and anyone working on a website,
-            app, or interface who wants to see color choices in context.
+            app, or interface who wants to see color choices in context. You can
+            start from the main Explore page or a focused palette topic page
+            built around a specific color characteristic or design context.
           </p>
 
           <ul className="grid gap-x-8 gap-y-7 pt-2 sm:grid-cols-2">

@@ -137,6 +137,7 @@ export function FeedbackForm({ initialType }: FeedbackFormProps) {
 
         <p className="mt-1 text-sm text-muted-foreground">
           Help us improve Palettiq by sharing your thoughts, ideas, and issues.
+          If reporting a bug, include the page URL and steps to reproduce it.
         </p>
       </div>
 

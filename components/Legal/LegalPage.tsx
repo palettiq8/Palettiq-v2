@@ -12,7 +12,7 @@ const LEGAL_LINKS = [
   { label: "Cookie Policy", href: "/cookie-policy" },
 ] as const;
 
-const EFFECTIVE_DATE = "December 9, 2026";
+const EFFECTIVE_DATE = "December 17, 2026";
 
 interface LegalPageProps {
   title: string;

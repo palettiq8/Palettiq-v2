@@ -1,6 +1,6 @@
 # Palettiq
 
-Palettiq is a color palette discovery and interactive visualization platform. Users can browse published color palettes by color characteristics and design context, inspect palette details, and preview palettes in website, dashboard, e-commerce, and mobile app templates. Email magic-link accounts support saved palettes, favorites, projects, profiles, and feedback.
+Palettiq is a color palette discovery and interactive visualization platform. Users can browse published color palettes by color characteristics and design context from the main Explore view or focused palette topic pages, inspect palette details, and preview palettes in website, dashboard, e-commerce, and mobile app templates. Email magic-link accounts support saved palettes, favorites, projects, profiles, and feedback.
 
 ## Main Technologies
 
@@ -61,12 +61,20 @@ Do not commit `.env.local` or any real credentials. `.env.example` is the source
 
 There is currently no test script configured in this repository.
 
+## Palette Topic Pages
+
+Palette topic pages provide focused, indexable entry points into the same Explore experience. Primary pages cover selected color families, harmonies, moods, styles, temperatures, industries, use cases, and modes; secondary pages cover supported category combinations.
+
+- Configuration, filter resolution, and page copy live in `lib/palette-landings.ts` and `lib/palette-landings-content.ts`.
+- Route entries live under `app/(main)/palettes/` and reuse the existing Explore components.
+- Eligible topic pages are included in `/sitemaps/landing-pages.xml`.
+
 ## Project Structure
 
-- `app/` — App Router pages, layouts, route handlers, sitemap routes, and Server Actions
-- `components/` — Feature and UI components for palettes, visualizer templates, accounts, projects, blog, legal pages, and home/footer/header
+- `app/` — App Router pages, layouts, route handlers, palette topic pages, sitemap routes, and Server Actions
+- `components/` — Feature and UI components for palettes, palette topic pages, visualizer templates, accounts, projects, blog, legal pages, and home/footer/header
 - `content/blog/` — MDX blog articles
-- `lib/` — Configuration validation, Supabase clients and queries, authentication helpers, security headers, SEO/blog helpers, visualizer logic, and utilities
+- `lib/` — Configuration validation, Supabase clients and queries, palette topic configuration/content/eligibility, authentication helpers, security headers, SEO/blog helpers, visualizer logic, and utilities
 - `hooks/` — Client-side authentication, palette, and React Query hooks
 - `store/` — Zustand stores for explore filters, authentication dialog state, and UI drawers
 - `public/` — Static images, logo, and blog cover assets

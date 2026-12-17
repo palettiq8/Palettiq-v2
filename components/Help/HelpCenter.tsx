@@ -86,7 +86,8 @@ const HELP_CATEGORIES: HelpCategory[] = [
         keywords: ["navigation", "layout", "sections", "where"],
         answer: {
           bullets: [
-            "The home page lets you explore and discover palettes.",
+            "The home page is the main Explore view for browsing, searching, filtering, and sorting palettes.",
+            "Focused palette topic pages highlight specific color families, harmonies, moods, styles, temperatures, industries, use cases, and modes.",
             "A palette's details page shows its colors, accessibility information, and options.",
             "The visualizer previews a palette inside interface templates.",
             "Your account area holds your saved palettes, favorites, projects, profile, and settings.",
@@ -98,7 +99,8 @@ const HELP_CATEGORIES: HelpCategory[] = [
   {
     id: "palette-exploration",
     title: "Palette Exploration",
-    description: "Discover palettes with search, filters, sorting, and details.",
+    description:
+      "Discover palettes with search, filters, sorting, topic pages, and details.",
     questions: [
       {
         id: "browse-palettes",
@@ -107,17 +109,56 @@ const HELP_CATEGORIES: HelpCategory[] = [
         answer: {
           paragraphs: [
             "The home page shows palettes in a browsable grid. Scroll to see more, and use the pagination controls to move between pages.",
+            "Focused palette topic pages provide a starting point for a specific color family, harmony, mood, style, temperature, industry, use case, or mode. They use the same palette grid and Explore controls, with matching filters already selected.",
           ],
-          links: [{ label: "Browse palettes", href: "/" }],
+          links: [
+            { label: "Browse all palettes", href: "/" },
+            { label: "Green color palettes", href: "/palettes/color/green" },
+            { label: "Calm palettes", href: "/palettes/mood/calm" },
+          ],
+        },
+      },
+      {
+        id: "palette-topic-pages",
+        question: "How do palette topic pages work?",
+        keywords: [
+          "topic page",
+          "focused page",
+          "category page",
+          "combination",
+          "landing page",
+        ],
+        answer: {
+          paragraphs: [
+            "Palette topic pages are focused browsing pages for a single palette category or a supported combination, such as a color family with a mood, style, industry, or use case.",
+            "A topic page opens with its matching filter selected and keeps its own URL while you sort or move through pages. If you change filters from the color bar or Filters panel, Palettiq opens the main Explore view with the topic filters and your filter changes applied. Choosing Continue exploring, the Palettiq logo, the Palettes link, or the Home breadcrumb opens Explore without any filters.",
+            "Searching from a topic page opens Explore with only your search query, without carrying over the topic filters.",
+          ],
+          links: [
+            { label: "Green color palettes", href: "/palettes/color/green" },
+            {
+              label: "Blue and calm palettes",
+              href: "/palettes/color/blue/mood/calm",
+            },
+          ],
         },
       },
       {
         id: "search-palettes",
         question: "How do I search for a palette?",
-        keywords: ["search", "find", "name", "color name", "keyword"],
+        keywords: [
+          "search",
+          "find",
+          "name",
+          "color name",
+          "keyword",
+          "enter",
+          "submit",
+        ],
         answer: {
           paragraphs: [
-            "Use the search field in the header on the home page to search palettes by name or color name. Results update as you type.",
+            "On the home page, use the search field in the header to search palettes by name or color name. Results update as you type.",
+            "On a focused palette topic page, typing in the header search does not change the page until you press Enter. Submitting the search opens the main Explore view with only your search query; the topic page's filters are not carried over.",
           ],
         },
       },
@@ -137,6 +178,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
           paragraphs: [
             "Open the Filters panel from the header on the home page. You can filter by categories such as color families, modes, harmonies, temperatures, tones, brightness, saturation, contrast, industries, use cases, moods, emotions, psychologies, styles, themes, seasons, and eras.",
             "Select the options you want, then apply the filters. You can clear all filters at any time.",
+            "On a focused palette topic page, changing filter selections opens the main Explore view with the topic page's filters and your new selections combined. Use Clear all to remove the filters and browse everything.",
           ],
         },
       },
@@ -147,7 +189,27 @@ const HELP_CATEGORIES: HelpCategory[] = [
         answer: {
           paragraphs: [
             "Use the sort menu on the home page to order results. Available options include All, Trending, Most popular, Most saved, Most downloaded, Recently added, and Oldest.",
+            "On a focused palette topic page, sorting updates the results while keeping the topic page's clean URL.",
           ],
+        },
+      },
+      {
+        id: "return-to-all-palettes",
+        question: "How do I return to all palettes?",
+        keywords: [
+          "clear filters",
+          "reset filters",
+          "all palettes",
+          "home",
+          "unfiltered",
+          "topic page",
+        ],
+        answer: {
+          paragraphs: [
+            "On the main Explore page, open the Filters panel and choose Clear all.",
+            "From a focused palette topic page, choose Continue exploring, select the Palettiq logo or Palettes link, or use the Home breadcrumb to open the main Explore view with no filters applied.",
+          ],
+          links: [{ label: "Browse all palettes", href: "/" }],
         },
       },
       {
@@ -624,7 +686,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
         keywords: ["bug", "report", "issue", "problem"],
         answer: {
           paragraphs: [
-            "On the Feedback page, choose Report a Bug and describe what happened, including the steps you took. This helps us understand and fix the issue.",
+            "On the Feedback page, choose Report a Bug and describe what happened, including the page URL and the steps you took. This helps us understand and fix the issue.",
           ],
           links: [{ label: "Report a bug", href: "/feedback?type=bug" }],
         },
@@ -716,8 +778,9 @@ export function HelpCenter() {
         </h1>
 
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Find answers and helpful guides about discovering color palettes,
-          using the visualizer, managing your account, and using Palettiq.
+          Find answers and helpful guides about discovering color palettes
+          through topic pages and Explore, using the visualizer, managing your
+          account, and using Palettiq.
         </p>
       </header>
 

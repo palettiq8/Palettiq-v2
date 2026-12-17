@@ -13,7 +13,7 @@ type HomePageProps = {
 
 const title = "Color Palette Discovery & Visualization";
 const description =
-  "Explore color palettes by color, mood, style, industry, and more. Go beyond swatches with advanced, interactive visualization in real interfaces.";
+  "Explore color palettes by color family, harmony, mood, style, temperature, industry, use case, and mode. Preview palettes in realistic interfaces with interactive visualization.";
 
 export async function generateMetadata({
   searchParams,
@@ -41,9 +41,10 @@ export default function Page() {
           Discover color palettes
         </h1>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          Explore color palettes by color, mood, style, industry, and more. Go
-          beyond simple color swatches and see how palettes come to life through
-          advanced, interactive visualization.
+          Explore color palettes by color family, harmony, mood, style,
+          temperature, industry, use case, and mode. Browse the full library or
+          start from focused palette topic pages, then see how palettes come to
+          life through advanced, interactive visualization.
         </p>
       </header>
 

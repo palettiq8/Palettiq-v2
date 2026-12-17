@@ -102,8 +102,10 @@ export default function PrivacyPolicyPage() {
           process technical information needed to serve requests and keep the
           service secure and reliable. This can include standard server request
           information such as IP address, browser and device information, the
-          pages requested, and timestamps. This information is handled by our
-          hosting and infrastructure providers as part of operating the service.
+          pages requested, and timestamps. Request information can include the
+          page path and any query parameters used for palette exploration,
+          filtering, or search. This information is handled by our hosting and
+          infrastructure providers as part of operating the service.
         </p>
         <p>
           We do not operate advertising or marketing tracking, and we do not use

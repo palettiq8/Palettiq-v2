@@ -49,8 +49,11 @@ export default function TermsAndConditionsPage() {
           not a palette-generation or color-generation tool.
         </p>
         <p>
-          The platform also provides account features such as saved palettes,
-          favorites, projects, profile management, and feedback submission.
+          The platform also provides focused palette topic pages that start with
+          a specific color characteristic or design context and connect into the
+          same exploration experience, as well as account features such as saved
+          palettes, favorites, projects, profile management, and feedback
+          submission.
         </p>
       </LegalSection>
 
@@ -87,7 +90,9 @@ export default function TermsAndConditionsPage() {
             <span className="font-medium text-foreground">
               Palette exploration
             </span>{" "}
-            for browsing and discovering palettes.
+            for browsing and discovering palettes through the main Explore view
+            and focused palette topic pages, including search, filters, sorting,
+            and pagination.
           </li>
           <li>
             <span className="font-medium text-foreground">
@@ -111,11 +116,16 @@ export default function TermsAndConditionsPage() {
 
       <LegalSection title="7. Palette Exploration and Discovery">
         <p>
-          Palettiq lets you browse and discover color palettes. You can search
-          by palette or color name, filter palettes across available discovery
-          categories (such as color families, moods, styles, industries, and use
-          cases), and sort results. Individual palettes display their colors and
-          related details, and you can explore similar palettes.
+          Palettiq lets you browse and discover color palettes through the main
+          Explore view and focused palette topic pages. You can search by
+          palette or color name, filter palettes across available discovery
+          categories (such as color families, harmonies, moods, styles,
+          temperatures, industries, use cases, and modes), and sort results.
+          Topic pages start with matching filters selected and keep their own
+          URL while you browse; changing filters can take you to the main
+          Explore view with the relevant filter parameters. Individual palettes
+          display their colors and related details, and you can explore similar
+          palettes.
         </p>
         <p>
           Exploration results may include palette content and descriptive
