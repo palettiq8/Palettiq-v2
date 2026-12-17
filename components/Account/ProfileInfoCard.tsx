@@ -22,6 +22,7 @@ export function ProfileInfoCard({ profile: initialProfile }: ProfileInfoCardProp
 
   const [profile, setProfile] = useState(initialProfile);
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [editSession, setEditSession] = useState(0);
 
   const displayName = profile?.display_name?.trim() || "Unnamed user";
   const username = profile?.username?.trim();
@@ -59,7 +60,10 @@ export function ProfileInfoCard({ profile: initialProfile }: ProfileInfoCardProp
         <Button
           variant="outline"
           className="shrink-0"
-          onClick={() => setIsEditOpen(true)}
+          onClick={() => {
+            setEditSession((session) => session + 1);
+            setIsEditOpen(true);
+          }}
         >
           <Pencil className="size-4" />
           Edit profile
@@ -67,6 +71,7 @@ export function ProfileInfoCard({ profile: initialProfile }: ProfileInfoCardProp
       </section>
 
       <ProfileEditSheet
+        key={editSession}
         open={isEditOpen}
         onOpenChange={setIsEditOpen}
         email={email}

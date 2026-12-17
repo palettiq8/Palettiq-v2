@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FolderOpen, Plus, Search, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -47,12 +47,10 @@ export default function AddToProjectsDialog({
 
   const saveMutation = useSavePaletteToProjects();
 
-  useEffect(() => {
-    if (!open) {
-      setSearch("");
-      setSelectedProjectIds([]);
-    }
-  }, [open]);
+  function resetDialogState() {
+    setSearch("");
+    setSelectedProjectIds([]);
+  }
 
   function toggleProject(projectId: number) {
     setSelectedProjectIds((current) =>
@@ -98,6 +96,7 @@ export default function AddToProjectsDialog({
         toast.info(`This palette is already added to ${projectNames}.`);
       }
 
+      resetDialogState();
       onOpenChange(false);
     } catch {
       // Mutation error is displayed in the dialog.
@@ -106,6 +105,9 @@ export default function AddToProjectsDialog({
 
   function handleOpenChange(value: boolean) {
     if (!value && saveMutation.isPending) return;
+
+    if (!value) resetDialogState();
+
     onOpenChange(value);
   }
 
@@ -138,6 +140,7 @@ export default function AddToProjectsDialog({
 
                 <Input
                   placeholder="Search projects..."
+                  aria-label="Search projects"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="pl-9"

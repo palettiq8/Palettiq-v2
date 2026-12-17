@@ -12,7 +12,7 @@ interface SetPaletteFavoriteParams {
   isFavorite: boolean;
 }
 
-export async function fetchFavoritePaletteIds() {
+export async function fetchFavoritePaletteIds(expectedUserId?: string) {
   const supabase = createClient();
 
   const {
@@ -21,6 +21,10 @@ export async function fetchFavoritePaletteIds() {
   } = await supabase.auth.getUser();
 
   if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
     throw new Error("Unable to verify your session. Please try again.");
   }
 
@@ -38,7 +42,7 @@ export async function fetchFavoritePaletteIds() {
   return (data ?? []).map((favorite) => favorite.palette_id);
 }
 
-export async function fetchRecentFavoritePalettes() {
+export async function fetchRecentFavoritePalettes(expectedUserId?: string) {
   const supabase = createClient();
 
   const {
@@ -49,6 +53,11 @@ export async function fetchRecentFavoritePalettes() {
   if (authError) {
     throw new Error("Unable to verify your session. Please try again.");
   }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
   if (!user) return [];
 
   const { data, error } = await supabase
@@ -126,10 +135,10 @@ interface FetchFavoritePalettesParams {
   pageSize: number;
 }
 
-export async function fetchFavoritePalettes({
-  page,
-  pageSize,
-}: FetchFavoritePalettesParams) {
+export async function fetchFavoritePalettes(
+  { page, pageSize }: FetchFavoritePalettesParams,
+  expectedUserId?: string,
+) {
   const supabase = createClient();
 
   const {
@@ -138,6 +147,10 @@ export async function fetchFavoritePalettes({
   } = await supabase.auth.getUser();
 
   if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
     throw new Error("Unable to verify your session. Please try again.");
   }
 

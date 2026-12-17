@@ -33,6 +33,7 @@ function HeaderSearchContent() {
     <InputGroup className="w-full">
       <InputGroupInput
         placeholder="Search palettes by name..."
+        aria-label="Search palettes by name"
         value={searchQuery}
         onChange={(event) => setSearchQuery(event.target.value)}
       />

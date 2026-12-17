@@ -153,13 +153,23 @@ export default function Header() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Link href={"/"} className="hidden xl:inline-flex">
-            <Button variant={"ghost"}>Palettes</Button>
-          </Link>
+          <Button
+            variant={"ghost"}
+            nativeButton={false}
+            className="hidden xl:inline-flex"
+            render={<Link href={"/"} />}
+          >
+            Palettes
+          </Button>
 
-          <Link href={"/visualizer"} className="hidden xl:inline-flex">
-            <Button variant={"ghost"}>Visualizer</Button>
-          </Link>
+          <Button
+            variant={"ghost"}
+            nativeButton={false}
+            className="hidden xl:inline-flex"
+            render={<Link href={"/visualizer"} />}
+          >
+            Visualizer
+          </Button>
 
           <div className="hidden lg:inline-flex">
             <ThemeToggle />

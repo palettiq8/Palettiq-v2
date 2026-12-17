@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Palettiq
 
-## Getting Started
+Palettiq is a color palette discovery and interactive visualization platform. Users can browse published color palettes by color characteristics and design context, inspect palette details, and preview palettes in website, dashboard, e-commerce, and mobile app templates. Email magic-link accounts support saved palettes, favorites, projects, profiles, and feedback.
 
-First, run the development server:
+## Main Technologies
+
+- Next.js 16 with the App Router and Turbopack
+- React 19 and TypeScript
+- Tailwind CSS v4 with Base UI and `class-variance-authority` UI primitives
+- Supabase (`@supabase/ssr` and `@supabase/supabase-js`) for authentication and database access
+- TanStack Query and Zustand for client data and UI state
+- MDX blog content with `remark-gfm` and `rehype-slug`
+- `culori` for color calculations
+
+## Prerequisites
+
+- Node.js 20.9 or newer
+- npm
+- A configured Supabase project for authentication and palette/account data
+
+## Local Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create a local environment file from `.env.example` and fill it in for your environment:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Do not commit `.env.local` or any real credentials. `.env.example` is the source of truth for environment variable names and placeholder values.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+- `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL. Production must use HTTPS.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable/anon key.
+- `NEXT_PUBLIC_SITE_URL` — Canonical application origin. Local development may use HTTP; production must use an HTTPS origin with no path, query, or hash.
+- `SUPABASE_SECRET_KEY` — Server-only secret used by privileged server actions such as account deletion. Never prefix it with `NEXT_PUBLIC_` or expose it to the browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Run the TypeScript type check |
+| `npm run build` | Create the production build |
+| `npm run start` | Serve the production build |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+There is currently no test script configured in this repository.
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` — App Router pages, layouts, route handlers, sitemap routes, and Server Actions
+- `components/` — Feature and UI components for palettes, visualizer templates, accounts, projects, blog, legal pages, and home/footer/header
+- `content/blog/` — MDX blog articles
+- `lib/` — Configuration validation, Supabase clients and queries, authentication helpers, security headers, SEO/blog helpers, visualizer logic, and utilities
+- `hooks/` — Client-side authentication, palette, and React Query hooks
+- `store/` — Zustand stores for explore filters, authentication dialog state, and UI drawers
+- `public/` — Static images, logo, and blog cover assets

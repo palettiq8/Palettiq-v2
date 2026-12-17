@@ -128,6 +128,7 @@ export default function PaletteFiltersDrawer({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search filters..."
+              aria-label="Search filters"
               className="pl-9"
             />
           </div>

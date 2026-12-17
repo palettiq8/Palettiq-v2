@@ -66,11 +66,14 @@ export function PaletteAdjustmentEditor({
       <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {adjustmentOptions.map((option) => {
           const value = adjustments[option.key];
+          const labelId = `palette-adjustment-${option.key}`;
 
           return (
             <div key={option.key} className="space-y-3">
               <div className="flex items-center justify-between gap-3">
-                <label className="text-sm font-medium">{option.label}</label>
+                <label id={labelId} className="text-sm font-medium">
+                  {option.label}
+                </label>
 
                 <span className="min-w-10 text-right text-sm tabular-nums text-muted-foreground">
                   {value > 0 ? "+" : ""}
@@ -80,6 +83,7 @@ export function PaletteAdjustmentEditor({
               </div>
 
               <Slider
+                aria-labelledby={labelId}
                 value={[value]}
                 min={option.min}
                 max={option.max}

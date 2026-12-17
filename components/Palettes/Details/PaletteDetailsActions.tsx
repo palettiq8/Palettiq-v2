@@ -39,7 +39,7 @@ export function PaletteDetailsActions({ palette }: PaletteDetailsActionsProps) {
   const fullscreenViewerRef = useRef<PaletteFullscreenViewerHandle>(null);
 
   const openAddToProjects = async (paletteId: number) => {
-    const authenticated = await handleAddToProjects(paletteId);
+    const authenticated = await handleAddToProjects();
 
     if (!authenticated) return;
 

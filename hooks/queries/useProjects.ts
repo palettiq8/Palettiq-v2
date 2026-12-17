@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { useQueryUserId } from "@/components/providers/QueryAuthContext";
+import { projectsQueryKey } from "@/lib/query-keys";
 import {
   createProjectAction,
   updateProjectAction,
@@ -37,17 +39,28 @@ async function runProjectAction(
 }
 
 export function useProjects(search = "", enabled = true) {
+  const queryUserId = useQueryUserId();
+  const userId = typeof queryUserId === "string" ? queryUserId : null;
   const normalizedSearch = search.trim();
 
   return useQuery({
-    queryKey: ["projects", normalizedSearch],
-    queryFn: () => fetchProjects({ search: normalizedSearch }),
-    enabled,
+    queryKey: [...projectsQueryKey(userId), normalizedSearch],
+    queryFn: () => {
+      if (!userId) {
+        throw new Error("Unable to verify your session. Please try again.");
+      }
+
+      return fetchProjects({ search: normalizedSearch }, userId);
+    },
+    enabled: enabled && userId !== null,
   });
 }
 
 export function useCreateProject() {
   const queryClient = useQueryClient();
+  const queryUserId = useQueryUserId();
+  const userId = typeof queryUserId === "string" ? queryUserId : null;
+  const projectsKey = projectsQueryKey(userId);
 
   return useMutation({
     mutationFn: (input: CreateProjectInput) =>
@@ -58,7 +71,7 @@ export function useCreateProject() {
 
     onSuccess: () => {
       return queryClient.invalidateQueries({
-        queryKey: ["projects"],
+        queryKey: projectsKey,
       });
     },
   });
@@ -66,13 +79,16 @@ export function useCreateProject() {
 
 export function useDeleteProject() {
   const queryClient = useQueryClient();
+  const queryUserId = useQueryUserId();
+  const userId = typeof queryUserId === "string" ? queryUserId : null;
+  const projectsKey = projectsQueryKey(userId);
 
   return useMutation({
     mutationFn: deleteProject,
 
     onSuccess: () => {
       return queryClient.invalidateQueries({
-        queryKey: ["projects"],
+        queryKey: projectsKey,
       });
     },
   });
@@ -80,6 +96,9 @@ export function useDeleteProject() {
 
 export function useUpdateProject() {
   const queryClient = useQueryClient();
+  const queryUserId = useQueryUserId();
+  const userId = typeof queryUserId === "string" ? queryUserId : null;
+  const projectsKey = projectsQueryKey(userId);
 
   return useMutation({
     mutationFn: (input: UpdateProjectInput) =>
@@ -90,7 +109,7 @@ export function useUpdateProject() {
 
     onSuccess: () => {
       return queryClient.invalidateQueries({
-        queryKey: ["projects"],
+        queryKey: projectsKey,
       });
     },
   });

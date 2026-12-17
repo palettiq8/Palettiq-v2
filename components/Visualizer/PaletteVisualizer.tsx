@@ -49,6 +49,7 @@ export function PaletteVisualizer({
   const isRefilling = useRef(false);
 
   const activePalette = paletteHistory.present;
+  const visualizer = usePaletteVisualizer(activePalette);
 
   function syncUrl(nextPalette: VisualizerPalette) {
     const slug = nextPalette.identity?.slug;
@@ -99,6 +100,7 @@ export function PaletteVisualizer({
     const nextPalette =
       candidates[Math.floor(Math.random() * candidates.length)];
 
+    visualizer.resetForPalette();
     setRandomPool((current) =>
       current.filter((item) => item.id !== nextPalette.id),
     );
@@ -116,6 +118,10 @@ export function PaletteVisualizer({
 
     const previous = paletteHistory.past[paletteHistory.past.length - 1];
 
+    if (previous.id !== activePalette.id) {
+      visualizer.resetForPalette();
+    }
+
     setPaletteHistory({
       past: paletteHistory.past.slice(0, -1),
       present: previous,
@@ -129,6 +135,10 @@ export function PaletteVisualizer({
 
     const next = paletteHistory.future[0];
 
+    if (next.id !== activePalette.id) {
+      visualizer.resetForPalette();
+    }
+
     setPaletteHistory({
       past: [...paletteHistory.past, paletteHistory.present],
       present: next,
@@ -139,8 +149,8 @@ export function PaletteVisualizer({
 
   return (
     <PaletteVisualizerSession
-      key={activePalette.id}
       palette={activePalette}
+      visualizer={visualizer}
       canRandomPalette={randomPool.some(
         (candidate) => candidate.id !== activePalette.id,
       )}
@@ -155,6 +165,7 @@ export function PaletteVisualizer({
 
 interface PaletteVisualizerSessionProps {
   palette: VisualizerPalette;
+  visualizer: ReturnType<typeof usePaletteVisualizer>;
   canRandomPalette: boolean;
   canUndoPalette: boolean;
   canRedoPalette: boolean;
@@ -165,6 +176,7 @@ interface PaletteVisualizerSessionProps {
 
 function PaletteVisualizerSession({
   palette,
+  visualizer,
   canRandomPalette,
   canUndoPalette,
   canRedoPalette,
@@ -172,7 +184,6 @@ function PaletteVisualizerSession({
   onUndoPalette,
   onRedoPalette,
 }: PaletteVisualizerSessionProps) {
-  const visualizer = usePaletteVisualizer(palette);
   const [controlsOpen, setControlsOpen] = useState(false);
 
   function handleUndo() {

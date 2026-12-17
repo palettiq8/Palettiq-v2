@@ -122,18 +122,28 @@ export function PaletteColorBreakdown({ colors }: PaletteColorBreakdownProps) {
 
       <Tabs defaultValue={String(validColors[0].id)} className="w-full">
         <TabsList className="w-full">
-          {validColors.map((color, index) => (
-            <TabsTrigger key={color.id} value={String(color.id)}>
-              <span
-                className="size-3 shrink-0 rounded-full border border-black/10"
-                style={{ backgroundColor: color.hex }}
-              />
+          {validColors.map((color, index) => {
+            const accessibleName = `${
+              color.name?.trim() || color.role || `Color ${index + 1}`
+            } ${color.hex.toUpperCase()}`;
 
-              <span className="max-w-32 truncate max-lg:hidden">
-                {color.name || `Color ${index + 1}`}
-              </span>
-            </TabsTrigger>
-          ))}
+            return (
+              <TabsTrigger
+                key={color.id}
+                value={String(color.id)}
+                aria-label={accessibleName}
+              >
+                <span
+                  className="size-3 shrink-0 rounded-full border border-black/10"
+                  style={{ backgroundColor: color.hex }}
+                />
+
+                <span className="max-w-32 truncate max-lg:hidden">
+                  {color.name || `Color ${index + 1}`}
+                </span>
+              </TabsTrigger>
+            );
+          })}
         </TabsList>
 
         {validColors.map((color, index) => {

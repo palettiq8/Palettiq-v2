@@ -235,8 +235,8 @@ export function PaletteBlindnessOverview({
 
       <p className="text-xs leading-relaxed text-muted-foreground">
         Simulations are approximations, not clinical assessments. Color-pair
-        warnings use CIE76 color difference as a heuristic and do not guarantee
-        accessibility.
+        warnings use CIEDE2000 (ΔE00) color difference as a heuristic and do
+        not guarantee accessibility.
       </p>
     </section>
   );

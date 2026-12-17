@@ -73,7 +73,7 @@ export default function PalettesExplorer() {
   );
 
   const openAddToProjects = async (paletteId: number) => {
-    const authenticated = await handleAddToProjects(paletteId);
+    const authenticated = await handleAddToProjects();
     if (!authenticated) return;
 
     setSelectedPaletteId(paletteId);

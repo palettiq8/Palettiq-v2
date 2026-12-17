@@ -66,6 +66,7 @@ export async function GET(
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- next/og ImageResponse requires an <img> element. */}
           <img src={logoSrc} alt="" width={44} height={44} />
 
           <div

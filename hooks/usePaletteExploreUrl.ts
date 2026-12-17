@@ -13,7 +13,6 @@ import {
 
 export function usePaletteExploreUrl() {
   const [page, setPage] = useState(1);
-  const [isUrlInitialized, setIsUrlInitialized] = useState(false);
 
   const appliedFilters = usePalettesExploreStore(
     (state) => state.appliedFilters,
@@ -33,52 +32,13 @@ export function usePaletteExploreUrl() {
   } | null>(null);
 
   useEffect(() => {
-    const restoreFromUrl = () => {
-      const params = new URLSearchParams(window.location.search);
-      const urlState = parsePaletteExploreUrl(params);
-
-      previousQueryStateRef.current = {
-        filters: urlState.filters,
-        sortBy: urlState.sortBy,
-        searchQuery: urlState.searchQuery,
-      };
-
-      setExploreStateFromUrl({
-        filters: urlState.filters,
-        sortBy: urlState.sortBy,
-        searchQuery: urlState.searchQuery,
-      });
-
-      setDebouncedSearch(urlState.searchQuery);
-      setPage(urlState.page);
-    };
-
-    restoreFromUrl();
-    setIsUrlInitialized(true);
-    window.addEventListener("popstate", restoreFromUrl);
-
-    return () => window.removeEventListener("popstate", restoreFromUrl);
-  }, [setExploreStateFromUrl]);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setDebouncedSearch(searchQuery.trim());
-    }, 300);
-
-    return () => clearTimeout(timeout); 
-  }, [searchQuery]);
-
-  useEffect(() => {
-    if (!isUrlInitialized) return;
+    if (previousQueryStateRef.current === null) return;
 
     const previous = previousQueryStateRef.current;
-    const filtersChanged = previous
-      ? JSON.stringify(previous.filters) !== JSON.stringify(appliedFilters)
-      : false;
-    const sortChanged = previous ? previous.sortBy !== sortBy : false;
-    const searchChanged = previous
-      ? previous.searchQuery !== debouncedSearch
-      : false;
+    const filtersChanged =
+      JSON.stringify(previous.filters) !== JSON.stringify(appliedFilters);
+    const sortChanged = previous.sortBy !== sortBy;
+    const searchChanged = previous.searchQuery !== debouncedSearch;
 
     const queryChanged = filtersChanged || sortChanged || searchChanged;
     const nextPage = queryChanged ? 1 : page;
@@ -115,7 +75,42 @@ export function usePaletteExploreUrl() {
       sortBy,
       searchQuery: debouncedSearch,
     };
-  }, [isUrlInitialized, appliedFilters, sortBy, debouncedSearch, page]);
+  }, [appliedFilters, sortBy, debouncedSearch, page]);
+
+  useEffect(() => {
+    const restoreFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlState = parsePaletteExploreUrl(params);
+
+      previousQueryStateRef.current = {
+        filters: urlState.filters,
+        sortBy: urlState.sortBy,
+        searchQuery: urlState.searchQuery,
+      };
+
+      setExploreStateFromUrl({
+        filters: urlState.filters,
+        sortBy: urlState.sortBy,
+        searchQuery: urlState.searchQuery,
+      });
+
+      setDebouncedSearch(urlState.searchQuery);
+      setPage(urlState.page);
+    };
+
+    restoreFromUrl();
+    window.addEventListener("popstate", restoreFromUrl);
+
+    return () => window.removeEventListener("popstate", restoreFromUrl);
+  }, [setExploreStateFromUrl]);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedSearch(searchQuery.trim());
+    }, 300);
+
+    return () => clearTimeout(timeout);
+  }, [searchQuery]);
 
   const handlePageChange = (nextPage: number, totalPages: number) => {
     if (nextPage < 1 || nextPage > totalPages || nextPage === page) return;

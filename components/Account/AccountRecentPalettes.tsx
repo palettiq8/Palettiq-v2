@@ -51,7 +51,7 @@ export function AccountRecentPalettes() {
   const { userId } = useParams<{ userId: string }>();
 
   const openAddToProjects = async (paletteId: number) => {
-    const authenticated = await handleAddToProjects(paletteId);
+    const authenticated = await handleAddToProjects();
 
     if (!authenticated) return;
 
@@ -66,15 +66,16 @@ export function AccountRecentPalettes() {
           <div className="flex items-center justify-between">
             <h2 className="font-semibold tracking-tight">Recent Saves</h2>
 
-            <Link
-              href={`/a/${userId}/saved`}
+            <Button
+              variant={"outline"}
+              size={"icon"}
+              nativeButton={false}
               aria-label="View all saved palettes"
               className="text-muted-foreground transition-colors hover:text-foreground"
+              render={<Link href={`/a/${userId}/saved`} />}
             >
-              <Button variant={"outline"} size={"icon"}>
-                <ChevronRight />
-              </Button>
-            </Link>
+              <ChevronRight />
+            </Button>
           </div>
 
           {isSavesPending ? (
@@ -114,15 +115,16 @@ export function AccountRecentPalettes() {
           <div className="flex items-center justify-between">
             <h2 className="font-semibold tracking-tight">Recent Favorites</h2>
 
-            <Link
-              href={`/a/${userId}/favorites`}
+            <Button
+              variant={"outline"}
+              size={"icon"}
+              nativeButton={false}
               aria-label="View all favorite palettes"
               className="text-muted-foreground transition-colors hover:text-foreground"
+              render={<Link href={`/a/${userId}/favorites`} />}
             >
-              <Button variant={"outline"} size={"icon"}>
-                <ChevronRight />
-              </Button>
-            </Link>
+              <ChevronRight />
+            </Button>
           </div>
 
           {isFavoritesPending ? (

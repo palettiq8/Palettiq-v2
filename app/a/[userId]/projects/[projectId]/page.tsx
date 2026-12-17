@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   EllipsisVertical,
@@ -69,6 +69,7 @@ export default function ProjectPage() {
 
   const [addToProjectsOpen, setAddToProjectsOpen] = useState(false);
   const [editProjectOpen, setEditProjectOpen] = useState(false);
+  const [editProjectSession, setEditProjectSession] = useState(0);
   const [deleteProjectOpen, setDeleteProjectOpen] = useState(false);
   const [deletePalettesOpen, setDeletePalettesOpen] = useState(false);
 
@@ -111,16 +112,12 @@ export default function ProjectPage() {
   const isDeletingProject = deleteProjectMutation.isPending;
   const isDeletingPalettes = deleteAllPalettesMutation.isPending;
 
-  useEffect(() => {
-    if (!data) return;
-
-    if (page > Math.max(1, totalPages)) {
-      setPage(Math.max(1, totalPages));
-    }
-  }, [data, page, totalPages]);
+  if (data && page > Math.max(1, totalPages)) {
+    setPage(Math.max(1, totalPages));
+  }
 
   const openAddToProjects = async (paletteId: number) => {
-    const authenticated = await handleAddToProjects(paletteId);
+    const authenticated = await handleAddToProjects();
 
     if (!authenticated) return;
 
@@ -236,7 +233,12 @@ export default function ProjectPage() {
           />
 
           <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuItem onClick={() => setEditProjectOpen(true)}>
+            <DropdownMenuItem
+              onClick={() => {
+                setEditProjectSession((session) => session + 1);
+                setEditProjectOpen(true);
+              }}
+            >
               <Pencil />
               Edit project
             </DropdownMenuItem>
@@ -315,6 +317,7 @@ export default function ProjectPage() {
       )}
 
       <CreateProjectDialog
+        key={editProjectSession}
         open={editProjectOpen}
         onOpenChange={setEditProjectOpen}
         project={project}

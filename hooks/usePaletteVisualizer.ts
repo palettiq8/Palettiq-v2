@@ -123,13 +123,15 @@ export function usePaletteVisualizer(palette: VisualizerPalette) {
     hasChanges,
     setTemplate: (value: TemplateType) =>
       dispatch({ type: "setTemplate", template: value }),
-    setTheme: (value: ThemeMode) => dispatch({ type: "setTheme", theme: value }),
+    setTheme: (value: ThemeMode) =>
+      dispatch({ type: "setTheme", theme: value }),
     setViewport,
     setRoleColor: (role: ColorRole, hex: string) =>
       dispatch({ type: "setRoleColor", role, hex }),
     shuffleColors,
     resetRole: (role: ColorRole) => dispatch({ type: "resetRole", role }),
     resetAll: () => dispatch({ type: "resetAllOverrides" }),
+    resetForPalette: () => dispatch({ type: "resetForPalette" }),
     undo: () => dispatch({ type: "undo" }),
     redo: () => dispatch({ type: "redo" }),
     resetVisualizer: () => {

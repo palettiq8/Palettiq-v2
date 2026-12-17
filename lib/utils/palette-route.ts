@@ -1,3 +1,5 @@
+const CANONICAL_PALETTE_ID_PATTERN = /^[1-9]\d*$/;
+
 export interface ParsedPaletteParam {
   id: number;
   slug: string;
@@ -8,10 +10,14 @@ export function parsePaletteParam(value: string): ParsedPaletteParam | null {
 
   if (separatorIndex === -1) return null;
 
-  const id = Number(value.slice(0, separatorIndex));
+  const idSegment = value.slice(0, separatorIndex);
   const slug = value.slice(separatorIndex + 1);
 
-  if (!Number.isSafeInteger(id) || id <= 0 || !slug) return null;
+  if (!CANONICAL_PALETTE_ID_PATTERN.test(idSegment) || !slug) return null;
+
+  const id = Number(idSegment);
+
+  if (!Number.isSafeInteger(id)) return null;
 
   return { id, slug };
 }

@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { SiInstagram, SiPinterest, SiX } from "@icons-pack/react-simple-icons";
 import Image from "next/image";
 import { FooterBrand } from "./FooterBrand";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { useAuthDialogStore } from "@/store/useAuthDialogStore";
+
+const subscribeToNothing = () => () => {};
+const getClientYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
 
 interface ResourceLink {
   label: string;
@@ -29,16 +34,19 @@ const legalLinks = [
 ];
 
 export function Footer() {
-  const [year, setYear] = useState<number | null>(null);
-  const { user, isAuthenticated } = useAuth();
+  const year = useSyncExternalStore(
+    subscribeToNothing,
+    getClientYear,
+    getServerYear,
+  );
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const openAuthDialog = useAuthDialogStore((state) => state.openAuthDialog);
 
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
-  const resolveHref = (link: (typeof resourceLinks)[number]) => {
+  const resolveHref = (
+    link: (typeof resourceLinks)[number],
+  ): string | null => {
     if (link.requiresAuth) {
-      return isAuthenticated && user ? `/a/${user.id}/settings` : "/";
+      return isAuthenticated && user ? `/a/${user.id}/settings` : null;
     }
 
     return link.href;
@@ -77,16 +85,40 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold">Resources</h3>
             <ul className="mt-5 space-y-3">
-              {resourceLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={resolveHref(link)}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {resourceLinks.map((link) => {
+                const href = resolveHref(link);
+
+                if (href === null) {
+                  return (
+                    <li key={link.label}>
+                      {isLoading ? (
+                        <span className="text-sm text-muted-foreground">
+                          {link.label}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={openAuthDialog}
+                          className="text-left text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          {link.label}
+                        </button>
+                      )}
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={link.label}>
+                    <Link
+                      href={href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -168,7 +200,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 border-t border-border py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year ?? "2026"} Palettiq. All rights reserved.</p>
+          <p>© {year} Palettiq. All rights reserved.</p>
 
           <p>Made for people who love color.</p>
         </div>

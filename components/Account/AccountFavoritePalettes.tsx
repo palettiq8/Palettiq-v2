@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Palette as PaletteIcon } from "lucide-react";
 
 import { EmptyState } from "@/components/EmptyState";
@@ -50,16 +50,12 @@ export function AccountFavoritePalettes() {
   );
   const [addToProjectsOpen, setAddToProjectsOpen] = useState(false);
 
-  useEffect(() => {
-    if (!data) return;
-
-    if (page > Math.max(1, totalPages)) {
-      setPage(Math.max(1, totalPages));
-    }
-  }, [data, page, totalPages]);
+  if (data && page > Math.max(1, totalPages)) {
+    setPage(Math.max(1, totalPages));
+  }
 
   const openAddToProjects = async (paletteId: number) => {
-    const authenticated = await handleAddToProjects(paletteId);
+    const authenticated = await handleAddToProjects();
 
     if (!authenticated) return;
 

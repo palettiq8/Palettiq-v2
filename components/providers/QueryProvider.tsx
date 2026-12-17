@@ -2,11 +2,15 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
 
 import { createClient } from "@/lib/supabase/client";
-import { favoritePaletteQueryKey } from "@/hooks/queries/usePaletteFavorites";
-import { normalSavedPaletteQueryKey } from "@/hooks/queries/usePaletteSaves";
+import {
+  clearUserScopedQueries,
+  shouldClearUserScopedQueries,
+} from "@/lib/query-keys";
+import { QueryAuthContext, type QueryUserId } from "./QueryAuthContext";
 
 interface QueryProviderProps {
   children: React.ReactNode;
@@ -26,44 +30,71 @@ export default function QueryProvider({ children }: QueryProviderProps) {
       }),
   );
 
+  const [userId, setUserId] = useState<QueryUserId>(undefined);
+  const previousUserIdRef = useRef<string | null | undefined>(undefined);
+
   useEffect(() => {
     const supabase = createClient();
+    let active = true;
+    let authEventReceived = false;
+
+    const applyAuthSession = (
+      event: string,
+      session: Session | null,
+      applyCacheRule: boolean,
+    ) => {
+      const nextUserId =
+        event === "SIGNED_OUT" ? null : (session?.user?.id ?? null);
+
+      if (
+        applyCacheRule &&
+        shouldClearUserScopedQueries(
+          event,
+          previousUserIdRef.current,
+          nextUserId,
+        )
+      ) {
+        clearUserScopedQueries(queryClient);
+      }
+
+      previousUserIdRef.current = nextUserId;
+
+      if (active) {
+        setUserId(nextUserId);
+      }
+    };
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_OUT") {
-        void queryClient.cancelQueries({
-          queryKey: favoritePaletteQueryKey,
-        });
-
-        void queryClient.cancelQueries({
-          queryKey: normalSavedPaletteQueryKey,
-        });
-
-        queryClient.setQueryData(favoritePaletteQueryKey, []);
-        queryClient.setQueryData(normalSavedPaletteQueryKey, []);
-      }
-
-      if (event === "SIGNED_IN") {
-        void queryClient.invalidateQueries({
-          queryKey: favoritePaletteQueryKey,
-        });
-
-        void queryClient.invalidateQueries({
-          queryKey: normalSavedPaletteQueryKey,
-        });
-      }
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      authEventReceived = true;
+      applyAuthSession(event, session, true);
     });
 
+    void supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        if (!active || authEventReceived) return;
+
+        applyAuthSession("INITIAL_SESSION", session, false);
+      })
+      .catch(() => {
+        if (!active || authEventReceived) return;
+
+        applyAuthSession("INITIAL_SESSION", null, false);
+      });
+
     return () => {
+      active = false;
       subscription.unsubscribe();
     };
   }, [queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {children}
+      <QueryAuthContext.Provider value={userId}>
+        {children}
+      </QueryAuthContext.Provider>
     </QueryClientProvider>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import {
@@ -39,8 +39,10 @@ export default function CreateProjectDialog({
   onOpenChange,
   project,
 }: CreateProjectDialogProps) {
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
+  const [name, setName] = useState(project?.name ?? "");
+  const [description, setDescription] = useState(
+    project?.description ?? "",
+  );
 
   const createProjectMutation = useCreateProject();
   const updateProjectMutation = useUpdateProject();
@@ -55,16 +57,6 @@ export default function CreateProjectDialog({
     createProjectMutation.reset();
     updateProjectMutation.reset();
   }
-
-  useEffect(() => {
-    if (!open) return;
-
-    setName(project?.name ?? "");
-    setDescription(project?.description ?? "");
-
-    createProjectMutation.reset();
-    updateProjectMutation.reset();
-  }, [open, project]);
 
   function handleOpenChange(value: boolean) {
     if (!value && isPending) return;

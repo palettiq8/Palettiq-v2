@@ -73,19 +73,21 @@ async function PaletteDetailsContent({ params }: PaletteDetailsPageProps) {
   await connection();
 
   const { palette: paletteParam } = await params;
+  const parsed = parsePaletteParam(paletteParam);
 
-  const separatorIndex = paletteParam.indexOf("-");
-
-  if (separatorIndex === -1) {
+  if (!parsed) {
     notFound();
   }
 
-  const id = Number(paletteParam.slice(0, separatorIndex));
-  const slug = paletteParam.slice(separatorIndex + 1);
+  const { id, slug } = parsed;
 
-  if (!Number.isSafeInteger(id) || id <= 0 || !slug) {
-    notFound();
-  }
+  const similarPalettesPromise = fetchSimilarPalettes(id).catch((error) => {
+    console.error(
+      `[palette-details] Failed to load similar palettes for palette ${id}`,
+      error,
+    );
+    return [];
+  });
 
   const paletteData = await fetchPaletteById(id);
 
@@ -99,13 +101,7 @@ async function PaletteDetailsContent({ params }: PaletteDetailsPageProps) {
     permanentRedirect(`/palettes/${id}-${canonicalSlug}`);
   }
 
-  const similarPalettes = await fetchSimilarPalettes(id).catch((error) => {
-    console.error(
-      `[palette-details] Failed to load similar palettes for palette ${id}`,
-      error,
-    );
-    return [];
-  });
+  const similarPalettes = await similarPalettesPromise;
 
   const paletteUrl = `${SITE_URL}/palettes/${id}-${canonicalSlug}`;
   const paletteDescription =

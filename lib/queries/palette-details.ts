@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cache } from "react";
+
 import type {
   PaletteCardData,
   PaletteDetailServerData,
@@ -16,7 +18,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { parseRandomPalettePoolInput } from "@/lib/utils/random-palette-pool";
 
-export async function fetchPaletteById(
+async function fetchPaletteByIdUncached(
   id: number,
 ): Promise<PaletteDetailServerData | null> {
   const supabase = await createClient();
@@ -64,7 +66,9 @@ export async function fetchPaletteById(
   };
 }
 
-export async function fetchVisualizerPaletteById(
+export const fetchPaletteById = cache(fetchPaletteByIdUncached);
+
+async function fetchVisualizerPaletteByIdUncached(
   id: number,
 ): Promise<VisualizerPalette | null> {
   const supabase = await createClient();
@@ -84,6 +88,10 @@ export async function fetchVisualizerPaletteById(
 
   return mapVisualizerPaletteRow(data);
 }
+
+export const fetchVisualizerPaletteById = cache(
+  fetchVisualizerPaletteByIdUncached,
+);
 
 export async function fetchSimilarPalettes(
   paletteId: number,

@@ -136,7 +136,7 @@ export async function savePaletteToProjects({
   };
 }
 
-export async function fetchNormalSavedPaletteIds() {
+export async function fetchNormalSavedPaletteIds(expectedUserId?: string) {
   const supabase = createClient();
 
   const {
@@ -145,6 +145,10 @@ export async function fetchNormalSavedPaletteIds() {
   } = await supabase.auth.getUser();
 
   if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
     throw new Error("Unable to verify your session. Please try again.");
   }
 
@@ -163,7 +167,7 @@ export async function fetchNormalSavedPaletteIds() {
   return (data ?? []).map((item) => item.palette_id);
 }
 
-export async function fetchRecentNormalSavedPalettes() {
+export async function fetchRecentNormalSavedPalettes(expectedUserId?: string) {
   const supabase = createClient();
 
   const {
@@ -174,6 +178,11 @@ export async function fetchRecentNormalSavedPalettes() {
   if (authError) {
     throw new Error("Unable to verify your session. Please try again.");
   }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
   if (!user) return [];
 
   const { data, error } = await supabase
@@ -254,10 +263,10 @@ interface FetchNormalSavedPalettesParams {
   pageSize: number;
 }
 
-export async function fetchNormalSavedPalettes({
-  page,
-  pageSize,
-}: FetchNormalSavedPalettesParams) {
+export async function fetchNormalSavedPalettes(
+  { page, pageSize }: FetchNormalSavedPalettesParams,
+  expectedUserId?: string,
+) {
   const supabase = createClient();
 
   const {
@@ -266,6 +275,10 @@ export async function fetchNormalSavedPalettes({
   } = await supabase.auth.getUser();
 
   if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
     throw new Error("Unable to verify your session. Please try again.");
   }
 
@@ -327,11 +340,10 @@ interface FetchProjectPalettesParams {
   pageSize: number;
 }
 
-export async function fetchProjectPalettes({
-  projectId,
-  page,
-  pageSize,
-}: FetchProjectPalettesParams) {
+export async function fetchProjectPalettes(
+  { projectId, page, pageSize }: FetchProjectPalettesParams,
+  expectedUserId?: string,
+) {
   const supabase = createClient();
 
   const {
@@ -340,6 +352,10 @@ export async function fetchProjectPalettes({
   } = await supabase.auth.getUser();
 
   if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
     throw new Error("Unable to verify your session. Please try again.");
   }
 

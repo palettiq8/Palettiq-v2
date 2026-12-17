@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -40,20 +40,13 @@ export function ProfileEditSheet({
   profile,
   onProfileUpdated,
 }: ProfileEditSheetProps) {
-  const [username, setUsername] = useState("");
-  const [displayName, setDisplayName] = useState("");
-  const [bio, setBio] = useState("");
-  const [website, setWebsite] = useState("");
+  const [username, setUsername] = useState(profile?.username ?? "");
+  const [displayName, setDisplayName] = useState(
+    profile?.display_name ?? "",
+  );
+  const [bio, setBio] = useState(profile?.bio ?? "");
+  const [website, setWebsite] = useState(profile?.website ?? "");
   const [isSaving, setIsSaving] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-
-    setUsername(profile?.username ?? "");
-    setDisplayName(profile?.display_name ?? "");
-    setBio(profile?.bio ?? "");
-    setWebsite(profile?.website ?? "");
-  }, [open, profile]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

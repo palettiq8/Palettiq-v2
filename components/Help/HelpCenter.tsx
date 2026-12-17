@@ -19,10 +19,13 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { EmptyState } from "@/components/EmptyState";
+import { useAuth } from "@/hooks/useAuth";
+import { useAuthDialogStore } from "@/store/useAuthDialogStore";
 
 interface HelpLink {
   label: string;
-  href: string;
+  href?: string;
+  action?: "open-auth";
 }
 
 interface HelpAnswer {
@@ -74,7 +77,7 @@ const HELP_CATEGORIES: HelpCategory[] = [
             "No. You can browse, search, filter, and sort palettes, view palette details, use the visualizer, and download palettes without signing in.",
             "An account is needed only for account features such as saving palettes, favorites, projects, and your profile.",
           ],
-          links: [{ label: "Create an account", href: "/" }],
+          links: [{ label: "Create an account", action: "open-auth" }],
         },
       },
       {
@@ -682,6 +685,8 @@ function matchesQuestion(question: HelpQuestion, query: string): boolean {
 export function HelpCenter() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const { user, isAuthenticated } = useAuth();
+  const openAuthDialog = useAuthDialogStore((state) => state.openAuthDialog);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -830,15 +835,44 @@ export function HelpCenter() {
 
                         {question.answer.links && (
                           <div className="flex flex-wrap gap-2">
-                            {question.answer.links.map((link) => (
-                              <Link
-                                key={link.href + link.label}
-                                href={link.href}
-                                className="rounded-full border px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-                              >
-                                {link.label}
-                              </Link>
-                            ))}
+                            {question.answer.links.map((link) => {
+                              if (link.action === "open-auth") {
+                                if (isAuthenticated && user) {
+                                  return (
+                                    <Link
+                                      key={link.label}
+                                      href={`/a/${user.id}`}
+                                      className="rounded-full border px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                                    >
+                                      Go to your account
+                                    </Link>
+                                  );
+                                }
+
+                                return (
+                                  <button
+                                    key={link.label}
+                                    type="button"
+                                    onClick={openAuthDialog}
+                                    className="rounded-full border px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                                  >
+                                    {link.label}
+                                  </button>
+                                );
+                              }
+
+                              if (!link.href) return null;
+
+                              return (
+                                <Link
+                                  key={link.href + link.label}
+                                  href={link.href}
+                                  className="rounded-full border px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                                >
+                                  {link.label}
+                                </Link>
+                              );
+                            })}
                           </div>
                         )}
                       </AccordionContent>

@@ -93,7 +93,7 @@ export function usePaletteActions(
     );
   };
 
-  const handleAddToProjects = async (paletteId: number) => {
+  const handleAddToProjects = async () => {
     if (!(await checkAuthentication())) return false;
     return true;
   };

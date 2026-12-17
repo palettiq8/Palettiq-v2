@@ -179,6 +179,7 @@ export const usePalettesExploreStore = create<PalettesExploreState>(
     clearFilters: () =>
       set({
         filters: createEmptyPaletteFilters(),
+        appliedFilters: createEmptyPaletteFilters(),
         similarPalette: null,
       }),
 

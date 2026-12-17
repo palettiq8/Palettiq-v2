@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { cn } from "cn";
+import { SITE_URL } from "@/lib/seo";
+
+const SITE_HOST = new URL(SITE_URL).host;
 
 const LEGAL_LINKS = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
@@ -85,10 +88,10 @@ export function LegalPage({
           <li>
             <span className="text-muted-foreground">Website: </span>
             <a
-              href="https://www.palettiq.net"
+              href={SITE_URL}
               className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
             >
-              www.palettiq.net
+              {SITE_HOST}
             </a>
           </li>
         </ul>

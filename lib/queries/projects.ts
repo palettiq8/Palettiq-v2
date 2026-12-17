@@ -9,7 +9,10 @@ function escapeLikePattern(value: string) {
   return value.replace(/[\\%_]/g, "\\$&");
 }
 
-export async function fetchProjects({ search = "" }: FetchProjectsParams = {}) {
+export async function fetchProjects(
+  { search = "" }: FetchProjectsParams = {},
+  expectedUserId?: string,
+) {
   const supabase = createClient();
 
   const {
@@ -18,6 +21,10 @@ export async function fetchProjects({ search = "" }: FetchProjectsParams = {}) {
   } = await supabase.auth.getUser();
 
   if (authError) {
+    throw new Error("Unable to verify your session. Please try again.");
+  }
+
+  if (expectedUserId !== undefined && user?.id !== expectedUserId) {
     throw new Error("Unable to verify your session. Please try again.");
   }
 

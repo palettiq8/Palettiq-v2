@@ -121,16 +121,6 @@ function getRGB(hex: string): RGB {
   return color;
 }
 
-function formatHEX(hex: string): string {
-  const normalized = normalizeHex(hex);
-
-  if (!normalized) {
-    throw new Error(`Invalid HEX color: ${hex}`);
-  }
-
-  return normalized;
-}
-
 function formatRGB(hex: string): string {
   const { r, g, b } = getRGB(hex);
 

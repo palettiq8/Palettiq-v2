@@ -24,16 +24,17 @@ export async function FeaturedPalettes() {
           id="featured-palettes"
           className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
         >
-          Today's Palettes
+          Today&apos;s Palettes
         </h2>
 
         {palettes.map((palette) => (
-          <Link
+          <Button
             key={palette.id}
-            href={getPaletteHref(palette.id, palette.slug)}
+            variant={"outline"}
+            nativeButton={false}
+            render={<Link href={getPaletteHref(palette.id, palette.slug)} />}
           >
-            <Button variant={"outline"}>
-              <span
+            <span
               aria-hidden
               className="flex h-4 w-12 shrink-0 overflow-hidden rounded-full ring-1 ring-border"
             >
@@ -46,8 +47,7 @@ export async function FeaturedPalettes() {
               ))}
             </span>
             {palette.name}
-            </Button>
-          </Link>
+          </Button>
         ))}
       </div>
     </section>

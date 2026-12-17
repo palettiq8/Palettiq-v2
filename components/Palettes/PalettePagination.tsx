@@ -20,15 +20,12 @@ interface PalettePaginationProps {
 export function PalettePagination({
   page,
   totalPages,
-  pageSize,
   totalCount,
   onPageChange,
 }: PalettePaginationProps) {
   if (totalPages <= 1 || totalCount <= 0) return null;
 
   const currentPage = Math.min(Math.max(1, page), totalPages);
-  const startItem = (currentPage - 1) * pageSize + 1;
-  const endItem = Math.min(currentPage * pageSize, totalCount);
 
   return (
     <div className="mt-8 flex flex-col items-center gap-3">
@@ -99,9 +96,6 @@ export function PalettePagination({
         </PaginationContent>
       </Pagination>
 
-      {/* <p className="text-xs text-muted-foreground" aria-live="polite">
-        Showing {startItem}–{endItem} of {totalCount} palettes
-      </p> */}
     </div>
   );
 }

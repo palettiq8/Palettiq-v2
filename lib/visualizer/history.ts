@@ -21,6 +21,7 @@ export type VisualizerAction =
   | { type: "setTemplate"; template: TemplateType }
   | { type: "setTheme"; theme: ThemeMode }
   | { type: "resetToDefaults" }
+  | { type: "resetForPalette" }
   | { type: "undo" }
   | { type: "redo" };
 
@@ -119,6 +120,18 @@ export function reducer(
 
     case "resetToDefaults": {
       return { past: [], present: createDefaultSnapshot(), future: [] };
+    }
+
+    case "resetForPalette": {
+      return {
+        past: [],
+        present: {
+          overrides: {},
+          template: state.present.template,
+          theme: state.present.theme,
+        },
+        future: [],
+      };
     }
 
     case "undo": {

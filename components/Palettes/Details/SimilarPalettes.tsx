@@ -40,7 +40,7 @@ export function SimilarPalettes({ palettes }: SimilarPalettesProps) {
   if (palettes.length === 0) return null;
 
   const openAddToProjects = async (paletteId: number) => {
-    const authenticated = await handleAddToProjects(paletteId);
+    const authenticated = await handleAddToProjects();
 
     if (!authenticated) return;
 

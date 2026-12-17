@@ -9,7 +9,7 @@ export default function FavoritePalettesPage() {
         </h1>
 
         <p className="mt-1 text-sm text-muted-foreground">
-          All the color palettes you've marked as favorite.
+          All the color palettes you&apos;ve marked as favorite.
         </p>
       </div>
 

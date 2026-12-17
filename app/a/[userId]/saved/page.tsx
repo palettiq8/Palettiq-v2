@@ -7,7 +7,7 @@ export default function SavedPalettesPage() {
         <h1 className="text-xl font-semibold tracking-tight">Saved Palettes</h1>
 
         <p className="mt-1 text-sm text-muted-foreground">
-          All the color palettes you've saved.
+          All the color palettes you&apos;ve saved.
         </p>
       </div>
 
