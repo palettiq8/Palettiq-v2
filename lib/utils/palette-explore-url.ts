@@ -74,6 +74,29 @@ export function parsePaletteExploreUrl(
   };
 }
 
+export function buildPaletteExploreHref(
+  state: PaletteExploreUrlState,
+): string {
+  const queryString = serializePaletteExploreUrl(state);
+
+  return queryString ? `/?${queryString}` : "/";
+}
+
+export function togglePaletteFilterValue(
+  filters: PaletteFilters,
+  key: PaletteFilterKey,
+  value: string,
+): PaletteFilters {
+  const selected = filters[key];
+
+  return {
+    ...filters,
+    [key]: selected.includes(value)
+      ? selected.filter((item) => item !== value)
+      : [...selected, value],
+  };
+}
+
 export function serializePaletteExploreUrl(
   state: PaletteExploreUrlState,
 ): string {

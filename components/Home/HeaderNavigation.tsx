@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useState, type FormEvent } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 import { Search } from "lucide-react";
 import {
@@ -11,10 +11,15 @@ import {
 } from "@/components/ui/input-group";
 
 import PaletteFiltersDrawer from "@/components/Palettes/PaletteFiltersDrawer";
-import { usePalettesExploreStore } from "@/store/usePalettesExploreStore";
+import { isPaletteLandingPath } from "@/lib/palette-landings";
+import { buildPaletteExploreHref } from "@/lib/utils/palette-explore-url";
+import {
+  createEmptyPaletteFilters,
+  usePalettesExploreStore,
+} from "@/store/usePalettesExploreStore";
 
 export function arePaletteControlsHidden(pathname: string) {
-  return pathname !== "/";
+  return pathname !== "/" && !isPaletteLandingPath(pathname);
 }
 
 function HeaderSearchContent() {
@@ -29,6 +34,10 @@ function HeaderSearchContent() {
 
   if (isHiddenPage) return null;
 
+  if (isPaletteLandingPath(pathname)) {
+    return <LandingHeaderSearch key={pathname} />;
+  }
+
   return (
     <InputGroup className="w-full">
       <InputGroupInput
@@ -41,6 +50,61 @@ function HeaderSearchContent() {
         <Search />
       </InputGroupAddon>
     </InputGroup>
+  );
+}
+
+function LandingHeaderSearch() {
+  const router = useRouter();
+  const [searchValue, setSearchValue] = useState("");
+  const setExploreStateFromUrl = usePalettesExploreStore(
+    (state) => state.setExploreStateFromUrl,
+  );
+  const setSimilarPalette = usePalettesExploreStore(
+    (state) => state.setSimilarPalette,
+  );
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const query = searchValue.trim();
+    const filters = createEmptyPaletteFilters();
+
+    setExploreStateFromUrl({
+      filters,
+      sortBy: "all",
+      searchQuery: query,
+    });
+    setSimilarPalette(null);
+
+    router.push(
+      buildPaletteExploreHref({
+        filters,
+        sortBy: "all",
+        searchQuery: query,
+        page: 1,
+      }),
+    );
+  };
+
+  return (
+    <form
+      role="search"
+      className="w-full"
+      onSubmit={handleSubmit}
+      aria-label="Search palettes"
+    >
+      <InputGroup className="w-full">
+        <InputGroupInput
+          placeholder="Search palettes by name..."
+          aria-label="Search palettes by name"
+          value={searchValue}
+          onChange={(event) => setSearchValue(event.target.value)}
+        />
+        <InputGroupAddon>
+          <Search />
+        </InputGroupAddon>
+      </InputGroup>
+    </form>
   );
 }
 

@@ -41,6 +41,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
+import { useLandingHomeLinkReset } from "@/hooks/useLandingHomeLinkReset";
 import { useAuthDialogStore } from "@/store/useAuthDialogStore";
 import { useFiltersDrawerStore } from "@/store/useFiltersDrawerStore";
 import SavePalettesDialog from "@/components/Auth/SavePalettesDialog";
@@ -57,12 +58,13 @@ const menuRowClassName =
 export default function Header() {
   const { user, isAuthenticated, isLoading, signOut } = useAuth();
   const router = useRouter();
+  const handleHomeLinkClick = useLandingHomeLinkReset();
 
   return (
     <Suspense fallback={null}>
       <header className="sticky top-0 z-50 flex h-14 w-full shrink-0 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur-xl sm:px-4">
         <div className="flex shrink-0 items-center gap-2">
-          <Link href={"/"}>
+          <Link href={"/"} onClick={handleHomeLinkClick}>
             <Image
               src="/logo.svg"
               alt="Palettiq Logo"
@@ -132,6 +134,7 @@ export default function Header() {
                   onClick={() => {
                     void signOut()
                       .then(() => {
+                        handleHomeLinkClick();
                         router.push("/");
                         router.refresh();
                       })
@@ -157,7 +160,7 @@ export default function Header() {
             variant={"ghost"}
             nativeButton={false}
             className="hidden xl:inline-flex"
-            render={<Link href={"/"} />}
+            render={<Link href={"/"} onClick={handleHomeLinkClick} />}
           >
             Palettes
           </Button>
@@ -223,6 +226,7 @@ function MobileMenu({
 
   const [open, setOpen] = useState(false);
 
+  const handleHomeLinkClick = useLandingHomeLinkReset();
   const openAuthDialog = useAuthDialogStore((state) => state.openAuthDialog);
   const openFiltersDrawer = useFiltersDrawerStore(
     (state) => state.openFiltersDrawer,
@@ -262,7 +266,14 @@ function MobileMenu({
         </SheetHeader>
 
         <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-3">
-          <Link href="/" onClick={closeMenu} className={menuRowClassName}>
+          <Link
+            href="/"
+            onClick={(event) => {
+              handleHomeLinkClick(event);
+              closeMenu();
+            }}
+            className={menuRowClassName}
+          >
             <Palette className="size-4 shrink-0" />
             <span className="flex-1">Palettes</span>
           </Link>

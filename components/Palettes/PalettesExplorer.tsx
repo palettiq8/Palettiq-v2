@@ -18,9 +18,15 @@ import PaletteSkeleton from "./PaletteSkeleton";
 
 const PAGE_SIZE = 99;
 
-export default function PalettesExplorer() {
+interface PalettesExplorerProps {
+  landingPath?: string;
+}
+
+export default function PalettesExplorer({
+  landingPath,
+}: PalettesExplorerProps = {}) {
   const { page, debouncedSearch, appliedFilters, sortBy, handlePageChange } =
-    usePaletteExploreUrl();
+    usePaletteExploreUrl(landingPath);
 
   const { data, isPending, isError } = usePalettes({
     filters: appliedFilters,
@@ -83,7 +89,7 @@ export default function PalettesExplorer() {
   if (similarPalette !== null) {
     return (
       <div className="w-full p-4 pt-0">
-        <div className="mb-4 flex items-center justify-between gap-3 sm:items-start sm:gap-4">
+        <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <h2 className="truncate text-sm font-medium tracking-tight">
               Similar palettes
@@ -111,7 +117,7 @@ export default function PalettesExplorer() {
             onClick={() => setSimilarPalette(null)}
           >
             <ArrowLeft />
-            <span className="hidden sm:inline">Back to explore</span>
+            <span className="hidden sm:inline">Back</span>
           </Button>
         </div>
 

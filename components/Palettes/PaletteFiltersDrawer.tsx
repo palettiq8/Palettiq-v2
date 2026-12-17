@@ -1,7 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
+
+import { getPaletteLandingByPath } from "@/lib/palette-landings";
+import { buildPaletteExploreHref } from "@/lib/utils/palette-explore-url";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +32,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 import {
+  createEmptyPaletteFilters,
   usePalettesExploreStore,
   PALETTE_FILTER_GROUPS,
 } from "@/store/usePalettesExploreStore";
@@ -38,6 +43,9 @@ export default function PaletteFiltersDrawer({
 }: {
   showTrigger?: boolean;
 }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const landing = getPaletteLandingByPath(pathname);
   const [search, setSearch] = useState("");
 
   const isOpen = useFiltersDrawerStore((state) => state.isOpen);
@@ -47,10 +55,63 @@ export default function PaletteFiltersDrawer({
   const toggleFilter = usePalettesExploreStore((state) => state.toggleFilter);
   const clearFilters = usePalettesExploreStore((state) => state.clearFilters);
   const applyFilters = usePalettesExploreStore((state) => state.applyFilters);
+  const sortBy = usePalettesExploreStore((state) => state.sortBy);
+  const searchQuery = usePalettesExploreStore((state) => state.searchQuery);
+  const setExploreStateFromUrl = usePalettesExploreStore(
+    (state) => state.setExploreStateFromUrl,
+  );
 
   const appliedFilters = usePalettesExploreStore(
     (state) => state.appliedFilters,
   );
+
+  const handleClearFilters = () => {
+    if (!landing) {
+      clearFilters();
+      return;
+    }
+
+    const nextFilters = createEmptyPaletteFilters();
+
+    setExploreStateFromUrl({
+      filters: nextFilters,
+      sortBy,
+      searchQuery,
+    });
+
+    setIsOpen(false);
+    router.push(
+      buildPaletteExploreHref({
+        filters: nextFilters,
+        sortBy,
+        searchQuery,
+        page: 1,
+      }),
+    );
+  };
+
+  const handleApplyFilters = () => {
+    if (!landing) {
+      applyFilters();
+      return;
+    }
+
+    setExploreStateFromUrl({
+      filters,
+      sortBy,
+      searchQuery,
+    });
+
+    setIsOpen(false);
+    router.push(
+      buildPaletteExploreHref({
+        filters,
+        sortBy,
+        searchQuery,
+        page: 1,
+      }),
+    );
+  };
 
   const activeCount = Object.values(appliedFilters).reduce(
     (total, values) => total + values.length,
@@ -214,7 +275,7 @@ export default function PaletteFiltersDrawer({
               size="lg"
               variant="outline"
               className="flex-1"
-              onClick={clearFilters}
+              onClick={handleClearFilters}
               disabled={draftFilterCount === 0}
             >
               Clear all
@@ -222,7 +283,11 @@ export default function PaletteFiltersDrawer({
 
             <DrawerClose
               render={
-                <Button size="lg" className="flex-1" onClick={applyFilters}>
+                <Button
+                  size="lg"
+                  className="flex-1"
+                  onClick={handleApplyFilters}
+                >
                   Apply Filters
                   {draftFilterCount > 0 && ` (${draftFilterCount})`}
                 </Button>

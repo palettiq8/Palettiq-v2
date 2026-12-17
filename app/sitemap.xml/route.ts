@@ -12,6 +12,7 @@ export async function GET() {
 
   const sitemapUrls = [
     `${SITE_URL}/sitemaps/pages.xml`,
+    `${SITE_URL}/sitemaps/landing-pages.xml`,
     ...Array.from({ length: palettePageCount }, (_, index) =>
       getPaletteSitemapPageUrl(index + 1),
     ),

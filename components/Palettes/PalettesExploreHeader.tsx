@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDownIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import COLOR_FAMILIES from "@/lib/filters/color_families";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  buildPaletteExploreHref,
+  togglePaletteFilterValue,
+} from "@/lib/utils/palette-explore-url";
 import { HorizontalWheel } from "../HorizontalWheel";
 import {
   SORT_OPTIONS,
@@ -21,7 +26,14 @@ import {
   usePalettesExploreStore,
 } from "@/store/usePalettesExploreStore";
 
-export default function PalettesExploreHeader() {
+interface PalettesExploreHeaderProps {
+  landingPath?: string;
+}
+
+export default function PalettesExploreHeader({
+  landingPath,
+}: PalettesExploreHeaderProps) {
+  const router = useRouter();
   const appliedFilters = usePalettesExploreStore(
     (state) => state.appliedFilters,
   );
@@ -30,9 +42,41 @@ export default function PalettesExploreHeader() {
   );
 
   const sortBy = usePalettesExploreStore((state) => state.sortBy);
+  const searchQuery = usePalettesExploreStore((state) => state.searchQuery);
   const setSortBy = usePalettesExploreStore((state) => state.setSortBy);
+  const setExploreStateFromUrl = usePalettesExploreStore(
+    (state) => state.setExploreStateFromUrl,
+  );
 
   const current = SORT_OPTIONS.find((option) => option.value === sortBy);
+
+  const handleToggleColorFamily = (familyName: string) => {
+    if (!landingPath) {
+      toggleAndApplyFilter("color_families", familyName);
+      return;
+    }
+
+    const nextFilters = togglePaletteFilterValue(
+      appliedFilters,
+      "color_families",
+      familyName,
+    );
+
+    setExploreStateFromUrl({
+      filters: nextFilters,
+      sortBy,
+      searchQuery,
+    });
+
+    router.push(
+      buildPaletteExploreHref({
+        filters: nextFilters,
+        sortBy,
+        searchQuery,
+        page: 1,
+      }),
+    );
+  };
 
   return (
     <div className="w-full flex items-center justify-between gap-4 p-4 pt-8">
@@ -46,9 +90,7 @@ export default function PalettesExploreHeader() {
               variant={isActive ? "secondary" : "outline"}
               aria-pressed={isActive}
               className="shrink-0"
-              onClick={() =>
-                toggleAndApplyFilter("color_families", family.name)
-              }
+              onClick={() => handleToggleColorFamily(family.name)}
             >
               <span
                 className="size-3 rounded-full ring-1 ring-foreground/25"

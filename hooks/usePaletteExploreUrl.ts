@@ -11,8 +11,9 @@ import {
   serializePaletteExploreUrl,
 } from "@/lib/utils/palette-explore-url";
 
-export function usePaletteExploreUrl() {
+export function usePaletteExploreUrl(landingPath?: string) {
   const [page, setPage] = useState(1);
+  const [isExploreStateRestored, setIsExploreStateRestored] = useState(false);
 
   const appliedFilters = usePalettesExploreStore(
     (state) => state.appliedFilters,
@@ -32,7 +33,33 @@ export function usePaletteExploreUrl() {
   } | null>(null);
 
   useEffect(() => {
-    if (previousQueryStateRef.current === null) return;
+    if (landingPath) {
+      const landingPrevious = previousQueryStateRef.current;
+
+      if (landingPrevious) {
+        const filtersChanged =
+          JSON.stringify(landingPrevious.filters) !==
+          JSON.stringify(appliedFilters);
+        const sortChanged = landingPrevious.sortBy !== sortBy;
+        const searchChanged =
+          landingPrevious.searchQuery !== debouncedSearch;
+
+        if (filtersChanged || sortChanged || searchChanged) {
+          setPage(1);
+        }
+      }
+
+      previousQueryStateRef.current = {
+        filters: appliedFilters,
+        sortBy,
+        searchQuery: debouncedSearch,
+      };
+      return;
+    }
+
+    if (!isExploreStateRestored || previousQueryStateRef.current === null) {
+      return;
+    }
 
     const previous = previousQueryStateRef.current;
     const filtersChanged =
@@ -75,9 +102,18 @@ export function usePaletteExploreUrl() {
       sortBy,
       searchQuery: debouncedSearch,
     };
-  }, [appliedFilters, sortBy, debouncedSearch, page]);
+  }, [
+    landingPath,
+    isExploreStateRestored,
+    appliedFilters,
+    sortBy,
+    debouncedSearch,
+    page,
+  ]);
 
   useEffect(() => {
+    if (landingPath) return;
+
     const restoreFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       const urlState = parsePaletteExploreUrl(params);
@@ -96,13 +132,14 @@ export function usePaletteExploreUrl() {
 
       setDebouncedSearch(urlState.searchQuery);
       setPage(urlState.page);
+      setIsExploreStateRestored(true);
     };
 
     restoreFromUrl();
     window.addEventListener("popstate", restoreFromUrl);
 
     return () => window.removeEventListener("popstate", restoreFromUrl);
-  }, [setExploreStateFromUrl]);
+  }, [landingPath, setExploreStateFromUrl]);
 
   useEffect(() => {
     const timeout = setTimeout(() => {

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { FooterBrand } from "./FooterBrand";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { useLandingHomeLinkReset } from "@/hooks/useLandingHomeLinkReset";
 import { useAuthDialogStore } from "@/store/useAuthDialogStore";
 
 const subscribeToNothing = () => () => {};
@@ -41,6 +42,7 @@ export function Footer() {
   );
   const { user, isAuthenticated, isLoading } = useAuth();
   const openAuthDialog = useAuthDialogStore((state) => state.openAuthDialog);
+  const handleHomeLinkClick = useLandingHomeLinkReset();
 
   const resolveHref = (
     link: (typeof resourceLinks)[number],
@@ -60,6 +62,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Link
               href="/"
+              onClick={handleHomeLinkClick}
               aria-label="Palettiq home"
               className="inline-flex items-center gap-2"
             >
