@@ -12,10 +12,16 @@ import {
 
 export type MobileTab = "home" | "insights" | "cards" | "profile";
 
+export interface MobilePhoneTab {
+  id: string;
+  icon: LucideIcon;
+  label: string;
+}
+
 const activeInk =
   "color-mix(in oklch, var(--viz-primary) 45%, var(--viz-text))";
 
-const TABS: { id: MobileTab; icon: LucideIcon; label: string }[] = [
+const TABS: MobilePhoneTab[] = [
   { id: "home", icon: Home, label: "Home" },
   { id: "insights", icon: PieChart, label: "Insights" },
   { id: "cards", icon: CreditCard, label: "Cards" },
@@ -23,15 +29,17 @@ const TABS: { id: MobileTab; icon: LucideIcon; label: string }[] = [
 ];
 
 interface MobilePhoneFrameProps {
-  active: MobileTab;
+  active: string;
   caption: string;
   children: ReactNode;
+  tabs?: readonly MobilePhoneTab[];
 }
 
 export function MobilePhoneFrame({
   active,
   caption,
   children,
+  tabs = TABS,
 }: MobilePhoneFrameProps) {
   return (
     <div className="flex min-w-0 flex-col items-center gap-3">
@@ -76,7 +84,7 @@ export function MobilePhoneFrame({
                 backgroundColor: "var(--viz-background)",
               }}
             >
-              {TABS.map(({ id, icon: Icon, label }) => {
+              {tabs.map(({ id, icon: Icon, label }) => {
                 const isActive = id === active;
                 return (
                   <div

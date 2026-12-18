@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import { MobilePhoneFrame } from "./MobilePhoneFrame";
+import { MobileProductivityScreens } from "./MobileProductivityScreens";
 
 const accentInk =
   "color-mix(in oklch, var(--viz-primary) 35%, var(--viz-text))";
@@ -693,19 +694,23 @@ export function MobileAppTemplate() {
           "color-mix(in oklch, var(--viz-primary) 4%, var(--viz-background))",
       }}
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 @md:grid-cols-2 @4xl:grid-cols-4">
-        <MobilePhoneFrame active="home" caption="Home">
-          <MobileScreenHome />
-        </MobilePhoneFrame>
-        <MobilePhoneFrame active="insights" caption="Insights">
-          <MobileScreenInsights />
-        </MobilePhoneFrame>
-        <MobilePhoneFrame active="cards" caption="Cards">
-          <MobileScreenCards />
-        </MobilePhoneFrame>
-        <MobilePhoneFrame active="profile" caption="Profile">
-          <MobileScreenProfile />
-        </MobilePhoneFrame>
+      <div className="mx-auto max-w-6xl">
+        <div className="grid max-w-6xl grid-cols-1 gap-4 @md:grid-cols-2 @4xl:grid-cols-4">
+          <MobilePhoneFrame active="home" caption="Home">
+            <MobileScreenHome />
+          </MobilePhoneFrame>
+          <MobilePhoneFrame active="insights" caption="Insights">
+            <MobileScreenInsights />
+          </MobilePhoneFrame>
+          <MobilePhoneFrame active="cards" caption="Cards">
+            <MobileScreenCards />
+          </MobilePhoneFrame>
+          <MobilePhoneFrame active="profile" caption="Profile">
+            <MobileScreenProfile />
+          </MobilePhoneFrame>
+        </div>
+
+        <MobileProductivityScreens />
       </div>
     </div>
   );
