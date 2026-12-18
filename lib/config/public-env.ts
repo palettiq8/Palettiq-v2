@@ -72,11 +72,26 @@ function parseHttpUrl(raw: string | undefined, variableName: string): URL {
     );
   }
 
-  if (process.env.NODE_ENV === "production" && url.protocol !== "https:") {
+  if (
+    process.env.NODE_ENV === "production" &&
+    url.protocol !== "https:" &&
+    !isLoopbackHostname(url.hostname)
+  ) {
     throw invalidVariable(variableName, "HTTPS is required in production.");
   }
 
   return url;
+}
+
+function isLoopbackHostname(hostname: string): boolean {
+  const normalized = hostname.toLowerCase();
+
+  return (
+    normalized === "localhost" ||
+    normalized === "127.0.0.1" ||
+    normalized === "[::1]" ||
+    normalized === "::1"
+  );
 }
 
 export interface PublicSupabaseConfig {

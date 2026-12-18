@@ -46,7 +46,7 @@ Do not commit `.env.local` or any real credentials. `.env.example` is the source
 
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL. Production must use HTTPS.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable/anon key.
-- `NEXT_PUBLIC_SITE_URL` — Canonical application origin. Local development may use HTTP; production must use an HTTPS origin with no path, query, or hash.
+- `NEXT_PUBLIC_SITE_URL` — Canonical application origin. Loopback HTTP origins (such as `http://localhost:3000`) work for local development and local production testing; deployed production must use an HTTPS origin with no path, query, or hash.
 - `SUPABASE_SECRET_KEY` — Server-only secret used by privileged server actions such as account deletion. Never prefix it with `NEXT_PUBLIC_` or expose it to the browser.
 
 ## Commands

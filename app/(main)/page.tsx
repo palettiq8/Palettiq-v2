@@ -42,9 +42,8 @@ export default function Page() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
           Explore color palettes by color family, harmony, mood, style,
-          temperature, industry, use case, and mode. Browse the full library or
-          start from focused palette topic pages, then see how palettes come to
-          life through advanced, interactive visualization.
+          temperature, industry, use case, and mode. Then see how they come to
+          life through interactive visualization.
         </p>
       </header>
 
